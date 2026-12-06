@@ -8,6 +8,9 @@ import p07 from './p07.js'
 import p08 from './p08.js'
 import p09 from './p09.js'
 import p10 from './p10.js'
+import deepen1 from './deepen1.js'
+
+const deep = { p1: deepen1 }
 
 const books = { p1: p01, p2: p02, p3: p03, p4: p04, p5: p05, p6: p06, p7: p07, p8: p08, p9: p09, p10: p10 }
 
@@ -19,8 +22,10 @@ function buildPhase(phaseId, chapters, startNum) {
   let num = startNum
   for (const ch of chapters || []) {
     ;(ch.items || []).forEach((item, i) => {
+      const extra = (deep[phaseId] || {})[`${ch.chapterNum}.${i + 1}`] || []
       lessons.push({
         ...item,
+        explain: [...(item.explain || []), ...extra],
         num: num++,
         label: `${ch.chapterNum}.${i + 1}`,
         chapterNum: ch.chapterNum,
