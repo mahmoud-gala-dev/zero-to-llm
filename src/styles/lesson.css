@@ -189,7 +189,8 @@ mark.zhl.has-note { border-bottom: 2px solid #d08a00; }
 .lesson-nav a { flex: 1 1 240px; }
 
 /* phase page */
-.phase-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); gap: 1rem; align-items: center; }
+.phase-hero { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); gap: 1rem; align-items: center; }
+.phase-hero h1 { font-size: clamp(1.35rem, min(2.55rem, 4.9vw), 2.55rem); line-height: 1.35; }
 @media (max-width: 820px) { .phase-hero { grid-template-columns: minmax(0, 1fr); } }
 .lesson-cards { display: grid; gap: .6rem; }
 .lesson-card {
