@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useStore, FONTS } from '../lib/store.jsx'
 import { searchLessons } from '../lib/search.js'
+import { searchPersonal } from '../lib/glossary.js'
 import { Ring } from './Progress.jsx'
 import {
   IconSearch, IconSettings, IconSun, IconMoon, IconZoomIn, IconZoomOut,
@@ -30,7 +31,10 @@ function SearchBox() {
   const [active, setActive] = useState(0)
   const nav = useNavigate()
   const boxRef = useRef(null)
-  const results = q.trim() ? searchLessons(q, 8) : []
+  const { notes, highlights } = useStore()
+  const results = q.trim() ? searchLessons(q, 6) : []
+  const personal = q.trim() ? searchPersonal(q, notes, highlights) : { notes: [], highlights: [] }
+  const hasAny = results.length || personal.notes.length || personal.highlights.length
 
   useEffect(() => {
     function onKey(e) {
@@ -77,6 +81,28 @@ function SearchBox() {
       </div>
       {open && q.trim() ? (
         <div className="search-results" role="listbox">
+          {personal.notes.length ? (
+            <div className="search-group">
+              <div className="search-group-label">ملاحظاتك</div>
+              {personal.notes.map((n, i) => (
+                <a key={`n-${i}`} href={`/zero-to-llm/lesson/${n.lesson}`} className="search-hit" onClick={(e) => { e.preventDefault(); go(n.lesson) }}>
+                  <span>ملاحظة على الدرس {n.lesson}</span>
+                  <span className="sh-meta">{n.text.slice(0, 90)}</span>
+                </a>
+              ))}
+            </div>
+          ) : null}
+          {personal.highlights.length ? (
+            <div className="search-group">
+              <div className="search-group-label">تظليلاتك</div>
+              {personal.highlights.map((h, i) => (
+                <a key={`h-${i}`} href={`/zero-to-llm/lesson/${h.lesson}`} className="search-hit" onClick={(e) => { e.preventDefault(); go(h.lesson) }}>
+                  <span>تظليل في الدرس {h.lesson}</span>
+                  <span className="sh-meta">{(h.text || h.note || '').slice(0, 90)}</span>
+                </a>
+              ))}
+            </div>
+          ) : null}
           {results.length ? results.map((r, i) => (
             <a
               key={r.num}
@@ -90,7 +116,8 @@ function SearchBox() {
               <span>{r.num}. {r.title}</span>
               <span className="sh-meta">{r.phaseTitle} — {r.snippet}</span>
             </a>
-          )) : <div className="search-empty">لا نتائج. جرّب كلمة أخرى مثل «مصفوفة» أو «Attention».</div>}
+          )) : null}
+          {!hasAny ? <div className="search-empty">لا نتائج. جرّب كلمة أخرى مثل «مصفوفة» أو «Attention».</div> : null}
         </div>
       ) : null}
     </div>

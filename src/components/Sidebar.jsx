@@ -39,6 +39,9 @@ export default function Sidebar({ open, onNavigate }) {
         <Link to="/timeline" className="btn sm ghost" onClick={onNavigate} style={{ gap: '.3rem' }}>
           <IconTimeline size={14} /> الخط الزمني
         </Link>
+        <Link to="/glossary" className="btn sm ghost" onClick={onNavigate} style={{ gap: '.3rem' }}>
+          فهرس المصطلحات
+        </Link>
       </div>
 
       {phases.map((p) => {

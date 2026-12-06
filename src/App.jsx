@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
+import GlossaryPage from './components/GlossaryPage.jsx'
 import Header from './components/Header.jsx'
 import Sidebar from './components/Sidebar.jsx'
 import Home from './components/Home.jsx'
@@ -23,6 +24,7 @@ export default function App() {
             <Route path="/lesson/:num" element={<LessonPage key={loc.pathname} />} />
             <Route path="/phase/:id" element={<PhasePage />} />
             <Route path="/timeline" element={<TimelinePage />} />
+            <Route path="/glossary" element={<GlossaryPage />} />
             <Route path="*" element={<Home />} />
           </Routes>
         </main>
