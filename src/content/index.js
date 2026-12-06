@@ -14,6 +14,7 @@ import { simpleExplain } from './simple.js'
 import { expansionByPhase, interleaveWithChapters } from './expansion/index.js'
 import { contentFixes } from './fixes.js'
 import { lessonIntros } from './intros.js'
+import { bidiCleanLesson } from './bidi.js'
 
 const rawPhases = [p1, p2, p3, p4, p5, p6, p7, p8, p9, p10]
 
@@ -107,9 +108,9 @@ function withSimple(lesson) {
 
 export const phases = rawPhases.map((p) => {
   const base = p.lessons.map((l) =>
-    withIntro(withFixes(withSimple(withRealOutput(withDepth({ ...l, phaseId: p.id, phaseTitle: p.title, phaseNum: p.num }), p.id))))
+    bidiCleanLesson(withIntro(withFixes(withSimple(withRealOutput(withDepth({ ...l, phaseId: p.id, phaseTitle: p.title, phaseNum: p.num }), p.id)))))
   )
-  const extra = (expansionByPhase[p.id] || []).map((l) => withIntro(withFixes({ ...l, phaseTitle: p.title, phaseNum: p.num })))
+  const extra = (expansionByPhase[p.id] || []).map((l) => bidiCleanLesson(withIntro(withFixes({ ...l, phaseTitle: p.title, phaseNum: p.num }))))
   return { ...p, lessons: interleaveWithChapters(base, extra) }
 })
 
