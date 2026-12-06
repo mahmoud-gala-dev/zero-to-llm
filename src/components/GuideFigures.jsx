@@ -31,7 +31,7 @@ function Box({ x, y, w, h, label, accent, size = 12 }) {
 export function GroqKeysFigure() {
   return (
     <Frame caption="شكل ١ — رسم توضيحي لصفحة مفاتيح Groq: (١) API Keys من القائمة الجانبية، (٢) زرار Create API Key، (٣) اسم المفتاح ثم Submit.">
-      <svg viewBox="0 0 640 320" role="img" aria-label="رسم توضيحي لصفحة مفاتيح Groq">
+      <svg style={{ direction: 'ltr' }} viewBox="0 0 640 320" role="img" aria-label="رسم توضيحي لصفحة مفاتيح Groq">
         <rect x="0" y="0" width="640" height="320" rx="14" fill="#0d1428" stroke="#22304f" />
         <rect x="16" y="16" width="150" height="288" rx="12" fill="#111a33" stroke="#22304f" />
         <Box x={34} y={44} w={114} h={30} label="API Keys" accent />
@@ -58,7 +58,7 @@ export function GroqKeysFigure() {
 export function CloudflareWorkerFigure() {
   return (
     <Frame caption="شكل ٢ — رسم توضيحي لخطوات الـWorker: (١) Workers & Pages، (٢) Create Worker، (٣) الصق الكود ثم Deploy، (٤) Bindings وإضافة Workers AI باسم AI.">
-      <svg viewBox="0 0 640 340" role="img" aria-label="رسم توضيحي لخطوات Worker على Cloudflare">
+      <svg style={{ direction: 'ltr' }} viewBox="0 0 640 340" role="img" aria-label="رسم توضيحي لخطوات Worker على Cloudflare">
         <rect x="0" y="0" width="640" height="340" rx="14" fill="#0d1428" stroke="#22304f" />
         <Box x={40} y={28} w={168} h={32} label="Workers & Pages" accent size={11} />
         <Badge x={28} y={24} n="1" />
@@ -86,7 +86,7 @@ export function CloudflareWorkerFigure() {
 export function SettingsPasteFigure() {
   return (
     <Frame caption="شكل ٣ — رسم توضيحي لكارت المزوّد في صفحة الإعدادات: (١) خانة المفتاح، (٢) الموديل، (٣) اختبر المفتاح، (٤) حفظ.">
-      <svg viewBox="0 0 640 320" role="img" aria-label="رسم توضيحي لكارت المزوّد في الإعدادات">
+      <svg style={{ direction: 'ltr' }} viewBox="0 0 640 320" role="img" aria-label="رسم توضيحي لكارت المزوّد في الإعدادات">
         <rect x="0" y="0" width="640" height="320" rx="14" fill="#0d1428" stroke="#22304f" />
         <rect x="60" y="20" width="520" height="280" rx="14" fill="#111a33" stroke="#2a3a63" />
         <text x="540" y="52" textAnchor="end" fontSize="13" fill="#f6efe2">Groq</text>
