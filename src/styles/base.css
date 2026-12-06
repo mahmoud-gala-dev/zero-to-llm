@@ -452,3 +452,52 @@ html[data-theme='light'] .art-frame { background: linear-gradient(160deg, #eef2f
   .font-ctl--compact .fc-val { font-size: .8rem; min-width: 3.4em; }
   .main { padding-bottom: 4.8rem; }
 }
+
+/* ===== شريط تمرير ناعم مخصص — كامل الموقع ===== */
+:root {
+  --sb-size: 10px;
+  --sb-thumb: color-mix(in srgb, var(--line) 62%, var(--ink) 38%);
+  --sb-thumb-hover: color-mix(in srgb, var(--amber) 58%, var(--line));
+}
+html[data-theme='light'] {
+  --sb-thumb: color-mix(in srgb, var(--line) 55%, var(--muted) 45%);
+  --sb-thumb-hover: color-mix(in srgb, var(--amber) 55%, var(--line));
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--sb-thumb) transparent;
+}
+
+/* WebKit / Blink (Chrome, Safari, Edge) */
+::-webkit-scrollbar { width: var(--sb-size); height: var(--sb-size); }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--sb-thumb);
+  border-radius: 99px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  transition: background-color .25s var(--ease);
+}
+::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:active { background: var(--sb-thumb-hover); background-clip: content-box; }
+::-webkit-scrollbar-corner { background: transparent; }
+
+/* مساحة ثابتة للشريط حتى لا يهتز المحتوى عند ظهوره */
+html { scrollbar-gutter: stable; scroll-padding-top: calc(var(--header-h) + 14px); }
+.sidebar,
+.cf-body,
+.pop-menu,
+.notes-rail,
+.lesson-rail { scrollbar-gutter: stable; }
+
+/* الأكواد: شريط أفقي رقيق */
+.code-card pre::-webkit-scrollbar { height: 8px; }
+.code-card pre { scrollbar-width: thin; scrollbar-color: var(--sb-thumb) transparent; }
+
+/* اللمس: شريط أنحف وأخف حتى لا يزاحم الإصبع */
+@media (pointer: coarse) {
+  :root { --sb-size: 6px; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+}
