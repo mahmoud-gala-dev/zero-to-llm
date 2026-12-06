@@ -33,7 +33,7 @@ export default function LessonPage() {
       <div className="lesson-head">
         <div className="lesson-meta">
           <Link to={`/phase/${phase.id}`} className="pill phase">المرحلة {phase.num}: {phase.title}</Link>
-          <span className="pill num">درس {labelOf(lesson)} / {totalLessons}</span>
+          <span className="pill num">درس <span className="num-ltr">{labelOf(lesson)}</span> من <span className="num-ltr">{totalLessons}</span></span>
           <span className="pill"><IconTimeline size={13} /> {lesson.minutes || 25} دقيقة</span>
           <span className="pill"><IconSparkle size={13} /> {lesson.quiz?.length || 5} أسئلة</span>
         </div>

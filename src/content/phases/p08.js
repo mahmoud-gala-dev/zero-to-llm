@@ -9,7 +9,7 @@ export default {
   ],
   "outcomes": [
     "تجهيز بيانات مجال نظيفة ومقسمة",
-    "فهم Fine-Tuning و LoRA ومتى تحتاجه",
+    "فهم Fine-Tuning and LoRA ومتى تحتاجه",
     "بناء RAG: تقسيم، تمثيل، بحث، وإجابة",
     "تقليل الإجابات غير المدعومة بمصادر"
   ],
@@ -207,7 +207,7 @@ export default {
       "title": "التخصيص باستخدام Fine-Tuning",
       "tagline": "متى نعدّل الأوزان؟ وما الذي يحدث لها فعلًا؟",
       "minutes": 40,
-      "goal": "أن تفرّق بين Pretraining و Fine-Tuning، وتفهم Instruction Tuning و LoRA، وتعرف متى تحتاج التخصيص ومتى لا تحتاجه.",
+      "goal": "أن تفرّق بين Pretraining and Fine-Tuning، وتفهم Instruction Tuning and LoRA، وتعرف متى تحتاج التخصيص ومتى لا تحتاجه.",
       "explain": [
         "Pretraining يعلّم النموذج اللغة عمومًا على بيانات ضخمة. Fine-Tuning يأخذ نموذجًا مدربًا ويستمر في تدريبه على بياناتك، فيتخصص في أسلوبك أو مجالك. الأوزان تتغير، ولهذا يُسمّى تخصيصًا حقيقيًا.",
         "Instruction Tuning نوع من التخصيص: تعطي النموذج أزواج (تعليمات، إجابات) ليتعلم اتباع الطلبات. هذا ما يحوّل نموذجًا يكمل النص إلى مساعد يجيب.",
@@ -324,7 +324,7 @@ export default {
       ],
       "quiz": [
         {
-          "q": "ما الفرق بين Pretraining و Fine-Tuning؟",
+          "q": "ما الفرق بين Pretraining and Fine-Tuning؟",
           "options": [
             "لا فرق",
             "الأول عام والثاني متخصص",

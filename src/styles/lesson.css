@@ -320,3 +320,6 @@ code.cmd {
   .lesson-card.overview { grid-template-columns: 40px minmax(0, 1fr); }
   .lesson-card.overview .lc-state { display: none; }
 }
+
+.num-ltr { unicode-bidi: isolate; direction: ltr; }
+.lesson-head h1 { unicode-bidi: plaintext; }

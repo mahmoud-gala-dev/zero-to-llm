@@ -37,7 +37,7 @@ export default [
         summary: ['def للتعريف، الأقواس للتنفيذ.', 'الدوال تقلل التكرار.', 'الاسم الواضح يشرح النية.'],
       },
       {
-        title: 'Parameters و Return',
+        title: 'Parameters and Return',
         tagline: 'دخل الدالة ومخرجها: كيف تستقبل قيمًا وتعيد نتيجة.',
         goal: 'أن تمرر قيمًا لدالة وتستخدم return بدل الطباعة، وتفهم الفرق.',
         explain: [
@@ -62,7 +62,7 @@ export default [
           },
         ],
         quiz: [
-          { q: 'ما الفرق بين return و print؟', options: ['لا فرق', 'return تعيد قيمة، print تعرض فقط', 'print أسرع', 'return تطبع مرتين'], answer: 1, why: 'القيمة المعادة يمكن استخدامها، المعروضة لا.' },
+          { q: 'ما الفرق بين return and print؟', options: ['لا فرق', 'return تعيد قيمة، print تعرض فقط', 'print أسرع', 'return تطبع مرتين'], answer: 1, why: 'القيمة المعادة يمكن استخدامها، المعروضة لا.' },
           { q: 'ما الذي ترجعه دالة بلا return؟', options: ['0', 'None', 'خطأ', 'نص فارغ'], answer: 1, why: 'None هي القيمة الافتراضية للإرجاع.' },
         ],
         exercise: { task: 'اكتب دالة تأخذ سعرًا وكمية وتعيد الإجمالي، ثم اطبع الإجمالي لثلاث عمليات.', hint: 'return price * qty', solution: 'def total(price, qty):\n    return price * qty\n\nprint(total(10, 2))\nprint(total(5, 3))\nprint(total(7, 1))' },
@@ -101,13 +101,13 @@ export default [
         summary: ['الداخل محلي والخارج عام.', 'القراءة مسموحة، التعديل يحتاج global.', 'مرّر الوسائط بدل الحالة العامة.'],
       },
       {
-        title: 'Modules و Packages',
+        title: 'Modules and Packages',
         tagline: 'تقسيم الكود إلى ملفات، واستخدام كود غيرك.',
-        goal: 'أن تنشئ ملفًا تستورده من ملف آخر وتفهم معنى module و package.',
+        goal: 'أن تنشئ ملفًا تستورده من ملف آخر وتفهم معنى module and package.',
         explain: [
           'الملف باسم helpers.py هو module. تستورد ما فيه بـ import helpers ثم helpers.add(1,2). أو from helpers import add ثم add(1,2) مباشرة.',
           'الـ package مجلد يحتوي عدة ملفات Python، وغالبًا ملف __init__.py. التقسيم يساعد عندما يكبر المشروع: كل ملف مسؤولية واحدة.',
-          'المكتبة القياسية تأتي مع Python: math و random و json و csv و os و datetime. لا تحتاج تثبيتًا، فقط import. تعلّم استخدامها قبل البحث عن مكتبات خارجية.',
+          'المكتبة القياسية تأتي مع Python: math and random and json and csv and os and datetime. لا تحتاج تثبيتًا، فقط import. تعلّم استخدامها قبل البحث عن مكتبات خارجية.',
           'المكتبة الخارجية تُثبّت بـ pip ثم تُستورد بنفس الطريقة. الفرق في التنزيل فقط، لا في الاستخدام.',
           'قاعدة عملية: ملف المشروع الأساسي يبقى قصيرًا ويستورد الباقي. عندما يصبح الملف 500 سطر، وقته أن يُقسَّم.',
         ],
@@ -167,7 +167,7 @@ export default [
       {
         title: 'قراءة توثيق الدوال',
         tagline: 'كيف تعرف ما تفعله دالة لم تكتبها أنت.',
-        goal: 'أن تقرأ توقيع دالة ووصفها ومعاملاتها، وأن تستخدم help و docstring.',
+        goal: 'أن تقرأ توقيع دالة ووصفها ومعاملاتها، وأن تستخدم help and docstring.',
         explain: [
           'التوثيق (docstring) نص داخل الدالة يشرح ما تفعله. تصل إليه بـ help(len) أو بطباعة len.__doc__. هذه أول أداة عند الشك.',
           'توقيع الدالة يخبرك بالمدخلات: len(obj) تأخذ شيئًا واحدًا وترجع عددًا. الدوال التي فيها قيم افتراضية تكتب هكذا: split(sep=None, maxsplit=-1).',
@@ -203,9 +203,9 @@ export default [
     chapterTitle: 'الملفات والبرمجة الكائنية',
     items: [
       {
-        title: 'قراءة وكتابة TXT و CSV و JSON',
+        title: 'قراءة وكتابة TXT and CSV and JSON',
         tagline: 'البيانات تبقى بعد إغلاق البرنامج عندما تحفظها في ملف.',
-        goal: 'أن تقرأ وتكتب نصًا و CSV و JSON بأمان باستخدام with وترميز utf-8.',
+        goal: 'أن تقرأ وتكتب نصًا و CSV and JSON بأمان باستخدام with وترميز utf-8.',
         explain: [
           'الملف يُفتح بوضع: "r" للقراءة، "w" للكتابة من جديد (يمسح الموجود)، "a" للإضافة في النهاية. استخدم with دائمًا، فهي تغلق الملف تلقائيًا حتى لو حدث خطأ.',
           'اكتب encoding="utf-8" في كل مرة. بدونه قد تتحول العربية إلى رموز غريبة على ويندوز. هذه أهم سطر لمن يعمل بنصوص عربية.',
@@ -227,7 +227,7 @@ export default [
             outputKind: 'stdout',
           },
           {
-            title: 'CSV و JSON في نفس البرنامج',
+            title: 'CSV and JSON في نفس البرنامج',
             lang: 'python',
             code: 'import csv, json\n\nwith open("data.csv", "w", encoding="utf-8", newline="") as f:\n    w = csv.writer(f)\n    w.writerow(["name", "score"])\n    w.writerow(["محمود", 90])\n\nwith open("data.csv", encoding="utf-8") as f:\n    print(list(csv.reader(f)))\n\nwith open("data.json", "w", encoding="utf-8") as f:\n    json.dump({"name": "محمود", "score": 90}, f, ensure_ascii=False)\n\nwith open("data.json", encoding="utf-8") as f:\n    print(json.load(f))',
             output: "[['name', 'score'], ['محمود', '90']]\n{'name': 'محمود', 'score': 90}",
@@ -274,7 +274,7 @@ export default [
         summary: ['حدد نوع الخطأ.', 'finally دائمًا.', 'لا تكثر من try بلا داعٍ.'],
       },
       {
-        title: 'Classes و Objects',
+        title: 'Classes and Objects',
         tagline: 'بياناتها وسلوكها معًا: طريقة لتنظيم المشاريع الكبيرة.',
         goal: 'أن تعرّف class و__init__ و method وتنشئ كائنًا تستخدمه.',
         explain: [
@@ -397,7 +397,7 @@ export default [
         ],
         quiz: [
           { q: 'ما الذي يحفظ التغييرات في Git؟', options: ['git add', 'git commit', 'git status', 'git log'], answer: 1, why: 'add تحضّر و commit تحفظ.' },
-          { q: 'ما الفرق بين Git و GitHub؟', options: ['لا فرق', 'Git أداة محلية و GitHub خدمة استضافة', 'GitHub أسرع', 'Git للفرق فقط'], answer: 1, why: 'Git أداة، GitHub منصة.' },
+          { q: 'ما الفرق بين Git and GitHub؟', options: ['لا فرق', 'Git أداة محلية و GitHub خدمة استضافة', 'GitHub أسرع', 'Git للفرق فقط'], answer: 1, why: 'Git أداة، GitHub منصة.' },
         ],
         exercise: { task: 'أنشئ .gitignore فيه .venv و__pycache__، ثم اشرح لماذا.', hint: 'ملف نصي بسيط سطر لكل نمط.', solution: '.gitignore:\n.venv/\n__pycache__/\n*.pyc\n\nالسبب: هذه ملفات مولّدة محليًا ولا يجب مشاركتها.' },
         summary: ['Git يسجل التاريخ.', 'add ثم commit.', 'لا ترفع أسرارًا ولا .venv.'],
