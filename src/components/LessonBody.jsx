@@ -101,8 +101,14 @@ export default function LessonBody({ lesson }) {
             {cluster.items.map((item, pi) => (
               <div className="explain-item" key={pi}>
                 <p className="explain-p" data-block={`p-${item.idx}`}>
-                  {item.lead ? <strong className="lead-in">{item.lead}. </strong> : null}
-                  {item.rest}
+                  {item.lead ? (
+                    <>
+                      <strong className="lead-in">{item.lead}.</strong>
+                      <span className="lead-rest">{item.rest}</span>
+                    </>
+                  ) : (
+                    item.rest
+                  )}
                 </p>
                 <BlockComments
                   lessonNum={lesson.num}

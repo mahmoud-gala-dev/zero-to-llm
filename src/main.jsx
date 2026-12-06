@@ -14,6 +14,10 @@ if (redirected) {
   window.history.replaceState(null, '', '/zero-to-llm/' + clean)
 }
 
+// نشيل الهيكل العظمي اللي في HTML قبل ما رياكت ترسم
+const bootSk = document.getElementById('boot-sk')
+if (bootSk) bootSk.remove()
+
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <BrowserRouter basename="/zero-to-llm">

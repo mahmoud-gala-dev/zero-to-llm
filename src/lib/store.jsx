@@ -1,5 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { db } from './db.js'
+import { SkeletonApp } from '../components/Skeleton.jsx'
 
 const StoreCtx = createContext(null)
 
@@ -286,10 +287,9 @@ export function StoreProvider({ children }) {
 
   if (!ready) {
     return (
-      <div className="boot" role="status" aria-live="polite">
-        <div className="boot-mark">ZERO TO LLM</div>
-        <div className="boot-bar"><span /></div>
-        <p>بنفتح مكتبتك المحفوظة…</p>
+      <div role="status" aria-live="polite">
+        <SkeletonApp />
+        <p className="boot-sr">بنفتح مكتبتك المحفوظة…</p>
       </div>
     )
   }

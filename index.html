@@ -9,9 +9,30 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Tajawal:wght@400;500;700&family=Readex+Pro:wght@400;500;700&family=Alexandria:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <style>
+      /* هيكل عظمي بيترسم قبل ما الجافاسكريبت يوصل، بدل شاشة فاضية */
+      #boot-sk { position: fixed; inset: 0; background: #080d1c; display: grid; grid-template-rows: 68px 1fr; z-index: 5; }
+      #boot-sk .bs-head { display: flex; align-items: center; gap: 12px; padding: 0 18px; border-bottom: 1px solid #243056; }
+      #boot-sk .bs-body { display: grid; grid-template-columns: 306px minmax(0, 1fr); align-items: start; }
+      #boot-sk .bs-side { padding: 16px 13px; border-inline-end: 1px solid #243056; display: grid; gap: 8px; align-content: start; }
+      #boot-sk .bs-main { padding: 26px clamp(16px, 2.4vw, 42px); display: grid; gap: 12px; align-content: start; width: 100%; max-width: 1240px; margin-inline: auto; }
+      #boot-sk i { display: block; border-radius: 8px; background: linear-gradient(90deg, #101a33, #16213f, #101a33); background-size: 300% 100%; animation: bsk 1.5s linear infinite; }
+      @keyframes bsk { from { background-position: 100% 0; } to { background-position: -200% 0; } }
+      @media (prefers-reduced-motion: reduce) { #boot-sk i { animation: none; background: #16213f; } }
+      @media (max-width: 980px) {
+        #boot-sk .bs-body { grid-template-columns: minmax(0, 1fr); }
+        #boot-sk .bs-side { display: none; }
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><div id="boot-sk" aria-hidden="true">
+      <div class="bs-head"><i style="width:150px;height:18px"></i><span style="flex:1"></span><i style="width:110px;height:30px"></i><i style="width:84px;height:30px"></i></div>
+      <div class="bs-body">
+        <div class="bs-side"><i style="width:100%;height:62px;border-radius:12px"></i><i style="width:100%;height:30px"></i><i style="width:100%;height:30px"></i><i style="width:100%;height:30px"></i><i style="width:100%;height:30px"></i><i style="width:100%;height:30px"></i></div>
+        <div class="bs-main"><i style="width:110px;height:12px"></i><i style="width:56%;height:28px"></i><i style="width:36%;height:14px"></i><i style="width:100%;height:140px;border-radius:16px"></i><i style="width:100%;height:13px"></i><i style="width:94%;height:13px"></i><i style="width:86%;height:13px"></i><i style="width:70%;height:13px"></i></div>
+      </div>
+    </div></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
