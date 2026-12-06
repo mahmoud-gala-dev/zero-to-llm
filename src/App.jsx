@@ -6,6 +6,7 @@ import Sidebar from './components/Sidebar.jsx'
 import Home from './components/Home.jsx'
 import LessonPage from './components/LessonPage.jsx'
 import PhasePage from './components/PhasePage.jsx'
+import SettingsPage from './components/SettingsPage.jsx'
 import { SkeletonPage } from './components/Skeleton.jsx'
 
 // صفحات قليلة الزيارة: بتتحمّل في ملف منفصل، فالهيكل العظمي بيظهر بدل شاشة فاضية
@@ -46,6 +47,7 @@ export default function App() {
                 <Route path="/phase/:id" element={<PhasePage />} />
                 <Route path="/timeline" element={<TimelinePage />} />
                 <Route path="/glossary" element={<GlossaryPage />} />
+                <Route path="/settings" element={<SettingsPage />} />
                 <Route path="*" element={<Home />} />
               </Routes>
             </div>

@@ -207,6 +207,10 @@ function SettingsMenu({ onClose }) {
         >حذف الكل</button>
       </div>
       <p className="pop-note">كل شيء محفوظ في قاعدة بيانات محلية داخل المتصفح (IndexedDB) على هذا الجهاز، ويمكنك تصديره كملف واستيراده على جهاز آخر.</p>
+      <div className="pop-row">
+        <span>مفاتيح الذكاء الاصطناعي</span>
+        <Link to="/settings" className="seg" onClick={() => onClose?.()}>افتح الإعدادات</Link>
+      </div>
     </div>
   )
 }
