@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
-import { getLesson, getPhaseOfLesson, getNeighbours } from '../content/index.js'
+import { getLesson, getPhaseOfLesson, getNeighbours, labelOf, totalLessons } from '../content/index.js'
 import { sceneForLesson } from '../art/scenes.js'
 import { ArtFrame } from '../art/ArtScene.jsx'
 import { useStore } from '../lib/store.jsx'
@@ -33,7 +33,7 @@ export default function LessonPage() {
       <div className="lesson-head">
         <div className="lesson-meta">
           <Link to={`/phase/${phase.id}`} className="pill phase">المرحلة {phase.num}: {phase.title}</Link>
-          <span className="pill num">درس {String(lesson.num).padStart(2, '0')} / 35</span>
+          <span className="pill num">درس {labelOf(lesson)} / {totalLessons}</span>
           <span className="pill"><IconTimeline size={13} /> {lesson.minutes || 25} دقيقة</span>
           <span className="pill"><IconSparkle size={13} /> {lesson.quiz?.length || 5} أسئلة</span>
         </div>

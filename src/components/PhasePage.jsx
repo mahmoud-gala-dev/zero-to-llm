@@ -1,6 +1,6 @@
 import React from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
-import { getPhase, phases } from '../content/index.js'
+import { getPhase, phases, chaptersOf, labelOf } from '../content/index.js'
 import { sceneForPhase } from '../art/scenes.js'
 import { ArtFrame } from '../art/ArtScene.jsx'
 import { useStore } from '../lib/store.jsx'
@@ -103,21 +103,39 @@ export default function PhasePage() {
         <h2>دروس المرحلة</h2>
         <span className="rule" />
       </div>
-      <div className="lesson-cards">
-        {phase.lessons.map((l) => {
-          const st = progress[String(l.num)]?.status
-          return (
-            <Link to={`/lesson/${l.num}`} className="lesson-card" key={l.num}>
-              <span className="lc-num">{String(l.num).padStart(2, '0')}</span>
+      {chaptersOf(phase).map((group) => (
+        <div className="chapter-block" key={group.overview ? group.overview.num : 'x'}>
+          <div className="chapter-head">
+            <h3>{group.overview ? group.overview.title : 'دروس إضافية'}</h3>
+            <span className="chapter-count">{group.items.length} درسًا مفصّلًا</span>
+          </div>
+          {group.overview ? (
+            <Link to={`/lesson/${group.overview.num}`} className="lesson-card overview" key={group.overview.num}>
+              <span className="lc-num">{labelOf(group.overview)}</span>
               <span>
-                <span className="lc-title">{l.title}</span>
-                <span className="lc-sub" style={{ display: 'block' }}>{l.tagline}</span>
+                <span className="lc-title">{group.overview.title} — نظرة عامة</span>
+                <span className="lc-sub" style={{ display: 'block' }}>{group.overview.tagline}</span>
               </span>
-              <span className="lc-state">{st === 'done' ? '✓ مكتمل' : st === 'started' ? 'قيد الدراسة' : `${l.minutes || 25} دقيقة`}</span>
+              <span className="lc-state">{progress[String(group.overview.num)]?.status === 'done' ? '✓ مكتمل' : `${group.overview.minutes || 25} دقيقة`}</span>
             </Link>
-          )
-        })}
-      </div>
+          ) : null}
+          <div className="lesson-cards">
+            {group.items.map((l) => {
+              const st = progress[String(l.num)]?.status
+              return (
+                <Link to={`/lesson/${l.num}`} className="lesson-card" key={l.num}>
+                  <span className="lc-num">{labelOf(l)}</span>
+                  <span>
+                    <span className="lc-title">{l.title}</span>
+                    <span className="lc-sub" style={{ display: 'block' }}>{l.tagline}</span>
+                  </span>
+                  <span className="lc-state">{st === 'done' ? '✓ مكتمل' : st === 'started' ? 'قيد الدراسة' : `${l.minutes || 25} دقيقة`}</span>
+                </Link>
+              )
+            })}
+          </div>
+        </div>
+      ))}
 
       <nav className="lesson-nav">
         {prev ? <Link className="card link" to={`/phase/${prev.id}`}><div className="section-eyebrow">المرحلة السابقة</div><h3>{prev.num}. {prev.title}</h3></Link> : <span />}

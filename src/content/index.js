@@ -11,6 +11,7 @@ import p10 from './phases/p10.js'
 import { deepen } from './deepen.js'
 import { realOutputs } from './outputs.js'
 import { simpleExplain } from './simple.js'
+import { expansionByPhase, interleaveWithChapters } from './expansion/index.js'
 
 const rawPhases = [p1, p2, p3, p4, p5, p6, p7, p8, p9, p10]
 
@@ -76,12 +77,13 @@ function withSimple(lesson) {
   return s ? { ...lesson, simple: s } : lesson
 }
 
-export const phases = rawPhases.map((p) => ({
-  ...p,
-  lessons: p.lessons.map((l) =>
+export const phases = rawPhases.map((p) => {
+  const base = p.lessons.map((l) =>
     withSimple(withRealOutput(withDepth({ ...l, phaseId: p.id, phaseTitle: p.title, phaseNum: p.num }), p.id))
-  ),
-}))
+  )
+  const extra = (expansionByPhase[p.id] || []).map((l) => ({ ...l, phaseTitle: p.title, phaseNum: p.num }))
+  return { ...p, lessons: interleaveWithChapters(base, extra) }
+})
 
 export const allLessons = phases.flatMap((p) => p.lessons)
 export const totalLessons = allLessons.length
@@ -99,6 +101,24 @@ export function getPhase(id) {
 
 export function getPhaseOfLesson(num) {
   return phases.find((p) => p.lessons.some((l) => l.num === Number(num))) || phases[0]
+}
+
+export function labelOf(lesson) {
+  if (!lesson) return ''
+  return lesson.label || String(lesson.num)
+}
+
+export function chaptersOf(phase) {
+  const base = phase.lessons.filter((l) => !l.isExpansion)
+  const groups = base.map((l) => ({
+    overview: l,
+    items: phase.lessons.filter((x) => x.isExpansion && x.chapterNum === l.num),
+  }))
+  const orphans = phase.lessons.filter(
+    (x) => x.isExpansion && !base.some((b) => b.num === x.chapterNum)
+  )
+  if (orphans.length) groups.push({ overview: null, items: orphans })
+  return groups
 }
 
 export function getNeighbours(num) {

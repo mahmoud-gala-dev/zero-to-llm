@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useStore, FONTS } from '../lib/store.jsx'
 import { searchLessons } from '../lib/search.js'
+import { totalLessons } from '../content/index.js'
 import { searchPersonal } from '../lib/glossary.js'
 import { FontControl } from './FontControl.jsx'
 import { Ring } from './Progress.jsx'
@@ -214,7 +215,7 @@ export default function Header({ onToggleSidebar }) {
   const { prefs, setPref, progress, zoom } = useStore()
   const [settingsOpen, setSettingsOpen] = useState(false)
   const ref = useRef(null)
-  const total = 35
+  const total = totalLessons
   const done = Object.values(progress).filter((p) => p.status === 'done').length
 
   useEffect(() => {

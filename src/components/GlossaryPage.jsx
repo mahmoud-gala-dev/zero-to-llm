@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { phases } from '../content/index.js'
+import { phases, totalLessons } from '../content/index.js'
 import { searchTerms } from '../lib/glossary.js'
 import { IconSearch, IconLayers } from '../art/icons.jsx'
 
@@ -22,7 +22,7 @@ export default function GlossaryPage() {
       <div className="section-eyebrow">فهرس المصطلحات</div>
       <h1 style={{ fontFamily: 'var(--font-head)' }}>كل مصطلحات الكورس في صفحة واحدة</h1>
       <p className="lead" style={{ color: 'var(--ink-2)' }}>
-        {total} مصطلحًا من 35 درسًا. اكتب أي كلمة عربية أو إنجليزية، والنتيجة بتوديك على الدرس اللي يشرحها.
+        {total} مصطلحًا من {totalLessons} درسًا. اكتب أي كلمة عربية أو إنجليزية، والنتيجة بتوديك على الدرس اللي يشرحها.
       </p>
 
       <div className="search-box" style={{ maxWidth: 420, margin: '1rem 0 1.4rem' }}>

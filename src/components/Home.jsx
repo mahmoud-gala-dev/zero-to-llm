@@ -38,7 +38,7 @@ export default function Home() {
     <div className="wrap">
       <section className="hero">
         <div className="hero-copy">
-          <div className="section-eyebrow">كورس عربي كامل — 10 مراحل — 35 درسًا</div>
+          <div className="section-eyebrow">كورس عربي كامل — 10 مراحل — {totalLessons} درسًا</div>
           <h1>ZERO TO LLM</h1>
           <p className="lead">
             من الصفر إلى بناء نموذج ذكاء اصطناعي خاص بك: Python، ثم البيانات والرياضيات،

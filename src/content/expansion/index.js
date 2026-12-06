@@ -1,0 +1,64 @@
+import p01 from './p01.js'
+import p02 from './p02.js'
+import p03 from './p03.js'
+import p04 from './p04.js'
+import p05 from './p05.js'
+import p06 from './p06.js'
+import p07 from './p07.js'
+import p08 from './p08.js'
+import p09 from './p09.js'
+import p10 from './p10.js'
+
+const books = { p1: p01, p2: p02, p3: p03, p4: p04, p5: p05, p6: p06, p7: p07, p8: p08, p9: p09, p10: p10 }
+
+// رقم ثابت لكل درس جديد، يبدأ بعد آخر درس أصلي (35)
+const FIRST_NEW_NUM = 36
+
+function buildPhase(phaseId, chapters, startNum) {
+  const lessons = []
+  let num = startNum
+  for (const ch of chapters || []) {
+    ;(ch.items || []).forEach((item, i) => {
+      lessons.push({
+        ...item,
+        num: num++,
+        label: `${ch.chapterNum}.${i + 1}`,
+        chapterNum: ch.chapterNum,
+        chapterTitle: ch.chapterTitle,
+        phaseId,
+        isExpansion: true,
+        minutes: item.minutes || 18,
+      })
+    })
+  }
+  return lessons
+}
+
+export const expansionByPhase = (() => {
+  const out = {}
+  let num = FIRST_NEW_NUM
+  for (const phaseId of Object.keys(books)) {
+    const built = buildPhase(phaseId, books[phaseId], num)
+    out[phaseId] = built
+    num += built.length
+  }
+  return out
+})()
+
+export const expansionCount = Object.values(expansionByPhase).reduce((n, l) => n + l.length, 0)
+
+// ترتيب القراءة: الدرس الأصلي (نظرة عامة الفصل) ثم دروس الفصل الجديدة تحته
+export function interleaveWithChapters(originalLessons, extraLessons) {
+  const byChapter = new Map()
+  for (const l of extraLessons) {
+    if (!byChapter.has(l.chapterNum)) byChapter.set(l.chapterNum, [])
+    byChapter.get(l.chapterNum).push(l)
+  }
+  const out = []
+  for (const l of originalLessons) {
+    out.push(l)
+    const items = byChapter.get(l.num)
+    if (items) out.push(...items)
+  }
+  return out
+}

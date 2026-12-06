@@ -307,3 +307,16 @@ code.cmd {
 .bc-list-inline { margin-top: .35rem; }
 .code-comment { padding: .45rem .8rem .55rem; border-top: 1px solid rgba(255,255,255,.1); direction: rtl; }
 .code-comment .bc-btn { color: #9fb3c8; border-color: rgba(255,255,255,.2); }
+
+/* ---- فصول المرحلة: عنوان فصل + دروسه المفصلة ---- */
+.chapter-block { margin-bottom: 1.4rem; }
+.chapter-head { display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap; margin: 0 0 .5rem; padding-bottom: .35rem; border-bottom: 1px solid var(--line); }
+.chapter-head h3 { margin: 0; font-size: 1.02rem; font-family: var(--font-head); }
+.chapter-count { font-size: .76rem; color: var(--muted); }
+.lesson-card.overview { background: color-mix(in srgb, var(--amber) 7%, var(--card)); border-color: color-mix(in srgb, var(--amber) 35%, var(--line)); margin-bottom: .45rem; }
+.lesson-card .lc-num { min-width: 2.2rem; }
+@media (max-width: 520px) {
+  .chapter-head h3 { font-size: .95rem; }
+  .lesson-card.overview { grid-template-columns: 40px minmax(0, 1fr); }
+  .lesson-card.overview .lc-state { display: none; }
+}

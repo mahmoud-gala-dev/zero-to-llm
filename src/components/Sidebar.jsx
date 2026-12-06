@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { useStore } from '../lib/store.jsx'
-import { phases, totalLessons } from '../content/index.js'
+import { phases, totalLessons, labelOf } from '../content/index.js'
 import { Bar } from './Progress.jsx'
 import { IconChevron, IconTimeline } from '../art/icons.jsx'
 
@@ -76,7 +76,7 @@ export default function Sidebar({ open, onNavigate }) {
                           onClick={onNavigate}
                         >
                           <span className={`dot ${st || ''}`} />
-                          <span className="ln">{String(l.num).padStart(2, '0')}</span>
+                          <span className="ln">{labelOf(l)}</span>
                           <span className="lt">{l.title}</span>
                         </NavLink>
                       </li>
