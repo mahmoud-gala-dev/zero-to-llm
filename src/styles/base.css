@@ -368,7 +368,7 @@ code, pre, kbd { font-family: var(--mono); }
     box-shadow: var(--shadow); height: auto;
   }
   html[dir='rtl'] .sidebar { transform: translateX(105%); }
-  .sidebar.open { transform: none; }
+  .sidebar.open, html[dir='rtl'] .sidebar.open { transform: none; }
   .menu-btn { display: inline-flex; }
   .scrim.show { display: block; position: fixed; inset: 0; background: rgba(4, 8, 18, .6); z-index: 45; }
   .hero { grid-template-columns: minmax(0, 1fr); }
