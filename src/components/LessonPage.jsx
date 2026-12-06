@@ -7,6 +7,7 @@ import { useStore } from '../lib/store.jsx'
 import HighlightLayer from './HighlightLayer.jsx'
 import NotesRail from './NotesRail.jsx'
 import LessonBody from './LessonBody.jsx'
+import AskAI from './AskAI.jsx'
 import { IconArrow, IconTimeline, IconSparkle } from '../art/icons.jsx'
 
 export default function LessonPage() {
@@ -39,6 +40,7 @@ export default function LessonPage() {
         </div>
         <h1>{lesson.title}</h1>
         <p className="lesson-tagline">{lesson.tagline}</p>
+        <AskAI lesson={lesson} />
       </div>
 
       <div className="lesson-hero-art">

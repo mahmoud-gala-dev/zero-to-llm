@@ -12,6 +12,7 @@ import { deepen } from './deepen.js'
 import { realOutputs } from './outputs.js'
 import { simpleExplain } from './simple.js'
 import { expansionByPhase, interleaveWithChapters } from './expansion/index.js'
+import { contentFixes } from './fixes.js'
 
 const rawPhases = [p1, p2, p3, p4, p5, p6, p7, p8, p9, p10]
 
@@ -72,6 +73,26 @@ function withRealOutput(lesson, phaseId) {
   }
 }
 
+// إصلاحات مؤكدة على أمثلة الكود (تشغيل حقيقي + سبب مكتوب في fixes.js)
+function withFixes(lesson) {
+  const f = contentFixes[lesson.num]
+  if (!f) return lesson
+  const next = { ...lesson }
+  if (f.code) {
+    next.code = (lesson.code || []).map((c, i) => {
+      const patch = f.code[i]
+      if (!patch) return c
+      const merged = { ...c }
+      if (patch.code) merged.code = patch.code
+      if (patch.output) merged.output = patch.output
+      if (patch.notes) merged.notes = [...(c.notes || []), ...patch.notes]
+      return merged
+    })
+  }
+  if (f.inlineCode) next.inlineCode = f.inlineCode
+  return next
+}
+
 function withSimple(lesson) {
   const s = simpleExplain[lesson.num]
   return s ? { ...lesson, simple: s } : lesson
@@ -79,9 +100,9 @@ function withSimple(lesson) {
 
 export const phases = rawPhases.map((p) => {
   const base = p.lessons.map((l) =>
-    withSimple(withRealOutput(withDepth({ ...l, phaseId: p.id, phaseTitle: p.title, phaseNum: p.num }), p.id))
+    withFixes(withSimple(withRealOutput(withDepth({ ...l, phaseId: p.id, phaseTitle: p.title, phaseNum: p.num }), p.id)))
   )
-  const extra = (expansionByPhase[p.id] || []).map((l) => ({ ...l, phaseTitle: p.title, phaseNum: p.num }))
+  const extra = (expansionByPhase[p.id] || []).map((l) => withFixes({ ...l, phaseTitle: p.title, phaseNum: p.num }))
   return { ...p, lessons: interleaveWithChapters(base, extra) }
 })
 

@@ -84,6 +84,24 @@ function clustersOf(list, terms, size = 3) {
 export default function LessonBody({ lesson }) {
   const simple = lesson.simple || {}
   const clusters = clustersOf(lesson.explain || [], lesson.terms || [], 3)
+  // بعض الفقرات بتقول «جرّب المثال التالي»، فالمثال بيتعرض بعد الفقرة دي بالظبط
+  const inlineMap = lesson.inlineCode || {}
+  const inlineIdx = new Set(Object.values(inlineMap).map(Number))
+  const renderCode = (c, i) => (
+    <CodeBlock
+      key={`ic-${i}`}
+      title={c.title}
+      lang={c.lang || 'python'}
+      code={c.code}
+      output={c.output}
+      outputKind={c.outputKind}
+      outputFiles={c.outputFiles}
+      outputReason={c.outputReason}
+      notes={c.notes}
+      blockId={`c-${i}`}
+      lessonNum={lesson.num}
+    />
+  )
   return (
     <div className="prose">
       <section className="block">
@@ -115,6 +133,9 @@ export default function LessonBody({ lesson }) {
                   block={`p-${item.idx}`}
                   anchor={(item.lead || item.rest).slice(0, 140)}
                 />
+                {inlineMap[item.idx] !== undefined && lesson.code?.[inlineMap[item.idx]]
+                  ? <div className="inline-code">{renderCode(lesson.code[inlineMap[item.idx]], inlineMap[item.idx])}</div>
+                  : null}
               </div>
             ))}
             <InlineArt
@@ -167,21 +188,7 @@ export default function LessonBody({ lesson }) {
       {lesson.code?.length ? (
         <section className="block">
           <BlockTitle icon={<IconCode size={16} />}>كود عملي — اكتبه وشغّله</BlockTitle>
-          {lesson.code.map((c, i) => (
-            <CodeBlock
-              key={i}
-              title={c.title}
-              lang={c.lang || 'python'}
-              code={c.code}
-              output={c.output}
-              outputKind={c.outputKind}
-              outputFiles={c.outputFiles}
-              outputReason={c.outputReason}
-              notes={c.notes}
-              blockId={`c-${i}`}
-              lessonNum={lesson.num}
-            />
-          ))}
+          {lesson.code.map((c, i) => (inlineIdx.has(i) ? null : renderCode(c, i)))}
           <Simple text={simple.code} label="اشرح الكود أبسط" />
         </section>
       ) : null}

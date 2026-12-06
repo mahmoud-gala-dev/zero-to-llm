@@ -328,3 +328,15 @@ code.cmd {
 
 .num-ltr { unicode-bidi: isolate; direction: ltr; }
 .lesson-head h1 { text-align: right; }
+
+/* أزرار اسأل نموذج ذكاء اصطناعي */
+.askai { margin-top: .9rem; padding: .7rem .8rem; border: 1px solid var(--line); border-radius: 14px; background: var(--panel-2); }
+.askai-label { display: flex; align-items: center; gap: .35rem; font-family: var(--font-head); font-size: .78rem; color: var(--muted); }
+.askai-btns { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .5rem; }
+.askai-btn { font-family: var(--font-head); font-size: .8rem; padding: .42rem .85rem; border-radius: 999px; border: 1px solid rgba(70,216,194,.55); background: rgba(70,216,194,.12); color: var(--teal); cursor: pointer; }
+.askai-btn:hover, .askai-btn:focus-visible { background: rgba(70,216,194,.22); }
+.askai-btn.claude { border-color: rgba(255,180,84,.55); background: rgba(255,180,84,.12); color: var(--amber); }
+.askai-btn.claude:hover, .askai-btn.claude:focus-visible { background: rgba(255,180,84,.22); }
+.askai-hint { margin-top: .45rem; font-size: .72rem; line-height: 1.7; color: var(--muted); }
+.inline-code { margin: .6rem 0 .9rem; }
+@media (max-width: 620px) { .askai-btn { flex: 1 1 auto; } }
