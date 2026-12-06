@@ -1,4 +1,5 @@
 import React from 'react'
+import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
 import { chat, loadSettings, activeProvider, AINotConfigured } from '../lib/aiClient.js'
 import { IconSparkle, IconClose } from '../art/icons.jsx'
@@ -117,17 +118,20 @@ export default function ExplainThis({ lesson }) {
 
   return (
     <>
-      {float ? (
-        <button
-          type="button"
-          className="ex-float"
-          style={{ left: float.x, top: float.y }}
-          onMouseDown={(e) => e.preventDefault()}
-          onClick={() => useSelection(float.text)}
-        >
-          <IconSparkle size={13} /> اشرح لي ده
-        </button>
-      ) : null}
+      {float
+        ? createPortal(
+            <button
+              type="button"
+              className="ex-float"
+              style={{ left: float.x, top: float.y }}
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => useSelection(float.text)}
+            >
+              <IconSparkle size={13} /> اشرح لي ده
+            </button>,
+            document.body
+          )
+        : null}
 
       <div className="explain-this">
         <button type="button" className="ex-open" onClick={() => { setOpen((o) => !o); setError('') }} aria-expanded={open}>
