@@ -1,0 +1,89 @@
+import React from 'react'
+import { Link, Navigate, useParams } from 'react-router-dom'
+import { getPhase, phases } from '../content/index.js'
+import { sceneForPhase } from '../art/scenes.js'
+import { ArtFrame } from '../art/ArtScene.jsx'
+import { useStore } from '../lib/store.jsx'
+import { Bar } from './Progress.jsx'
+import { IconArrow, IconCheck, IconTarget, IconRocket } from '../art/icons.jsx'
+
+export default function PhasePage() {
+  const { id } = useParams()
+  const phase = getPhase(id)
+  const { progress } = useStore()
+  if (!phase) return <Navigate to="/" replace />
+  const idx = phases.findIndex((p) => p.id === phase.id)
+  const prev = phases[idx - 1]
+  const next = phases[idx + 1]
+  const done = phase.lessons.filter((l) => progress[String(l.num)]?.status === 'done').length
+  const scene = sceneForPhase(phase.id)
+
+  return (
+    <div className="wrap">
+      <div className="section-eyebrow">المرحلة {phase.num} من 10</div>
+      <div className="phase-hero">
+        <div>
+          <h1>{phase.title}</h1>
+          <p className="lead" style={{ color: 'var(--ink-2)' }}>{phase.goal}</p>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '.6rem', marginTop: '.7rem' }}>
+            <div style={{ flex: 1, maxWidth: 320 }}><Bar value={done / phase.lessons.length} /></div>
+            <span style={{ fontSize: '.82rem', color: 'var(--muted)' }}>{done}/{phase.lessons.length} دروس مكتملة</span>
+          </div>
+        </div>
+        <ArtFrame scene={scene} caption={scene.caption} title={phase.title} />
+      </div>
+
+      <div className="grid two" style={{ marginTop: '1.3rem' }}>
+        <div className="card">
+          <h3><IconTarget size={16} /> ماذا ستتعلم في هذه المرحلة</h3>
+          <ul style={{ marginBottom: 0 }}>
+            {phase.outcomes.map((o, i) => <li key={i} style={{ fontSize: '.9rem', color: 'var(--ink-2)' }}>{o}</li>)}
+          </ul>
+        </div>
+        <div className="card">
+          <h3><IconRocket size={16} /> مشروع المرحلة</h3>
+          <p style={{ color: 'var(--ink)' }}><strong>{phase.project.name}</strong></p>
+          <p>{phase.project.desc}</p>
+          <ul style={{ marginBottom: 0 }}>
+            {phase.project.steps.map((s, i) => <li key={i} style={{ fontSize: '.88rem', color: 'var(--ink-2)' }}>{s}</li>)}
+          </ul>
+        </div>
+      </div>
+
+      {phase.intro?.length ? (
+        <div className="card" style={{ marginTop: '.9rem' }}>
+          <h3>قبل أن تبدأ</h3>
+          {phase.intro.map((p, i) => <p key={i} style={{ color: 'var(--ink-2)', fontSize: '.94rem' }}>{p}</p>)}
+          {phase.checkpoint ? (
+            <p style={{ marginBottom: 0, color: 'var(--teal)' }}><IconCheck size={15} /> <strong>معيار الانتقال:</strong> {phase.checkpoint}</p>
+          ) : null}
+        </div>
+      ) : null}
+
+      <div className="section-title">
+        <h2>دروس المرحلة</h2>
+        <span className="rule" />
+      </div>
+      <div className="lesson-cards">
+        {phase.lessons.map((l) => {
+          const st = progress[String(l.num)]?.status
+          return (
+            <Link to={`/lesson/${l.num}`} className="lesson-card" key={l.num}>
+              <span className="lc-num">{String(l.num).padStart(2, '0')}</span>
+              <span>
+                <span className="lc-title">{l.title}</span>
+                <span className="lc-sub" style={{ display: 'block' }}>{l.tagline}</span>
+              </span>
+              <span className="lc-state">{st === 'done' ? '✓ مكتمل' : st === 'started' ? 'قيد الدراسة' : `${l.minutes || 25} دقيقة`}</span>
+            </Link>
+          )
+        })}
+      </div>
+
+      <nav className="lesson-nav">
+        {prev ? <Link className="card link" to={`/phase/${prev.id}`}><div className="section-eyebrow">المرحلة السابقة</div><h3>{prev.num}. {prev.title}</h3></Link> : <span />}
+        {next ? <Link className="card link" to={`/phase/${next.id}`} style={{ textAlign: 'end' }}><div className="section-eyebrow">المرحلة التالية <IconArrow size={14} /></div><h3>{next.num}. {next.title}</h3></Link> : <span />}
+      </nav>
+    </div>
+  )
+}
