@@ -1,5 +1,6 @@
 import React from 'react'
 import CodeBlock from './CodeBlock.jsx'
+import { REPO, BRANCH } from '../content/phases-meta.js'
 import Quiz from './Quiz.jsx'
 import {
   IconBook, IconSparkle, IconCode, IconTarget, IconFire, IconLayers, IconQuiz, IconCheck, IconNote,
@@ -129,6 +130,31 @@ export default function LessonBody({ lesson }) {
           <Quiz lessonNum={lesson.num} quiz={lesson.quiz} />
         </section>
       ) : null}
+
+
+      <section className="block">
+        <BlockTitle icon={<IconCode size={16} />}>ملفات الدرس — كود واختبار جاهزين</BlockTitle>
+        <div className="card">
+          <p style={{ fontSize: '.86rem', color: 'var(--ink-2)', marginTop: 0 }}>
+            نسخة كاملة من كود هذا الدرس في ملف واحد، مع ملف اختبار بسيط تتأكد به أن كل شيء يعمل.
+          </p>
+          <ul style={{ fontSize: '.86rem', margin: '0 0 .6rem' }}>
+            <li><code>lesson.py</code> — كل أمثلة الدرس في ملف واحد جاهز للتشغيل</li>
+            <li><code>test_lesson.py</code> — اختبار بسيط: يشغّل الملف ويتأكد من المخرجات</li>
+          </ul>
+          <p style={{ fontSize: '.8rem', color: 'var(--ink-2)', margin: '0 0 .35rem' }}>التشغيل:</p>
+          <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 .8rem' }}>
+            <li style={{ marginBottom: '.25rem' }}><code className="cmd">cd lessons/L{String(lesson.num).padStart(2, '0')}</code></li>
+            <li style={{ marginBottom: '.25rem' }}><code className="cmd">python lesson.py</code></li>
+            <li><code className="cmd">python test_lesson.py</code></li>
+          </ul>
+          <div style={{ display: 'flex', gap: '.5rem', flexWrap: 'wrap' }}>
+            <a className="btn sm primary" href={`${REPO}/tree/${BRANCH}/lessons/L${String(lesson.num).padStart(2, '0')}`} target="_blank" rel="noreferrer">مجلد الدرس على GitHub</a>
+            <a className="btn sm ghost" href={`${REPO}/raw/${BRANCH}/lessons/L${String(lesson.num).padStart(2, '0')}/lesson.py`} target="_blank" rel="noreferrer">تنزيل lesson.py</a>
+            <a className="btn sm ghost" href={`${REPO}/raw/${BRANCH}/lessons/L${String(lesson.num).padStart(2, '0')}/test_lesson.py`} target="_blank" rel="noreferrer">تنزيل test_lesson.py</a>
+          </div>
+        </div>
+      </section>
 
       {lesson.checkpoint ? (
         <section className="block">
