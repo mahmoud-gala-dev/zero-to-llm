@@ -4,6 +4,7 @@ import { REPO, BRANCH } from '../content/phases-meta.js'
 import { InlineArt, MoodCard, MOTIF_KEYS } from '../art/InlineArt.jsx'
 import BlockComments from './BlockComments.jsx'
 import Quiz from './Quiz.jsx'
+import ChapterQuiz from './ChapterQuiz.jsx'
 import {
   IconBook, IconSparkle, IconCode, IconTarget, IconFire, IconLayers, IconQuiz, IconCheck, IconNote,
 } from '../art/icons.jsx'
@@ -81,7 +82,7 @@ function clustersOf(list, terms, size = 3) {
   return out
 }
 
-export default function LessonBody({ lesson }) {
+export default function LessonBody({ lesson, chapterQuiz }) {
   const simple = lesson.simple || {}
   const clusters = clustersOf(lesson.explain || [], lesson.terms || [], 3)
   // بعض الفقرات بتقول «جرّب المثال التالي»، فالمثال بيتعرض بعد الفقرة دي بالظبط
@@ -245,7 +246,9 @@ export default function LessonBody({ lesson }) {
       {lesson.quiz?.length ? (
         <section className="block">
           <BlockTitle icon={<IconQuiz size={16} />}>اختبر فهمك ({lesson.quiz.length} أسئلة)</BlockTitle>
-          <Quiz lessonNum={lesson.num} quiz={lesson.quiz} />
+          <ChapterQuiz quiz={chapterQuiz} />
+
+      <Quiz lessonNum={lesson.num} quiz={lesson.quiz} />
         </section>
       ) : null}
 

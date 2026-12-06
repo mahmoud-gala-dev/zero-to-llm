@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
-import { getLesson, getPhaseOfLesson, getNeighbours, labelOf, totalLessons } from '../content/index.js'
+import { getLesson, getPhaseOfLesson, getNeighbours, labelOf, totalLessons, getChapterQuiz } from '../content/index.js'
 import { sceneForLesson } from '../art/scenes.js'
 import { ArtFrame } from '../art/ArtScene.jsx'
 import { useStore } from '../lib/store.jsx'
@@ -49,7 +49,7 @@ export default function LessonPage() {
 
       <div className="lesson-layout">
         <HighlightLayer lessonNum={lesson.num}>
-          <LessonBody lesson={lesson} />
+          <LessonBody lesson={lesson} chapterQuiz={getChapterQuiz(lesson.num)} />
         </HighlightLayer>
         <div className="lesson-rail">
           <NotesRail lesson={lesson} />

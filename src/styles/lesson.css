@@ -343,3 +343,21 @@ code.cmd {
 
 /* مدخل الدرس */
 .lesson-intro { border-inline-start: 3px solid var(--teal); background: rgba(70,216,194,.07); border-radius: 12px; padding: .8rem .95rem; font-size: .95rem; line-height: 2; color: var(--ink-2); }
+
+/* اختبار آخر التاب */
+.cq-lead { font-size: .85rem; color: var(--muted); line-height: 1.8; margin-bottom: .6rem; }
+.cq-q { border: 1px solid var(--line); border-radius: 12px; padding: .7rem .8rem; margin-bottom: .6rem; background: var(--panel-2); }
+.cq-q.ok { border-color: rgba(125,224,138,.5); }
+.cq-q.bad { border-color: rgba(255,123,169,.55); }
+.cq-q-head { display: flex; gap: .45rem; font-family: var(--font-head); font-size: .88rem; margin-bottom: .45rem; }
+.cq-n { color: var(--teal); font-weight: 700; }
+.cq-opts { display: flex; flex-wrap: wrap; gap: .35rem .8rem; }
+.cq-opt { display: inline-flex; align-items: center; gap: .3rem; font-size: .85rem; color: var(--ink-2); cursor: pointer; }
+.cq-why { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin-top: .45rem; font-size: .8rem; color: var(--muted); }
+.cq-link { color: var(--teal); font-size: .78rem; }
+.cq-foot { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; margin-top: .5rem; }
+.cq-btn { font-family: var(--font-head); font-size: .82rem; padding: .4rem .9rem; border-radius: 999px; border: 1px solid rgba(70,216,194,.55); background: rgba(70,216,194,.12); color: var(--teal); cursor: pointer; }
+.cq-btn:disabled { opacity: .45; cursor: not-allowed; }
+.cq-result { font-size: .85rem; color: var(--ink-2); }
+.cq-review { margin-top: .25rem; font-size: .8rem; color: var(--muted); }
+.cq-review a { color: var(--amber); }

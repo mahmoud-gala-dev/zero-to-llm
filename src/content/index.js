@@ -117,6 +117,36 @@ export const phases = rawPhases.map((p) => {
 export const allLessons = phases.flatMap((p) => p.lessons)
 export const totalLessons = allLessons.length
 
+// اختبار آخر كل تاب: بنجمع سؤال واحد من دروس التاب، والدرس الأخير في التاب هو اللي بيعرضه
+function buildChapterQuizzes() {
+  const map = new Map()
+  for (const p of phases) {
+    for (const group of chaptersOf(p)) {
+      const lessons = [group.overview, ...group.items].filter(Boolean)
+      const withQuiz = lessons.filter((l) => Array.isArray(l.quiz) && l.quiz.length)
+      if (withQuiz.length < 2) continue
+      const want = Math.min(4, withQuiz.length)
+      const step = Math.max(1, Math.floor(withQuiz.length / want))
+      const picked = []
+      for (let i = 0; i < withQuiz.length && picked.length < want; i += step) picked.push(withQuiz[i])
+      const questions = picked.map((l) => {
+        const q = l.quiz[0]
+        return { q: q.q, options: q.options, answer: q.answer, why: q.why, lessonNum: l.num, lessonLabel: l.label || String(l.num) }
+      })
+      const last = lessons[lessons.length - 1]
+      const chapterTitle = group.overview ? group.overview.title : p.title
+      map.set(last.num, { chapterId: group.overview ? group.overview.num : p.num, chapterTitle, questions })
+    }
+  }
+  return map
+}
+
+const chapterQuizFor = buildChapterQuizzes()
+
+export function getChapterQuiz(num) {
+  return chapterQuizFor.get(Number(num)) || null
+}
+
 const lessonByNum = new Map(allLessons.map((l) => [l.num, l]))
 const phaseById = new Map(phases.map((p) => [p.id, p]))
 
