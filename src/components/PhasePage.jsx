@@ -107,7 +107,7 @@ export default function PhasePage() {
         <div className="chapter-block" key={group.overview ? group.overview.num : 'x'}>
           <div className="chapter-head">
             <h3>{group.overview ? group.overview.title : 'دروس إضافية'}</h3>
-            <span className="chapter-count">{group.items.length} درسًا مفصّلًا</span>
+            <span className="chapter-count">{group.items.length} دروس مفصّلة</span>
           </div>
           {group.overview ? (
             <Link to={`/lesson/${group.overview.num}`} className="lesson-card overview" key={group.overview.num}>
