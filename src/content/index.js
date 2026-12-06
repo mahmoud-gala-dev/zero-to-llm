@@ -14,16 +14,41 @@ import { simpleExplain } from './simple.js'
 
 const rawPhases = [p1, p2, p3, p4, p5, p6, p7, p8, p9, p10]
 
+// إزالة التكرار: بعض الفقرات الإضافية في deepen.js كانت تعيد نفس فقرة الدرس الأصلية.
+function uniqText(list) {
+  const seen = new Set()
+  const out = []
+  for (const item of list || []) {
+    const key = String(item).replace(/\s+/g, ' ').trim()
+    if (!key || seen.has(key)) continue
+    seen.add(key)
+    out.push(item)
+  }
+  return out
+}
+
+function uniqByTitle(list, key = 'title') {
+  const seen = new Set()
+  const out = []
+  for (const item of list || []) {
+    const k = String(item?.[key] ?? item).replace(/\s+/g, ' ').trim()
+    if (!k || seen.has(k)) continue
+    seen.add(k)
+    out.push(item)
+  }
+  return out
+}
+
 // كل درس يحصل على فقراته الإضافية من deepen.js (شرح أعمق، أمثلة، أخطاء، ملخص)
 function withDepth(l) {
   const d = deepen[l.num]
   if (!d) return l
   return {
     ...l,
-    explain: [...(l.explain || []), ...(d.explain || [])],
-    analogies: [...(l.analogies || []), ...(d.analogies || [])],
-    mistakes: [...(l.mistakes || []), ...(d.mistakes || [])],
-    summary: [...(l.summary || []), ...(d.summary || [])],
+    explain: uniqText([...(l.explain || []), ...(d.explain || [])]),
+    analogies: uniqByTitle([...(l.analogies || []), ...(d.analogies || [])]),
+    mistakes: uniqByTitle([...(l.mistakes || []), ...(d.mistakes || [])]),
+    summary: uniqText([...(l.summary || []), ...(d.summary || [])]),
   }
 }
 

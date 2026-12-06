@@ -1,6 +1,7 @@
 import React from 'react'
 import CodeBlock from './CodeBlock.jsx'
 import { REPO, BRANCH } from '../content/phases-meta.js'
+import { InlineArt, MoodCard, MOTIF_KEYS } from '../art/InlineArt.jsx'
 import Quiz from './Quiz.jsx'
 import {
   IconBook, IconSparkle, IconCode, IconTarget, IconFire, IconLayers, IconQuiz, IconCheck, IconNote,
@@ -28,8 +29,29 @@ function Simple({ text, label = 'اشرح لي تاني (أبسط)' }) {
   )
 }
 
+
+// تقسيم الفقرة: أول جملة تبقى عنوانًا صغيرًا، والباقي نص. من غير اختراع كلام جديد.
+function splitLead(text) {
+  const t = String(text || '').trim()
+  const m = t.match(/^(.{18,100}?[.؟!:])\s+(.+)$/s)
+  if (!m) return { lead: null, rest: t }
+  const lead = m[1].replace(/[.:]$/, '').trim()
+  const rest = m[2].trim()
+  if (rest.length < 60) return { lead: null, rest: t }
+  return { lead, rest }
+}
+
+const ACCENTS = ['#46d8c2', '#ffb454', '#ff7ba9', '#8b7bff', '#5ad2ff', '#7de08a']
+
+function clustersOf(list, size = 3) {
+  const out = []
+  for (let i = 0; i < list.length; i += size) out.push(list.slice(i, i + size).map((text, k) => ({ ...splitLead(text), idx: i + k })))
+  return out
+}
+
 export default function LessonBody({ lesson }) {
   const simple = lesson.simple || {}
+  const clusters = clustersOf(lesson.explain || [], 3)
   return (
     <div className="prose">
       <section className="block">
@@ -39,11 +61,27 @@ export default function LessonBody({ lesson }) {
         </div>
       </section>
 
-      <section className="block">
+      <section className="block explain-block">
         <BlockTitle icon={<IconBook size={16} />}>الشرح ببساطة</BlockTitle>
-        {lesson.explain.map((p, i) => (
-          <p key={i} data-block={`p-${i}`}>{p}</p>
+        {clusters.map((cluster, ci) => (
+          <div className="explain-cluster" key={ci}>
+            {cluster.map((item, pi) => (
+              <div className="explain-item" key={pi}>
+                {item.lead ? <h3 className="sub-head">{item.lead}</h3> : null}
+                <p data-block={`p-${item.idx}`}>{item.rest}</p>
+              </div>
+            ))}
+            <InlineArt
+              motif={MOTIF_KEYS[(lesson.num * 3 + ci) % MOTIF_KEYS.length]}
+              accent={ACCENTS[lesson.num % ACCENTS.length]}
+            />
+          </div>
         ))}
+        <MoodCard
+          mood="thinking"
+          title="لو حسّيت إن الجزء ده تقيل"
+          text="ده طبيعي في أول مرة. افتح «اشرح لي تاني» تحت، أو ارجع للدرس اللي قبله — الترتيب مبني على بعضه."
+        />
         <Simple text={simple.explain} />
       </section>
 

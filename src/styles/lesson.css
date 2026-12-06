@@ -241,3 +241,50 @@ code.cmd {
   .cf-head .cz-txt { display: none; }
   .cz-val { min-width: 2.4em; }
 }
+
+/* تنسيق أوضح للشرح: عناوين فرعية لكل مجموعة، مسافات مريحة، ورسومات داخل الشرح */
+.explain-block .explain-cluster { margin-bottom: 1.5rem; }
+.explain-item { margin-bottom: 1.15rem; }
+.sub-head {
+  font-family: var(--font-head);
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--ink);
+  margin: 1.35rem 0 .45rem;
+  padding-inline-start: .6rem;
+  border-inline-start: 3px solid var(--teal);
+  line-height: 1.5;
+  text-wrap: balance;
+}
+.explain-item p { margin: 0; line-height: 2; font-size: 1.01rem; color: var(--ink-2); }
+.prose p { max-width: 68ch; }
+
+.inline-art {
+  margin: 1.1rem 0 1.4rem;
+  padding: .9rem 1rem .6rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: linear-gradient(160deg, rgba(70,216,194,.06), rgba(139,123,255,.06));
+}
+.inline-art svg { max-height: 120px; }
+.inline-art figcaption {
+  margin-top: .5rem;
+  font-family: var(--font-head);
+  font-size: .76rem;
+  color: var(--muted);
+  direction: rtl;
+  text-align: start;
+}
+.mood-card {
+  display: flex; align-items: center; gap: .8rem;
+  margin: 1.2rem 0 1.4rem; padding: .8rem 1rem;
+  border: 1px dashed rgba(255,180,84,.45); border-radius: 16px;
+  background: rgba(255,180,84,.07); color: var(--amber, #ffb454);
+}
+.mood-card strong { display: block; font-family: var(--font-head); font-size: .9rem; color: var(--ink); margin-bottom: .2rem; }
+.mood-card p { margin: 0; font-size: .86rem; line-height: 1.85; color: var(--ink-2); max-width: 60ch; }
+@media (max-width: 520px) {
+  .sub-head { font-size: .96rem; }
+  .explain-item p { line-height: 1.95; }
+  .inline-art { padding: .7rem .7rem .45rem; }
+}
