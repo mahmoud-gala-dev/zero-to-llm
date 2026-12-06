@@ -18,6 +18,17 @@ if (redirected) {
 const bootSk = document.getElementById('boot-sk')
 if (bootSk) bootSk.remove()
 
+// فشل تحميل أي ملف ديناميكي: إعادة تحميل واحدة فقط (بحارس زمني)
+window.addEventListener('vite:preloadError', (e) => {
+  const key = 'z2l-chunk-reload'
+  const last = Number(sessionStorage.getItem(key) || 0)
+  if (Date.now() - last > 15000) {
+    e.preventDefault()
+    sessionStorage.setItem(key, String(Date.now()))
+    window.location.reload()
+  }
+})
+
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <BrowserRouter basename="/zero-to-llm">

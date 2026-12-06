@@ -9,8 +9,23 @@ import PhasePage from './components/PhasePage.jsx'
 import { SkeletonPage } from './components/Skeleton.jsx'
 
 // صفحات قليلة الزيارة: بتتحمّل في ملف منفصل، فالهيكل العظمي بيظهر بدل شاشة فاضية
-const TimelinePage = lazy(() => import('./components/TimelinePage.jsx'))
-const GlossaryPage = lazy(() => import('./components/GlossaryPage.jsx'))
+// لو الملف المطلوب اتشال من السيرفر (نشر جديد)، نعيد تحميل الصفحة مرة واحدة بس عشان ناخد النسخة الجديدة
+function lazyWithReload(loader) {
+  return lazy(() =>
+    loader().catch((err) => {
+      const key = 'z2l-chunk-reload'
+      const last = Number(sessionStorage.getItem(key) || 0)
+      if (Date.now() - last > 15000) {
+        sessionStorage.setItem(key, String(Date.now()))
+        window.location.reload()
+        return new Promise(() => {})
+      }
+      throw err
+    })
+  )
+}
+const TimelinePage = lazyWithReload(() => import('./components/TimelinePage.jsx'))
+const GlossaryPage = lazyWithReload(() => import('./components/GlossaryPage.jsx'))
 
 export default function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false)
