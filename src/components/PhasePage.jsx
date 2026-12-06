@@ -41,7 +41,7 @@ export default function PhasePage() {
       <div className="section-eyebrow">المرحلة {phase.num} من 10</div>
       <div className="phase-hero">
         <div>
-          <h1><TitleText text={phase.title} /></h1>
+          <h1 className={phase.title.length > 22 ? 'phase-title-long' : undefined}><TitleText text={phase.title} /></h1>
           <p className="lead" style={{ color: 'var(--ink-2)' }}>{phase.goal}</p>
           <div style={{ display: 'flex', alignItems: 'center', gap: '.6rem', marginTop: '.7rem' }}>
             <div style={{ flex: 1, maxWidth: 320 }}><Bar value={done / phase.lessons.length} /></div>
