@@ -76,8 +76,8 @@ export function CloudflareWorkerFigure() {
         <text x="404" y="270" textAnchor="end" fontSize="11" fill="#cfe0ff">Settings ← Bindings</text>
         <text x="404" y="290" textAnchor="end" fontSize="11" fill="#8fa4c8">Workers AI، والاسم: AI</text>
         <Badge x={28} y={242} n="4" />
-        <text x="556" y="270" textAnchor="end" fontSize="9" fill="#8fa4c8">الرابط بعد النشر:</text>
-        <text x="556" y="286" textAnchor="end" fontSize="9" fill="#7de08a">ztl-ai-proxy.اسمك.workers.dev</text>
+        <text x="618" y="268" textAnchor="end" fontSize="10.5" fill="#8fa4c8">الرابط بعد النشر:</text>
+        <text x="618" y="288" textAnchor="end" fontSize="10.5" fill="#7de08a">ztl-ai-proxy.اسمك.workers.dev</text>
       </svg>
     </Frame>
   )
