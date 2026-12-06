@@ -8,12 +8,26 @@ import p7 from './phases/p07.js'
 import p8 from './phases/p08.js'
 import p9 from './phases/p09.js'
 import p10 from './phases/p10.js'
+import { deepen } from './deepen.js'
 
 const rawPhases = [p1, p2, p3, p4, p5, p6, p7, p8, p9, p10]
 
+// كل درس يحصل على فقراته الإضافية من deepen.js (شرح أعمق، أمثلة، أخطاء، ملخص)
+function withDepth(l) {
+  const d = deepen[l.num]
+  if (!d) return l
+  return {
+    ...l,
+    explain: [...(l.explain || []), ...(d.explain || [])],
+    analogies: [...(l.analogies || []), ...(d.analogies || [])],
+    mistakes: [...(l.mistakes || []), ...(d.mistakes || [])],
+    summary: [...(l.summary || []), ...(d.summary || [])],
+  }
+}
+
 export const phases = rawPhases.map((p) => ({
   ...p,
-  lessons: p.lessons.map((l) => ({ ...l, phaseId: p.id, phaseTitle: p.title, phaseNum: p.num })),
+  lessons: p.lessons.map((l) => withDepth({ ...l, phaseId: p.id, phaseTitle: p.title, phaseNum: p.num })),
 }))
 
 export const allLessons = phases.flatMap((p) => p.lessons)
