@@ -5,7 +5,7 @@ export default [
     chapterTitle: "التخصيص باستخدام Fine-Tuning",
     items: [
       {
-        title: "الفرق بين Pretraining وFine-Tuning",
+        title: "الفرق بين Pretraining/Fine-Tuning",
         goal: "أن تعرف أين يتدرب النموذج وماذا يتغير في كل مرحلة.",
         explain: [
           "التدريب المسبق يبني اللغة من الصفر على بيانات ضخمة. الضبط الدقيق fine-tuning يأخذ نموذجًا جاهزًا ويعدله لمهمة محددة ببيانات صغيرة.",
@@ -25,7 +25,7 @@ export default [
         ],
         code: [
           {
-            title: "الفرق بين Pretraining وFine-Tuning",
+            title: "الفرق بين Pretraining/Fine-Tuning",
             lang: 'python',
             code: "import torch, torch.nn as nn\ntorch.manual_seed(0)\nmodel = nn.Sequential(nn.Linear(64, 128), nn.ReLU(), nn.Linear(128, 32), nn.ReLU(), nn.Linear(32, 4))\ntotal = sum(p.numel() for p in model.parameters())\nhead = sum(p.numel() for p in model[-1].parameters())\nprint(\"all params\", total)\nprint(\"head only\", head)\nprint(\"ratio\", round(head / total, 3))",
             output: "all params 12580\nhead only 132\nratio 0.01",
