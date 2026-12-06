@@ -2,16 +2,56 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import { IconQuiz, IconCheck } from '../art/icons.jsx'
 import Isolate from '../lib/Isolate.jsx'
+import { db } from '../lib/db.js'
 
 // اختبار آخر التاب: أسئلة مأخوذة من دروس التاب نفسه، وكل سؤال مربوط بدرسه
 export default function ChapterQuiz({ quiz }) {
   const [picked, setPicked] = React.useState({})
   const [checked, setChecked] = React.useState(false)
+  const [saved, setSaved] = React.useState(null)
+  const key = quiz ? `chapterQuiz:${quiz.chapterId}` : ''
+
+  React.useEffect(() => {
+    let alive = true
+    setPicked({})
+    setChecked(false)
+    setSaved(null)
+    if (!key) return () => {}
+    db.getKV(key, null).then((v) => {
+      if (!alive || !v) return
+      setSaved(v)
+      if (v.picked) setPicked(v.picked)
+      if (v.checked) setChecked(true)
+    })
+    return () => {
+      alive = false
+    }
+  }, [key])
+
   if (!quiz || !quiz.questions?.length) return null
 
   const right = quiz.questions.filter((q, i) => picked[i] === q.answer)
   const wrong = quiz.questions.filter((q, i) => picked[i] !== undefined && picked[i] !== q.answer)
   const answeredAll = quiz.questions.every((q, i) => picked[i] !== undefined)
+
+  function choose(i, oi) {
+    if (checked) return
+    setPicked((p) => ({ ...p, [i]: oi }))
+  }
+
+  function check() {
+    setChecked(true)
+    const payload = { picked, checked: true, score: right.length, total: quiz.questions.length, t: Date.now() }
+    setSaved(payload)
+    db.setKV(key, payload)
+  }
+
+  function reset() {
+    setPicked({})
+    setChecked(false)
+    setSaved(null)
+    db.setKV(key, null)
+  }
 
   return (
     <section className="block chapter-quiz">
@@ -21,6 +61,7 @@ export default function ChapterQuiz({ quiz }) {
       </div>
       <p className="cq-lead">
         {quiz.questions.length} أسئلة من دروس التاب. لو غلطت في سؤال، هنقولك ترجع لأنهي درس بالظبط.
+        {saved ? ' نتيجتك محفوظة على جهازك.' : ''}
       </p>
       {quiz.questions.map((q, i) => {
         const state = !checked ? '' : picked[i] === q.answer ? 'ok' : 'bad'
@@ -37,7 +78,8 @@ export default function ChapterQuiz({ quiz }) {
                     type="radio"
                     name={`cq-${quiz.chapterId}-${i}`}
                     checked={picked[i] === oi}
-                    onChange={() => setPicked((p) => ({ ...p, [i]: oi }))}
+                    disabled={checked}
+                    onChange={() => choose(i, oi)}
                   />
                   <span><Isolate text={o} /></span>
                 </label>
@@ -58,9 +100,15 @@ export default function ChapterQuiz({ quiz }) {
         )
       })}
       <div className="cq-foot">
-        <button type="button" className="cq-btn" disabled={!answeredAll} onClick={() => setChecked(true)}>
-          صحّح الاختبار
-        </button>
+        {!checked ? (
+          <button type="button" className="cq-btn" disabled={!answeredAll} onClick={check}>
+            صحّح الاختبار
+          </button>
+        ) : (
+          <button type="button" className="cq-btn ghost" onClick={reset}>
+            ابدأ الاختبار من جديد
+          </button>
+        )}
         {checked ? (
           <div className="cq-result">
             <strong>{right.length} من {quiz.questions.length} صح.</strong>

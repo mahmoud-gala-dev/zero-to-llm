@@ -364,3 +364,7 @@ code.cmd {
 
 /* عزل التعبيرات اللاتينية جوه نص عربي */
 .bdi-ltr { unicode-bidi: isolate; direction: ltr; display: inline-block; }
+
+/* زرار تصفير اختبار التاب */
+.cq-btn.ghost { border-color: var(--line); background: transparent; color: var(--muted); }
+.cq-btn.ghost:hover { color: var(--ink); border-color: rgba(255,255,255,.3); }
