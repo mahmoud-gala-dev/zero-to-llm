@@ -8,6 +8,22 @@ import { Bar } from './Progress.jsx'
 import { IconArrow, IconCheck, IconTarget, IconRocket, IconCode, IconDownload, IconFire } from '../art/icons.jsx'
 import { phaseMeta, REPO, BRANCH } from '../content/phases-meta.js'
 
+// العنوان مختلط عربي/لاتيني: نمنع كسر الكلمات اللاتينية بين سطرين
+function TitleText({ text }) {
+  const parts = String(text).split(/([A-Za-z][A-Za-z0-9 .+#/&-]*[A-Za-z0-9+#/])/)
+  return (
+    <>
+      {parts.map((p, i) =>
+        /^[A-Za-z]/.test(p) ? (
+          <span key={i} style={{ whiteSpace: 'nowrap' }}>{p}</span>
+        ) : (
+          <React.Fragment key={i}>{p}</React.Fragment>
+        )
+      )}
+    </>
+  )
+}
+
 export default function PhasePage() {
   const { id } = useParams()
   const phase = getPhase(id)
@@ -25,7 +41,7 @@ export default function PhasePage() {
       <div className="section-eyebrow">المرحلة {phase.num} من 10</div>
       <div className="phase-hero">
         <div>
-          <h1>{phase.title}</h1>
+          <h1><TitleText text={phase.title} /></h1>
           <p className="lead" style={{ color: 'var(--ink-2)' }}>{phase.goal}</p>
           <div style={{ display: 'flex', alignItems: 'center', gap: '.6rem', marginTop: '.7rem' }}>
             <div style={{ flex: 1, maxWidth: 320 }}><Bar value={done / phase.lessons.length} /></div>
