@@ -16,6 +16,7 @@ import { contentFixes } from './fixes.js'
 import { lessonIntros } from './intros.js'
 import { bidiCleanLesson } from './bidi.js'
 import { guideLesson } from './guide.js'
+import { lessonWalks } from './walk.js'
 
 const rawPhases = [p1, p2, p3, p4, p5, p6, p7, p8, p9, p10]
 
@@ -96,6 +97,12 @@ function withFixes(lesson) {
   return next
 }
 
+// مثال كامل + شرح سطر بسطر (المثال والناتج متشغّلين فعليًا في walk.js)
+function withWalk(lesson) {
+  const w = lessonWalks[lesson.num]
+  return w ? { ...lesson, walk: w } : lesson
+}
+
 // مدخل قصير في أول كل درس
 function withIntro(lesson) {
   const intro = lessonIntros[lesson.num]
@@ -109,7 +116,7 @@ function withSimple(lesson) {
 
 export const phases = rawPhases.map((p) => {
   const base = p.lessons.map((l) =>
-    bidiCleanLesson(withIntro(withFixes(withSimple(withRealOutput(withDepth({ ...l, phaseId: p.id, phaseTitle: p.title, phaseNum: p.num }), p.id)))))
+    bidiCleanLesson(withWalk(withIntro(withFixes(withSimple(withRealOutput(withDepth({ ...l, phaseId: p.id, phaseTitle: p.title, phaseNum: p.num }), p.id))))))
   )
   const extra = (expansionByPhase[p.id] || []).map((l) => bidiCleanLesson(withIntro(withFixes({ ...l, phaseTitle: p.title, phaseNum: p.num }))))
   return { ...p, lessons: interleaveWithChapters(base, extra) }

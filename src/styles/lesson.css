@@ -17,9 +17,9 @@
 
 .lesson-hero-art { margin-bottom: 1.1rem; }
 
-.block { margin-bottom: 1.5rem; }
-.block-title { display: flex; align-items: center; gap: .5rem; margin-bottom: .6rem; }
-.block-title h2 { margin: 0; font-size: 1.16rem; }
+.block { margin-bottom: 2.6rem; }
+.block-title { display: flex; align-items: center; gap: .55rem; margin-bottom: 1rem; padding-bottom: .55rem; border-bottom: 1px solid var(--line-soft); }
+.block-title h2 { margin: 0; font-size: 1.32rem; color: var(--ink); letter-spacing: -.2px; }
 .block-title .bt-ico {
   width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center;
   background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(255,180,84,.28); flex: 0 0 30px;
@@ -244,23 +244,36 @@ code.cmd {
 }
 
 /* تنسيق أوضح للشرح: عناوين فرعية لكل مجموعة، مسافات مريحة، ورسومات داخل الشرح */
-.explain-block .explain-cluster { margin-bottom: 1.5rem; }
-.explain-item { margin-bottom: 1.15rem; }
+.explain-block .explain-cluster { margin-bottom: 1.6rem; }
+/* فاصل واضح بين كل مجموعة معلومات واللي بعدها */
+.explain-cluster + .explain-cluster {
+  border-top: 1px solid var(--line);
+  padding-top: 1.8rem;
+  margin-top: .2rem;
+}
+.explain-item { padding-bottom: .2rem; }
+/* فاصل رفيع بين كل نقطة معلومة واللي بعدها */
+.explain-item + .explain-item {
+  border-top: 1px dashed var(--line-soft);
+  margin-top: 1.35rem;
+  padding-top: 1.35rem;
+}
 .sub-head {
   font-family: var(--font-head);
-  font-size: 1.02rem;
+  font-size: 1.22rem;
   font-weight: 800;
-  color: var(--ink);
-  margin: 1.35rem 0 .45rem;
-  padding-inline-start: .6rem;
-  border-inline-start: 3px solid var(--teal);
+  color: var(--teal);
+  margin: 2.1rem 0 .8rem;
+  padding-inline-start: .75rem;
+  border-inline-start: 4px solid var(--teal);
   line-height: 1.5;
   text-wrap: balance;
 }
-.explain-p { margin: 0 0 1rem; line-height: 2; font-size: 1.01rem; color: var(--ink-2); }
+.explain-cluster > .sub-head:first-child { margin-top: .2rem; }
+.explain-p { margin: 0 0 .3rem; line-height: 2.05; font-size: 1.02rem; color: var(--ink-2); }
 .lead-in { color: var(--ink); font-weight: 700; }
 /* جملة البداية الغامقة على سطرها، والباقي تحتها بمسافة واضحة */
-.explain-p .lead-in { display: block; margin: 0 0 .32em; line-height: 1.65; }
+.explain-p .lead-in { display: block; margin: 0 0 .45em; line-height: 1.7; font-size: 1.07rem; }
 .explain-p .lead-rest { display: block; }
 /* الفقرة تاخد عرض عمودها كامل، عشان مايبقاش فيه فراغ بين النص والشريط الجانبي */
 .prose p { max-width: 88ch; }
@@ -291,7 +304,7 @@ code.cmd {
 .mood-card strong { display: block; font-family: var(--font-head); font-size: .9rem; color: var(--ink); margin-bottom: .2rem; }
 .mood-card p { margin: 0; font-size: .86rem; line-height: 1.85; color: var(--ink-2); max-width: 60ch; }
 @media (max-width: 520px) {
-  .sub-head { font-size: .96rem; }
+  .sub-head { font-size: 1.1rem; margin-top: 1.7rem; }
   .explain-item p { line-height: 1.95; }
   .inline-art { padding: .7rem .7rem .45rem; }
 }
@@ -452,3 +465,32 @@ code.cmd {
 .ai-quiz-tag { font-size: .68rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: .1rem .5rem; }
 .ai-quiz-lead { font-size: .82rem; color: var(--ink-2); line-height: 1.95; margin: .5rem 0 0; }
 .ai-quiz .cq-q { margin-top: .7rem; }
+
+/* ===== مثال كامل + شرح سطر بسطر ===== */
+.walk-block { margin-top: .5rem; }
+.walk-lead { font-size: .95rem; color: var(--ink-2); line-height: 1.95; margin: 0 0 .9rem; max-width: 80ch; }
+.walk-steps { margin-top: 1.2rem; display: grid; gap: .2rem; }
+.walk-steps-title {
+  font-family: var(--font-head); font-size: .88rem; color: var(--amber);
+  margin-bottom: .5rem; padding-bottom: .4rem; border-bottom: 1px dashed rgba(255,180,84,.35);
+}
+.walk-step { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); gap: .7rem; padding: .75rem 0; }
+.walk-step + .walk-step { border-top: 1px solid var(--line-soft); }
+.walk-num {
+  width: 2.2rem; height: 2.2rem; border-radius: 50%; display: grid; place-items: center;
+  font-family: var(--mono); font-size: .78rem; font-weight: 700;
+  color: var(--amber); background: var(--amber-soft); border: 1px solid rgba(255,180,84,.3);
+}
+.walk-body { min-width: 0; }
+.walk-code-line {
+  display: block; direction: ltr; text-align: left; font-family: var(--mono); font-size: .82rem;
+  color: #9fe8d8; background: #0a1024; border: 1px solid var(--line); border-radius: 8px;
+  padding: .35rem .6rem; margin-bottom: .45rem; overflow-x: auto; white-space: pre;
+}
+html[data-theme='light'] .walk-code-line { background: #1b2033; color: #b6f0e3; }
+.walk-why { margin: 0; font-size: .93rem; line-height: 1.95; color: var(--ink-2); }
+@media (max-width: 520px) {
+  .walk-step { grid-template-columns: 1.8rem minmax(0, 1fr); gap: .5rem; }
+  .walk-num { width: 1.8rem; height: 1.8rem; font-size: .7rem; }
+  .walk-code-line { font-size: .76rem; }
+}

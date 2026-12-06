@@ -6,6 +6,7 @@ import BlockComments from './BlockComments.jsx'
 import Quiz from './Quiz.jsx'
 import ChapterQuiz from './ChapterQuiz.jsx'
 import ExerciseCoach from './ExerciseCoach.jsx'
+import Walkthrough from './Walkthrough.jsx'
 import { GUIDE_FIGURES } from './GuideFigures.jsx'
 import {
   IconBook, IconSparkle, IconCode, IconTarget, IconFire, IconLayers, IconQuiz, IconCheck, IconNote,
@@ -211,6 +212,8 @@ export default function LessonBody({ lesson, chapterQuiz }) {
           <Simple text={simple.code} label="اشرح الكود أبسط" />
         </section>
       ) : null}
+
+      <Walkthrough walk={lesson.walk} lessonNum={lesson.num} />
 
       {lesson.exercise ? (
         <section className="block">
