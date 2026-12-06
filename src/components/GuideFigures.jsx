@@ -48,8 +48,8 @@ export function GroqKeysFigure() {
         <Box x={468} y={162} w={78} h={26} label="Submit" size={11} accent />
         <Badge x={462} y={158} n="3" />
         <rect x="230" y="222" width="330" height="52" rx="10" fill="#101a33" stroke="#2a3a63" />
-        <text x="248" y="244" fontSize="11" fill="#8fa4c8">المفتاح يظهر مرة واحدة</text>
-        <text x="248" y="262" fontSize="11" fill="#7de08a">gsk_xxxxxxxxxxxxxxxx</text>
+        <text x="544" y="244" textAnchor="end" fontSize="11" fill="#8fa4c8">المفتاح يظهر مرة واحدة</text>
+        <text x="544" y="262" textAnchor="end" fontSize="11" fill="#7de08a">gsk_xxxxxxxxxxxxxxxx</text>
       </svg>
     </Frame>
   )
@@ -73,11 +73,11 @@ export function CloudflareWorkerFigure() {
         <text x="58" y="188" fontSize="11" fill="#cfe0ff">    return new Response(JSON.stringify(out), {'{'} headers: cors {'}'})</text>
         <text x="58" y="210" fontSize="11" fill="#7de08a">  {'}'}</text>
         <rect x="40" y="246" width="380" height="60" rx="10" fill="#101a33" stroke="#2a3a63" />
-        <text x="58" y="270" fontSize="11" fill="#cfe0ff">Settings ← Bindings</text>
-        <text x="58" y="290" fontSize="11" fill="#8fa4c8">Workers AI، والاسم: AI</text>
+        <text x="404" y="270" textAnchor="end" fontSize="11" fill="#cfe0ff">Settings ← Bindings</text>
+        <text x="404" y="290" textAnchor="end" fontSize="11" fill="#8fa4c8">Workers AI، والاسم: AI</text>
         <Badge x={28} y={242} n="4" />
-        <text x="440" y="272" fontSize="10" fill="#8fa4c8">الرابط بعد النشر:</text>
-        <text x="440" y="290" fontSize="10" fill="#7de08a">ztl-ai-proxy.اسمك.workers.dev</text>
+        <text x="580" y="272" textAnchor="end" fontSize="10" fill="#8fa4c8">الرابط بعد النشر:</text>
+        <text x="580" y="290" textAnchor="end" fontSize="10" fill="#7de08a">ztl-ai-proxy.اسمك.workers.dev</text>
       </svg>
     </Frame>
   )
@@ -89,12 +89,12 @@ export function SettingsPasteFigure() {
       <svg viewBox="0 0 640 320" role="img" aria-label="رسم توضيحي لكارت المزوّد في الإعدادات">
         <rect x="0" y="0" width="640" height="320" rx="14" fill="#0d1428" stroke="#22304f" />
         <rect x="60" y="20" width="520" height="280" rx="14" fill="#111a33" stroke="#2a3a63" />
-        <text x="84" y="52" fontSize="13" fill="#f6efe2">Groq</text>
-        <text x="84" y="86" fontSize="11" fill="#8fa4c8">المفتاح</text>
+        <text x="540" y="52" textAnchor="end" fontSize="13" fill="#f6efe2">Groq</text>
+        <text x="540" y="86" textAnchor="end" fontSize="11" fill="#8fa4c8">المفتاح</text>
         <rect x="84" y="94" width="470" height="30" rx="8" fill="#0a1024" stroke="#46d8c2" />
         <text x="98" y="114" fontSize="11" fill="#8fa4c8">gsk_••••••••••••</text>
         <Badge x={78} y={82} n="1" />
-        <text x="84" y="152" fontSize="11" fill="#8fa4c8">الموديل</text>
+        <text x="540" y="152" textAnchor="end" fontSize="11" fill="#8fa4c8">الموديل</text>
         <rect x="84" y="160" width="470" height="30" rx="8" fill="#0a1024" stroke="#2a3a63" />
         <text x="98" y="180" fontSize="11" fill="#cfe0ff">llama-3.1-8b-instant</text>
         <Badge x={78} y={148} n="2" />
@@ -102,7 +102,7 @@ export function SettingsPasteFigure() {
         <Badge x={78} y={208} n="3" />
         <Box x={250} y={212} w={90} h={32} label="حفظ" size={11} />
         <Badge x={244} y={208} n="4" />
-        <text x="84" y="276" fontSize="11" fill="#7de08a">✓ المفتاح شغال. 18 موديل متاح.</text>
+        <text x="540" y="276" textAnchor="end" fontSize="11" fill="#7de08a">✓ المفتاح شغال. 18 موديل متاح.</text>
       </svg>
     </Frame>
   )
