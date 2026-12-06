@@ -17,8 +17,6 @@ const SYSTEM = [
   'ممنوع رموز تعبيرية، وممنوع أسئلة عن مواضيع مش في التاب.',
 ].join('\n')
 
-const KEYS = ['أ', 'ب', 'ج', 'د']
-
 function cleanQuestions(raw) {
   const list = Array.isArray(raw) ? raw : raw?.questions
   if (!Array.isArray(list)) return []
@@ -166,7 +164,7 @@ export default function AIQuiz({ quiz }) {
                     disabled={checked}
                     onChange={() => choose(i, oi)}
                   />
-                  <span><Isolate text={`${KEYS[oi] || oi + 1}) ${o}`} /></span>
+                  <span><Isolate text={o} /></span>
                 </label>
               ))}
             </div>
