@@ -43,25 +43,39 @@ function splitLead(text) {
 
 const ACCENTS = ['#46d8c2', '#ffb454', '#ff7ba9', '#8b7bff', '#5ad2ff', '#7de08a']
 
-// عنوان المجموعة: نبحث عن مصطلح من مصطلحات الدرس نفسه موجود في نصوص المجموعة.
-// كده العنوان قصير ومعناه من المحتوى، مش مخترع.
-function headingFor(texts, terms) {
+// عنوان المجموعة: أقرب مصطلح من مصطلحات الدرس بيظهر كتير في نصوص المجموعة،
+// وكل مصطلح بيتستخدم مرة واحدة. لو مفيش، ناخد أول جملة قصيرة من الفقرة الأولى.
+function pickHeading(texts, terms, used) {
   const hay = texts.join(' ').toLowerCase()
-  const found = (terms || [])
-    .map((t) => ({ label: t.ar || t.en, key: `${t.en || ''} ${t.ar || ''}`.trim().toLowerCase() }))
-    .filter((t) => t.key && t.key.split(/\s+/).some((w) => w.length > 2 && hay.includes(w)))
-  if (found.length) return found[0].label
+  let best = null
+  for (const t of terms || []) {
+    const words = `${t.en || ''} ${t.ar || ''}`.toLowerCase().split(/\s+/).filter((w) => w.length > 2)
+    if (!words.length) continue
+    let score = 0
+    for (const w of words) {
+      let i = 0
+      while ((i = hay.indexOf(w, i)) !== -1) { score += 1; i += w.length }
+    }
+    const label = t.ar || t.en
+    if (score > 0 && !used.has(label) && (!best || score > best.score)) best = { label, score }
+  }
+  if (best) return best.label
+  const first = String(texts[0] || '').split(/[.؟!]/)[0].trim()
+  if (first.length >= 8) {
+    const short = first.split('،')[0].trim()
+    return (short.length <= 46 ? short : short.slice(0, 44) + '…')
+  }
   return null
 }
 
 function clustersOf(list, terms, size = 3) {
   const out = []
+  const used = new Set()
   for (let i = 0; i < list.length; i += size) {
     const chunk = list.slice(i, i + size)
-    out.push({
-      heading: headingFor(chunk, terms),
-      items: chunk.map((text, k) => ({ ...splitLead(text), idx: i + k })),
-    })
+    const heading = pickHeading(chunk, terms, used)
+    if (heading) used.add(heading)
+    out.push({ heading, items: chunk.map((text, k) => ({ ...splitLead(text), idx: i + k })) })
   }
   return out
 }
