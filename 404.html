@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><title>Zero to LLM</title>
+<script>
+  // SPA fallback for GitHub Pages: send the deep link back to index with the path in the query
+  (function () {
+    var base = '/zero-to-llm/';
+    var path = window.location.pathname;
+    if (path.indexOf(base) === 0) path = path.slice(base.length);
+    var qs = window.location.search || '';
+    var hash = window.location.hash || '';
+    window.location.replace(base + '?p=' + encodeURIComponent(path + qs + hash));
+  })();
+</script>
+</head>
+<body><p>جارٍ التحميل…</p></body>
+</html>
