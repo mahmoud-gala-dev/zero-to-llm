@@ -203,7 +203,7 @@ export default [
     chapterTitle: 'الملفات والبرمجة الكائنية',
     items: [
       {
-        title: 'قراءة وكتابة TXT and CSV and JSON',
+        title: 'قراءة وكتابة ملفات TXT، CSV، JSON',
         tagline: 'البيانات تبقى بعد إغلاق البرنامج عندما تحفظها في ملف.',
         goal: 'أن تقرأ وتكتب نصًا و CSV and JSON بأمان باستخدام with وترميز utf-8.',
         explain: [
