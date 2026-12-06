@@ -30,6 +30,10 @@ import deepenP5b from './deepen-p5b.js'
 import deepenP5c from './deepen-p5c.js'
 import deepenP5d from './deepen-p5d.js'
 import deepenP5e from './deepen-p5e.js'
+import deepenP6 from './deepen-p6.js'
+import deepenP6b from './deepen-p6b.js'
+import deepenP6c from './deepen-p6c.js'
+import deepenP6d from './deepen-p6d.js'
 
 const p1deep = {}
 for (const book of [deepen1, deepen1b, deepen1c, deepen2, deepen3]) {
@@ -46,7 +50,12 @@ for (const book of [deepenP3a, deepenP3b, deepenP3c, deepenP3d, deepenP3e]) {
   for (const k of Object.keys(book)) p3deep[k] = [...(p3deep[k] || []), ...book[k]]
 }
 
-const deep = { p1: p1deep, p2: p2deep, p3: p3deep, p5: (() => {
+const deep = { p1: p1deep, p2: p2deep, p3: p3deep, p6: (() => {
+  const out = {}
+  for (const book of [deepenP6, deepenP6b, deepenP6c, deepenP6d]) for (const k of Object.keys(book)) out[k] = [...(out[k] || []), ...book[k]]
+  return out
+})(),
+  p5: (() => {
   const out = {}
   for (const book of [deepenP5, deepenP5b, deepenP5c, deepenP5d, deepenP5e]) for (const k of Object.keys(book)) out[k] = [...(out[k] || []), ...book[k]]
   return out
