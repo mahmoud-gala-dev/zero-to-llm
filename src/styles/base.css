@@ -410,3 +410,15 @@ html[data-theme='light'] .art-frame { background: linear-gradient(160deg, #eef2f
 .anim-pulse { animation: pulse-soft 3.6s ease-in-out infinite; }
 .anim-swing { animation: swing 6s ease-in-out infinite; transform-origin: top center; }
 .anim-rise { animation: rise .6s var(--ease) both; }
+
+/* boot splash: shown for the few ms it takes to open IndexedDB, so nothing is
+   rendered (and no progress written) before the saved state has loaded */
+.boot {
+  min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 1rem; font-family: var(--font-head); color: var(--ink); background: var(--bg);
+}
+.boot-mark { font-size: 1.4rem; font-weight: 900; letter-spacing: .1em; }
+.boot-bar { width: 160px; height: 6px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.boot-bar span { display: block; width: 40%; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--amber), #ff7ba9); animation: boot-slide 1.1s ease-in-out infinite; }
+.boot p { margin: 0; color: var(--muted); font-size: .85rem; font-family: var(--font-body); }
+@keyframes boot-slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }

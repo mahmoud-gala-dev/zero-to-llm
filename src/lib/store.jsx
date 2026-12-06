@@ -211,6 +211,16 @@ export function StoreProvider({ children }) {
     [ready, prefs, setPref, zoom, progress, quiz, last, notes, highlights, markVisited, markDone, markStarted, saveQuiz, saveNote, addHighlight, updateHighlight, removeHighlight, exportData, importData, resetAll, notify, toast]
   )
 
+  if (!ready) {
+    return (
+      <div className="boot" role="status" aria-live="polite">
+        <div className="boot-mark">ZERO TO LLM</div>
+        <div className="boot-bar"><span /></div>
+        <p>بنفتح مكتبتك المحفوظة…</p>
+      </div>
+    )
+  }
+
   return (
     <StoreCtx.Provider value={value}>
       {children}
