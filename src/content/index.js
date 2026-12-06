@@ -118,7 +118,9 @@ export const phases = rawPhases.map((p) => {
   const base = p.lessons.map((l) =>
     bidiCleanLesson(withWalk(withIntro(withFixes(withSimple(withRealOutput(withDepth({ ...l, phaseId: p.id, phaseTitle: p.title, phaseNum: p.num }), p.id))))))
   )
-  const extra = (expansionByPhase[p.id] || []).map((l) => bidiCleanLesson(withIntro(withFixes({ ...l, phaseTitle: p.title, phaseNum: p.num }))))
+  const extra = (expansionByPhase[p.id] || []).map((l) =>
+    bidiCleanLesson(withWalk(withIntro(withFixes({ ...l, phaseTitle: p.title, phaseNum: p.num }))))
+  )
   return { ...p, lessons: interleaveWithChapters(base, extra) }
 })
 
