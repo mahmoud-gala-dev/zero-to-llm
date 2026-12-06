@@ -268,6 +268,9 @@ code.cmd {
   border-inline-start: 4px solid var(--teal);
   line-height: 1.5;
   text-wrap: balance;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  max-width: 100%;
 }
 .explain-cluster > .sub-head:first-child { margin-top: .2rem; }
 .explain-p { margin: 0 0 .3rem; line-height: 2.05; font-size: 1.02rem; color: var(--ink-2); }
