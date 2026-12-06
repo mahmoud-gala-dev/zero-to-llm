@@ -5,8 +5,8 @@ export default [
     chapterTitle: 'Pandas',
     items: [
       {
-        title: 'Series وDataFrame',
-        goal: 'أن تعرف الفرق بين Series وDataFrame وتنشئ كلًا منهما وتقرأ أساسياته.',
+        title: 'Series و DataFrame',
+        goal: 'أن تعرف الفرق بين Series و DataFrame وتنشئ كلًا منهما وتقرأ أساسياته.',
         explain: [
           'pandas مكتبة للبيانات الجدولية، وهي الطبقة التي تتعامل بها مع الملفات الحقيقية: CSV، Excel، قواعد البيانات. بينما NumPy تعمل على أرقام متجانسة، pandas تعمل على جداول فيها نصوص وأرقام وتواريخ معًا.',
           'الوحدة الأساسية هي Series: عمود واحد بقيم وفهرس (index). فكر فيها كقائمة لكن مع أسماء أو أرقام لكل صف. الفهرس هو ما يجعل pandas قوية: تستطيع الوصول لصف باسمه لا بموضعه فقط.',
@@ -34,15 +34,15 @@ export default [
           },
         ],
         quiz: [
-          { q: 'ما الفرق بين Series وDataFrame؟', options: ['لا فرق', 'Series عمود واحد وDataFrame جدول', 'DataFrame أسرع', 'Series للنصوص فقط'], answer: 1, why: 'الجدول مجموعة أعمدة، والعمود Series.' },
+          { q: 'ما الفرق بين Series و DataFrame؟', options: ['لا فرق', 'Series عمود واحد و DataFrame جدول', 'DataFrame أسرع', 'Series للنصوص فقط'], answer: 1, why: 'الجدول مجموعة أعمدة، والعمود Series.' },
           { q: 'ماذا يعيد df["score"]؟', options: ['DataFrame', 'Series', 'قائمة', 'رقم'], answer: 1, why: 'قوس واحد يعيد عمودًا كـSeries.' },
         ],
         exercise: { task: 'أنشئ DataFrame بثلاثة أعمدة واطبع أول صفين.', hint: 'df.head(2)', solution: 'import pandas as pd\ndf = pd.DataFrame({"city": ["طنطا", "القاهرة", "أسوان"], "sales": [10, 20, 5]})\nprint(df.head(2))' },
         summary: ['pandas للبيانات الجدولية.', 'Series عمود، DataFrame جدول.', 'shape و columns و head أول ما تستخدم.'],
       },
       {
-        title: 'قراءة CSV وExcel',
-        goal: 'أن تقرأ ملفات CSV وExcel وتحوّلها إلى DataFrame جاهز للتحليل.',
+        title: 'قراءة CSV و Excel',
+        goal: 'أن تقرأ ملفات CSV و Excel وتحوّلها إلى DataFrame جاهز للتحليل.',
         explain: [
           'القراءة من ملف هي الخطوة الأولى في أي مشروع بيانات. pd.read_csv(path) تقرأ ملف CSV وتعيد DataFrame، و pd.read_excel(path) تفعل الشيء نفسه مع ملفات Excel.',
           'CSV هو نص بسيط: كل سطر صف، والقيم مفصولة بفاصلة. لأن العربية شائعة في بياناتك، مرّر encoding="utf-8" دائمًا. بدونه قد تظهر رموز غريبة بدل الحروف.',
@@ -57,7 +57,7 @@ export default [
         ],
         terms: [
           { ar: 'read_csv', en: 'read_csv', def: 'دالة تقرأ ملف CSV وتعيد DataFrame.' },
-          { ar: 'encoding', en: 'encoding', def: 'ترميز النص، وutf-8 هو الأنسب للعربية.' },
+          { ar: 'encoding', en: 'encoding', def: 'ترميز النص، و utf-8 هو الأنسب للعربية.' },
           { ar: 'info', en: 'info', def: 'ملخص سريع لأنواع الأعمدة وعدد القيم الموجودة.' },
         ],
         code: [

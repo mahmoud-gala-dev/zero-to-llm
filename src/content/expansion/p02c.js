@@ -34,11 +34,11 @@ export default [
           },
         ],
         quiz: [
-          { q: 'ما ax في plt.subplots()؟', options: ['اللوحة كاملة', 'المحور الذي ترسم عليه', 'ملف الصورة', 'العنوان'], answer: 1, why: 'fig اللوحة وax المحور.' },
+          { q: 'ما ax في plt.subplots()؟', options: ['اللوحة كاملة', 'المحور الذي ترسم عليه', 'ملف الصورة', 'العنوان'], answer: 1, why: 'fig اللوحة و ax المحور.' },
           { q: 'ما دالة حفظ الرسم؟', options: ['plt.write', 'fig.savefig', 'plt.export', 'ax.save'], answer: 1, why: 'savefig على كائن fig.' },
         ],
         exercise: { task: 'ارسم خطًا لأربع نقاط، أضف عنوانًا، واحفظه كصورة.', hint: 'ax.plot ثم fig.savefig.', solution: 'import matplotlib\nmatplotlib.use("Agg")\nimport matplotlib.pyplot as plt\nfig, ax = plt.subplots()\nax.plot([1, 2, 3, 4], [3, 5, 9, 12])\nax.set_title("نمو")\nfig.savefig("growth.png")' },
-        summary: ['الرسم يكشف ما تخفيه الأرقام.', 'fig اللوحة وax المحور.', 'احفظ دائمًا وأضف تسميات.'],
+        summary: ['الرسم يكشف ما تخفيه الأرقام.', 'fig اللوحة و ax المحور.', 'احفظ دائمًا وأضف تسميات.'],
       },
       {
         title: 'Line Chart',
