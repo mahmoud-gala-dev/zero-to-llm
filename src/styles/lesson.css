@@ -213,3 +213,8 @@ code.cmd {
   border-radius: 8px; padding: .12rem .45rem; font-family: var(--font-mono, monospace);
   font-size: .8rem; direction: ltr; unicode-bidi: embed; word-break: break-all;
 }
+
+.simple-wrap { margin: .5rem 0 .9rem; }
+.simple-btn { font-family: var(--font-head); font-size: .74rem; padding: .32rem .7rem; border-radius: 999px; border: 1px dashed rgba(70,216,194,.5); background: rgba(70,216,194,.08); color: var(--teal); cursor: pointer; }
+.simple-btn:hover { background: rgba(70,216,194,.16); }
+.simple-note { margin-top: .5rem; padding: .7rem .85rem; border-inline-start: 3px solid var(--teal); background: rgba(70,216,194,.06); border-radius: 10px; font-size: .88rem; line-height: 1.9; color: var(--ink-2); direction: rtl; text-align: start; }

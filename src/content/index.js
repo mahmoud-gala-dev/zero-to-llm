@@ -10,6 +10,7 @@ import p9 from './phases/p09.js'
 import p10 from './phases/p10.js'
 import { deepen } from './deepen.js'
 import { realOutputs } from './outputs.js'
+import { simpleExplain } from './simple.js'
 
 const rawPhases = [p1, p2, p3, p4, p5, p6, p7, p8, p9, p10]
 
@@ -45,10 +46,15 @@ function withRealOutput(lesson, phaseId) {
   }
 }
 
+function withSimple(lesson) {
+  const s = simpleExplain[lesson.num]
+  return s ? { ...lesson, simple: s } : lesson
+}
+
 export const phases = rawPhases.map((p) => ({
   ...p,
   lessons: p.lessons.map((l) =>
-    withRealOutput(withDepth({ ...l, phaseId: p.id, phaseTitle: p.title, phaseNum: p.num }), p.id)
+    withSimple(withRealOutput(withDepth({ ...l, phaseId: p.id, phaseTitle: p.title, phaseNum: p.num }), p.id))
   ),
 }))
 

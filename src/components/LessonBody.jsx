@@ -15,7 +15,21 @@ function BlockTitle({ icon, children }) {
   )
 }
 
+function Simple({ text, label = 'اشرح لي تاني (أبسط)' }) {
+  const [open, setOpen] = React.useState(false)
+  if (!text) return null
+  return (
+    <div className="simple-wrap">
+      <button type="button" className="simple-btn" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
+        {open ? 'إخفاء الشرح الأبسط' : label}
+      </button>
+      {open ? <div className="simple-note">{text}</div> : null}
+    </div>
+  )
+}
+
 export default function LessonBody({ lesson }) {
+  const simple = lesson.simple || {}
   return (
     <div className="prose">
       <section className="block">
@@ -30,6 +44,7 @@ export default function LessonBody({ lesson }) {
         {lesson.explain.map((p, i) => (
           <p key={i} data-block={`p-${i}`}>{p}</p>
         ))}
+        <Simple text={simple.explain} />
       </section>
 
       {lesson.terms?.length ? (
@@ -46,6 +61,7 @@ export default function LessonBody({ lesson }) {
               </div>
             ))}
           </div>
+          <Simple text={simple.terms} label="اشرح المصطلحات أبسط" />
         </section>
       ) : null}
 
@@ -60,6 +76,7 @@ export default function LessonBody({ lesson }) {
               </div>
             ))}
           </div>
+          <Simple text={simple.analogies} label="اشرح الأمثلة أبسط" />
         </section>
       ) : null}
 
@@ -80,6 +97,7 @@ export default function LessonBody({ lesson }) {
               blockId={`c-${i}`}
             />
           ))}
+          <Simple text={simple.code} label="اشرح الكود أبسط" />
         </section>
       ) : null}
 
@@ -108,6 +126,7 @@ export default function LessonBody({ lesson }) {
               </div>
             ))}
           </div>
+          <Simple text={simple.mistakes} label="اشرح الأخطاء أبسط" />
         </section>
       ) : null}
 
@@ -121,6 +140,7 @@ export default function LessonBody({ lesson }) {
               ))}
             </ul>
           </div>
+          <Simple text={simple.summary} label="خلاصة أبسط" />
         </section>
       ) : null}
 
