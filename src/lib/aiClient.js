@@ -61,6 +61,15 @@ async function postJSON(url, { headers = {}, body, timeout = 60000 }) {
   }
 }
 
+// رسالة عربية مفهومة من كود حالة الـ HTTP
+function statusMessage(status, providerName, raw) {
+  if (status === 401 || status === 403) return `${providerName} رفض المفتاح (${status}). راجع المفتاح في صفحة الإعدادات.`
+  if (status === 429) return `${providerName} بيقول إنك عدّيت حد الاستخدام (429). استنى شوية أو جرّب مزوّد تاني.`
+  if (status === 400) return `${providerName} رفض الطلب (400): ${raw}`
+  if (status === 404) return `${providerName} مش لاقي الموديل (404). جرّب تختار موديل تاني من الإعدادات.`
+  return `${providerName} رد بسرعة ${status}: ${raw}`
+}
+
 function pick(obj, paths) {
   for (const p of paths) {
     const v = p.split('.').reduce((a, k) => (a == null ? a : a[k]), obj)
@@ -89,7 +98,7 @@ export async function chat({ system, messages, maxTokens = 900, temperature = 0.
         },
       })
       const j = await r.json().catch(() => ({}))
-      if (!r.ok) throw new Error(j?.error?.message || `Gemini رد بسرعة ${r.status}`)
+      if (!r.ok) throw new Error(statusMessage(r.status, 'Gemini', j?.error?.message || ''))
       const text = (j.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join('').trim()
       if (!text) throw new Error('Gemini رد فاضي (يمكن المحتوى اتحجب).')
       return { text, provider: name }
@@ -103,7 +112,7 @@ export async function chat({ system, messages, maxTokens = 900, temperature = 0.
         body: { model, prompt: sys ? `${sys}\n\n${flatten(messages)}` : flatten(messages) },
       })
       const raw = await r.text()
-      if (!r.ok) throw new Error(`الـWorker رد بسرعة ${r.status}. ${raw.slice(0, 140)}`)
+      if (!r.ok) throw new Error(statusMessage(r.status, 'الـWorker', raw.slice(0, 140)))
       let text = raw
       try {
         const j = JSON.parse(raw)
@@ -121,13 +130,13 @@ export async function chat({ system, messages, maxTokens = 900, temperature = 0.
       if (r.status === 404) {
         r = await postJSON(`${base}/api/chat`, { body })
         const j = await r.json().catch(() => ({}))
-        if (!r.ok) throw new Error(j?.error || `Ollama رد بسرعة ${r.status}`)
+        if (!r.ok) throw new Error(statusMessage(r.status, 'Ollama', j?.error || ''))
         const text = String(j?.message?.content || '').trim()
         if (!text) throw new Error('Ollama رد فاضي.')
         return { text, provider: 'Ollama' }
       }
       const j = await r.json().catch(() => ({}))
-      if (!r.ok) throw new Error(j?.error?.message || `Ollama رد بسرعة ${r.status}`)
+      if (!r.ok) throw new Error(statusMessage(r.status, 'Ollama', j?.error?.message || ''))
       const text = String(j?.choices?.[0]?.message?.content || '').trim()
       if (!text) throw new Error('Ollama رد فاضي.')
       return { text, provider: 'Ollama' }
@@ -150,7 +159,7 @@ export async function chat({ system, messages, maxTokens = 900, temperature = 0.
       },
     })
     const j = await r.json().catch(() => ({}))
-    if (!r.ok) throw new Error(j?.error?.message || j?.error || `${name} رد بسرعة ${r.status}`)
+    if (!r.ok) throw new Error(statusMessage(r.status, name, j?.error?.message || j?.error || ''))
     const text = String(j?.choices?.[0]?.message?.content || '').trim()
     if (!text) throw new Error(`${name} رد فاضي.`)
     return { text, provider: name }
