@@ -72,6 +72,9 @@ export default function LessonBody({ lesson }) {
               lang={c.lang || 'python'}
               code={c.code}
               output={c.output}
+              outputKind={c.outputKind}
+              outputFiles={c.outputFiles}
+              outputReason={c.outputReason}
               notes={c.notes}
               blockId={`c-${i}`}
             />

@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react'
 import { highlight } from '../lib/hljs.js'
 import { IconCopy, IconCheck } from '../art/icons.jsx'
 
-export default function CodeBlock({ title, lang = 'python', code, output, notes, blockId }) {
+export default function CodeBlock({ title, lang = 'python', code, output, notes, blockId, outputKind = 'stdout', outputFiles = [], outputReason = '' }) {
   const [copied, setCopied] = useState(false)
   const html = useMemo(() => highlight(code || '', lang), [code, lang])
 
@@ -34,10 +34,20 @@ export default function CodeBlock({ title, lang = 'python', code, output, notes,
         </button>
       </div>
       <pre data-block={blockId}><code dangerouslySetInnerHTML={{ __html: html }} /></pre>
-      {output ? (
+      {outputKind === 'notrun' ? (
+        <div className="code-out code-out--notrun">
+          <span className="out-label">لم يُنفَّذ في بيئة التوثيق</span>
+          <p className="out-note">{outputReason}</p>
+        </div>
+      ) : output ? (
         <div className="code-out">
-          <span className="out-label">الناتج في الطرفية</span>
+          <span className="out-label">الناتج في الطرفية — من تشغيل حقيقي</span>
           <pre><code>{output}</code></pre>
+        </div>
+      ) : outputFiles && outputFiles.length ? (
+        <div className="code-out code-out--file">
+          <span className="out-label">تشغيل حقيقي — لا يطبع شيئًا</span>
+          <p className="out-note">ينشئ الملف: {outputFiles.join('، ')}</p>
         </div>
       ) : null}
       {notes && notes.length ? (

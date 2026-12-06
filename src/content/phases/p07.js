@@ -1,269 +1,748 @@
 export default {
-  id: 'p7',
-  num: 7,
-  title: 'Transformers وبناء LLM من الصفر',
-  goal: 'فهم المكونات الداخلية لنماذج GPT وبناء نموذج مصغر دون استخدام أوزان مدربة مسبقًا.',
-  intro: [
-    'هذه المرحلة هي قمة الكورس تقنيًا. ستفهم Attention ثم تبني Transformer Block ثم تجمعه في Mini GPT صغير تدرّبه من أوزان عشوائية على نص صغير.',
-    'كن واقعيًا: نموذجك التعليمي لن يشبه ChatGPT في القدرات. هدفه أن يجعل المعمارية مكشوفة أمامك، فتصبح قراءة أوراق GPT مفهومة لا غامضة.',
+  "id": "p7",
+  "num": 7,
+  "title": "Transformers وبناء LLM من الصفر",
+  "goal": "فهم المكونات الداخلية لنماذج GPT وبناء نموذج مصغر دون استخدام أوزان مدربة مسبقًا.",
+  "intro": [
+    "هذه المرحلة هي قمة الكورس تقنيًا. ستفهم Attention ثم تبني Transformer Block ثم تجمعه في Mini GPT صغير تدرّبه من أوزان عشوائية على نص صغير.",
+    "كن واقعيًا: نموذجك التعليمي لن يشبه ChatGPT في القدرات. هدفه أن يجعل المعمارية مكشوفة أمامك، فتصبح قراءة أوراق GPT مفهومة لا غامضة."
   ],
-  outcomes: [
-    'فهم Self-Attention وQ وK وV والقناع السببي',
-    'بناء Multi-Head Attention وFFN وResidual وLayerNorm',
-    'بناء Mini GPT كامل وتدريبه وحفظه',
-    'فهم Perplexity والتوليد والتقييم',
+  "outcomes": [
+    "فهم Self-Attention وQ وK وV والقناع السببي",
+    "بناء Multi-Head Attention وFFN وResidual وLayerNorm",
+    "بناء Mini GPT كامل وتدريبه وحفظه",
+    "فهم Perplexity والتوليد والتقييم"
   ],
-  project: {
-    name: 'Mini GPT يتدرب على نص صغير ويولّد نصًا',
-    desc: 'نموذج Transformer صغير (بضع ملايين معامل) يتدرب على مجموعة نصوص صغيرة ويولّد نصًا بأسلوبها، مع مقارنة قبل التدريب وبعده.',
-    steps: [
-      'Tokenizer بسيط على مستوى الحروف',
-      'تجهيز الأزواج (مدخل، هدف) بسياق محدد',
-      'بناء Embedding + Positional + Blocks',
-      'حلقة تدريب وحساب loss',
-      'توليد autoregressive مع temperature وtop-k',
-    ],
+  "project": {
+    "name": "Mini GPT يتدرب على نص صغير ويولّد نصًا",
+    "desc": "نموذج Transformer صغير (بضع ملايين معامل) يتدرب على مجموعة نصوص صغيرة ويولّد نصًا بأسلوبها، مع مقارنة قبل التدريب وبعده.",
+    "steps": [
+      "Tokenizer بسيط على مستوى الحروف",
+      "تجهيز الأزواج (مدخل، هدف) بسياق محدد",
+      "بناء Embedding + Positional + Blocks",
+      "حلقة تدريب وحساب loss",
+      "توليد autoregressive مع temperature وtop-k"
+    ]
   },
-  checkpoint: 'تستطيع رسم معمارية GPT وشرح رحلة النص من Token إلى Embedding ثم Attention ثم التوقع النهائي.',
-  lessons: [
+  "checkpoint": "تستطيع رسم معمارية GPT وشرح رحلة النص من Token إلى Embedding ثم Attention ثم التوقع النهائي.",
+  "lessons": [
     {
-      num: 24,
-      title: 'فهم Transformer',
-      tagline: 'Attention: كيف تنظر كل كلمة إلى الكلمات المهمة حولها؟',
-      minutes: 45,
-      goal: 'أن تفهم لماذا ظهر Transformer، وContext Window، وToken وPositional Embeddings، وAttention وQ وK وV والضرب النقطي المقيس والقناع السببي.',
-      explain: [
-        'قبل Transformer كانت النماذج تعالج النص بالتسلسل (RNN): كلمة بعد كلمة، فتصعب الموازاة ويضيع السياق البعيد. Transformer يعالج كل الكلمات معًا، ويستخدم Attention ليقرر أي كلمة مهمة لأي كلمة أخرى.',
-        'Attention يحسب ثلاثة أشياء لكل رمز: Query (ماذا أبحث عنه؟)، Key (ماذا أملك؟)، Value (ما المعلومة التي أقدمها؟). التشابه بين Query وKey يحدد وزن كل Value، فيصبح تمثيل الكلمة مزيجًا من الكلمات الأقرب معنى.',
-        'Scaled Dot-Product Attention: نضرب Q في K، نقسم على جذر البعد لتثبيت الأرقام، نطبق Softmax للحصول على أوزان، ثم نضرب في V. الصيغة تبدو رياضية، لكنها في الكود ثلاثة أسطر.',
-        'في النماذج التوليدية نحتاج القناع السببي causal mask: الكلمة لا ترى إلا ما قبلها، لأننا نريد توقع التالي لا قراءة المستقبل. القناع يضع سالب ما لا نهاية في المواضع المستقبلية قبل Softmax.',
+      "num": 24,
+      "title": "فهم Transformer",
+      "tagline": "Attention: كيف تنظر كل كلمة إلى الكلمات المهمة حولها؟",
+      "minutes": 45,
+      "goal": "أن تفهم لماذا ظهر Transformer، وContext Window، وToken وPositional Embeddings، وAttention وQ وK وV والضرب النقطي المقيس والقناع السببي.",
+      "explain": [
+        "قبل Transformer كانت النماذج تعالج النص بالتسلسل (RNN): كلمة بعد كلمة، فتصعب الموازاة ويضيع السياق البعيد. Transformer يعالج كل الكلمات معًا، ويستخدم Attention ليقرر أي كلمة مهمة لأي كلمة أخرى.",
+        "Attention يحسب ثلاثة أشياء لكل رمز: Query (ماذا أبحث عنه؟)، Key (ماذا أملك؟)، Value (ما المعلومة التي أقدمها؟). التشابه بين Query وKey يحدد وزن كل Value، فيصبح تمثيل الكلمة مزيجًا من الكلمات الأقرب معنى.",
+        "Scaled Dot-Product Attention: نضرب Q في K، نقسم على جذر البعد لتثبيت الأرقام، نطبق Softmax للحصول على أوزان، ثم نضرب في V. الصيغة تبدو رياضية، لكنها في الكود ثلاثة أسطر.",
+        "في النماذج التوليدية نحتاج القناع السببي causal mask: الكلمة لا ترى إلا ما قبلها، لأننا نريد توقع التالي لا قراءة المستقبل. القناع يضع سالب ما لا نهاية في المواضع المستقبلية قبل Softmax.",
+        "قبل Transformer كانت الشبكات المتكررة (RNN) تقرأ النص كلمة كلمة وتنقل حالة. مشكلتها أن المعلومة القديمة تضيع، والتدريب لا يتوازى لأن كل خطوة تعتمد على سابقتها. Transformer حذف التسلسل: كل الرموز تُعالج معًا، فيصبح التدريب متوازيًا وسريعًا.",
+        "Attention يجيب على سؤال: عند معالجة هذه الكلمة، أي الكلمات الأخرى مهمة؟ لكل رمز ثلاثة متجهات: Query (ماذا أبحث عنه)، Key (ماذا أقدّم)، Value (ما المعلومة التي أحملها). تحسب تشابه Query كل رمز مع Key كل رمز، تحوّله بـ softmax إلى أوزان، ثم تجمع Value بالأوزان.",
+        "لماذا نقسم على جذر البعد؟ لأن الضرب النقطي في أبعاد كبيرة يعطي أرقامًا ضخمة، وsoftmax عليها يصبح حادًا جدًا (احتمال واحد يقترب من 1 والباقي من صفر)، فتختفي التدرجات. القسمة على √d تعيد الأرقام إلى مقياس معقول.",
+        "القناع السببي (causal mask) هو ما يجعل النموذج «توليديًا». عند توقع الكلمة التالية لا يجوز أن يرى المستقبل. لذلك نضع −∞ على المواضع المستقبلية قبل softmax، فتصبح أوزانها صفرًا. لو نسيت القناع، يتعلم النموذج نسخ الهدف ويبدو ممتازًا في التدريب وفاشلًا في التوليد.",
+        "الرؤوس المتعددة (multi-head) تعني أن Attention يتكرر بعدة مجموعات أوزان مختلفة، كل رأس يلتقط نوعًا من العلاقة: رأس يتابع الضمائر، ورأس يتابع الفاعل والمفعول، ورأس يتابع علامات الترقيم. النتائج تُجمع ثم تمر على طبقة خطية. هذا التنوع هو ما يجعل الفهم غنيًا."
       ],
-      terms: [
-        { ar: 'انتباه', en: 'attention', def: 'آلية ترجيح أهمية الرموز لبعضها.' },
-        { ar: 'استعلام', en: 'query', def: 'ما يبحث عنه الرمز الحالي.' },
-        { ar: 'مفتاح', en: 'key', def: 'ما يعرضه كل رمز للمطابقة.' },
-        { ar: 'قيمة', en: 'value', def: 'المعلومة التي تُجمع حسب الأوزان.' },
-        { ar: 'قناع سببي', en: 'causal mask', def: 'منع رؤية الرموز المستقبلية.' },
-        { ar: 'نافذة السياق', en: 'context window', def: 'أقصى عدد رموز يراه النموذج معًا.' },
-      ],
-      analogies: [
-        { title: 'اجتماع عمل', text: 'في اجتماع، كل شخص يسأل سؤالًا (Query) ويستمع لمن يملك معلومة مناسبة (Key) ويأخذ منه ما يحتاجه (Value). Attention اجتماع رياضي.' },
-        { title: 'قراءة جملة', text: 'في «أعطى أحمد الكتاب لسارة لأنه كان ثقيلًا»، تفهم أن «لأنه» تعود على الكتاب لا على سارة. أنت تستخدم Attention فطريًا.' },
-      ],
-      code: [
+      "terms": [
         {
-          title: 'Self-Attention صغيرة',
-          lang: 'python',
-          code: 'import torch, math\n\ntorch.manual_seed(0)\nT, d = 4, 8  # 4 رموز، بعد 8\n\nQ = torch.randn(T, d)\nK = torch.randn(T, d)\nV = torch.randn(T, d)\n\nscores = Q @ K.T / math.sqrt(d)\nmask = torch.triu(torch.ones(T, T), diagonal=1).bool()\nscores = scores.masked_fill(mask, float("-inf"))\nweights = torch.softmax(scores, dim=-1)\nout = weights @ V\n\nprint("أوزان الانتباه:")\nprint(torch.round(weights, 2))\nprint("الشكل الناتج:", out.shape)',
-          output: 'أوزان الانتباه:\ntensor([[1.0000, 0.0000, 0.0000, 0.0000],\n        [0.4066, 0.5934, 0.0000, 0.0000],\n        [0.3547, 0.2741, 0.3712, 0.0000],\n        [0.2741, 0.3547, 0.2523, 0.1189]])\nالشكل الناتج: torch.Size([4, 8])',
-          notes: [
-            { line: 'Q @ K.T', note: 'تشابه كل استعلام مع كل مفتاح.' },
-            { line: 'masked_fill', note: 'القناع السببي: الصف الأول لا يرى إلا نفسه.' },
-          ],
+          "ar": "انتباه",
+          "en": "attention",
+          "def": "آلية ترجيح أهمية الرموز لبعضها."
         },
+        {
+          "ar": "استعلام",
+          "en": "query",
+          "def": "ما يبحث عنه الرمز الحالي."
+        },
+        {
+          "ar": "مفتاح",
+          "en": "key",
+          "def": "ما يعرضه كل رمز للمطابقة."
+        },
+        {
+          "ar": "قيمة",
+          "en": "value",
+          "def": "المعلومة التي تُجمع حسب الأوزان."
+        },
+        {
+          "ar": "قناع سببي",
+          "en": "causal mask",
+          "def": "منع رؤية الرموز المستقبلية."
+        },
+        {
+          "ar": "نافذة السياق",
+          "en": "context window",
+          "def": "أقصى عدد رموز يراه النموذج معًا."
+        }
       ],
-      exercise: {
-        task: 'احذف القناع السببي وأعد التشغيل. هل يتغير الصف الأول؟ ولماذا يهم هذا في التوليد؟',
-        hint: 'علّق سطر masked_fill. في التوليد لا يجوز أن يرى الرمز ما لم يظهر بعد.',
-        solution: 'import torch, math\n\ntorch.manual_seed(0)\nT, d = 4, 8\nQ, K, V = torch.randn(T, d), torch.randn(T, d), torch.randn(T, d)\n\nscores = Q @ K.T / math.sqrt(d)\nno_mask = torch.softmax(scores, dim=-1)\nmask = torch.triu(torch.ones(T, T), diagonal=1).bool()\nwith_mask = torch.softmax(scores.masked_fill(mask, float("-inf")), dim=-1)\n\nprint("بلا قناع:", torch.round(no_mask[0], 2))\nprint("مع قناع:", torch.round(with_mask[0], 2))',
+      "analogies": [
+        {
+          "title": "اجتماع عمل",
+          "text": "في اجتماع، كل شخص يسأل سؤالًا (Query) ويستمع لمن يملك معلومة مناسبة (Key) ويأخذ منه ما يحتاجه (Value). Attention اجتماع رياضي."
+        },
+        {
+          "title": "قراءة جملة",
+          "text": "في «أعطى أحمد الكتاب لسارة لأنه كان ثقيلًا»، تفهم أن «لأنه» تعود على الكتاب لا على سارة. أنت تستخدم Attention فطريًا."
+        },
+        {
+          "title": "قاعة اجتماعات",
+          "text": "Attention اجتماع: كل شخص يسأل «من يملك المعلومة التي أحتاجها؟» (Query مع Keys)، ثم يستمع لمن يهم أكثر (أوزان)، ثم يأخذ الخلاصة (Values)."
+        },
+        {
+          "title": "امتحان مغلق",
+          "text": "القناع السببي مثل امتحان يمنعك من رؤية السؤال التالي. بدون المنع، تحفظ الأجوبة لا تفهم المادة."
+        }
+      ],
+      "code": [
+        {
+          "title": "Self-Attention صغيرة",
+          "lang": "python",
+          "code": "import torch, math\n\ntorch.manual_seed(0)\nT, d = 4, 8  # 4 رموز، بعد 8\n\nQ = torch.randn(T, d)\nK = torch.randn(T, d)\nV = torch.randn(T, d)\n\nscores = Q @ K.T / math.sqrt(d)\nmask = torch.triu(torch.ones(T, T), diagonal=1).bool()\nscores = scores.masked_fill(mask, float(\"-inf\"))\nweights = torch.softmax(scores, dim=-1)\nout = weights @ V\n\nprint(\"أوزان الانتباه:\")\nprint(torch.round(weights, decimals=2))\nprint(\"الشكل الناتج:\", out.shape)",
+          "output": "أوزان الانتباه:\ntensor([[1.0000, 0.0000, 0.0000, 0.0000],\n        [0.4066, 0.5934, 0.0000, 0.0000],\n        [0.3547, 0.2741, 0.3712, 0.0000],\n        [0.2741, 0.3547, 0.2523, 0.1189]])\nالشكل الناتج: torch.Size([4, 8])",
+          "notes": [
+            {
+              "line": "Q @ K.T",
+              "note": "تشابه كل استعلام مع كل مفتاح."
+            },
+            {
+              "line": "masked_fill",
+              "note": "القناع السببي: الصف الأول لا يرى إلا نفسه."
+            }
+          ]
+        }
+      ],
+      "exercise": {
+        "task": "احذف القناع السببي وأعد التشغيل. هل يتغير الصف الأول؟ ولماذا يهم هذا في التوليد؟",
+        "hint": "علّق سطر masked_fill. في التوليد لا يجوز أن يرى الرمز ما لم يظهر بعد.",
+        "solution": "import torch, math\n\ntorch.manual_seed(0)\nT, d = 4, 8\nQ, K, V = torch.randn(T, d), torch.randn(T, d), torch.randn(T, d)\n\nscores = Q @ K.T / math.sqrt(d)\nno_mask = torch.softmax(scores, dim=-1)\nmask = torch.triu(torch.ones(T, T), diagonal=1).bool()\nwith_mask = torch.softmax(scores.masked_fill(mask, float(\"-inf\")), dim=-1)\n\nprint(\"بلا قناع:\", torch.round(no_mask[0], 2))\nprint(\"مع قناع:\", torch.round(with_mask[0], 2))"
       },
-      mistakes: [
-        { title: 'نسيان القياس', text: 'القسمة على جذر البعد ضرورية، وإلا كبرت الأرقام وأصبح Softmax حادًا جدًا وتعطل التدرج.' },
-        { title: 'قناع في الاتجاه الخاطئ', text: 'القناع يجب أن يمنع المستقبل لا الماضي. لو عكس، فلن يتعلم النموذج شيئًا مفيدًا.' },
-        { title: 'الخلط بين Q وK وV', text: 'Q ما نسأل به، K ما نطابقه، V ما نجمعه. لو بدّلتها تعمل الأرقام لكن المعنى يفسد.' },
+      "mistakes": [
+        {
+          "title": "نسيان القياس",
+          "text": "القسمة على جذر البعد ضرورية، وإلا كبرت الأرقام وأصبح Softmax حادًا جدًا وتعطل التدرج."
+        },
+        {
+          "title": "قناع في الاتجاه الخاطئ",
+          "text": "القناع يجب أن يمنع المستقبل لا الماضي. لو عكس، فلن يتعلم النموذج شيئًا مفيدًا."
+        },
+        {
+          "title": "الخلط بين Q وK وV",
+          "text": "Q ما نسأل به، K ما نطابقه، V ما نجمعه. لو بدّلتها تعمل الأرقام لكن المعنى يفسد."
+        },
+        {
+          "title": "نسيان القناع",
+          "text": "أشهر خطأ عند بناء GPT. النموذج يتعلم النسخ، وloss ينزل بسرعة مريبة."
+        },
+        {
+          "title": "خلط الأبعاد",
+          "text": "Q وK وV يجب أن تتوافق أبعادها. اطبع الشكل قبل الضرب، فالأخطاء هنا صامتة غالبًا."
+        }
       ],
-      summary: [
-        'Transformer يعالج الرموز معًا بدل التسلسل.',
-        'Attention يرجّح أهمية كل رمز حسب Q وK وV.',
-        'القناع السببي يمنع رؤية المستقبل في التوليد.',
-        'context window هو أقصى عدد رموز متاحة معًا.',
+      "summary": [
+        "Transformer يعالج الرموز معًا بدل التسلسل.",
+        "Attention يرجّح أهمية كل رمز حسب Q وK وV.",
+        "القناع السببي يمنع رؤية المستقبل في التوليد.",
+        "context window هو أقصى عدد رموز متاحة معًا.",
+        "Attention: Q وK وV، تشابه، softmax، ثم تجميع القيم.",
+        "القسمة على √d تثبت softmax، والقناع السببي يمنع رؤية المستقبل."
       ],
-      quiz: [
-        { q: 'ما وظيفة Query؟', options: ['ما نبحث عنه', 'ما نعرضه للمطابقة', 'المعلومة النهائية', 'القناع'], answer: 0, why: 'Query تمثل طلب الرمز الحالي.' },
-        { q: 'لماذا نقسم على جذر البعد؟', options: ['لتسريع الكود', 'لتثبيت حجم القيم قبل Softmax', 'لتقليل عدد الرموز', 'لحذف القناع'], answer: 1, why: 'القياس يمنع تشبع Softmax.' },
-        { q: 'ما القناع السببي؟', options: ['منع رؤية الرموز المستقبلية', 'حذف نصف الرموز', 'تسريع التدريب', 'زيادة الأبعاد'], answer: 0, why: 'ضروري لأن التوليد يعتمد على الماضي فقط.' },
-        { q: 'ما الفرق الأساسي بين RNN وTransformer؟', options: ['Transformer يعالج كل الرموز بالتوازي', 'RNN أدق دائمًا', 'Transformer لا يحتاج بيانات', 'RNN أسرع'], answer: 0, why: 'التوازي هو سبب سرعة Transformers.' },
-        { q: 'ما context window؟', options: ['عدد الطبقات', 'أقصى عدد رموز يراه النموذج', 'حجم الملف', 'عدد الرؤوس'], answer: 1, why: 'يحدد مقدار السياق المتاح لكل توقع.' },
+      "quiz": [
+        {
+          "q": "ما وظيفة Query؟",
+          "options": [
+            "ما نبحث عنه",
+            "ما نعرضه للمطابقة",
+            "المعلومة النهائية",
+            "القناع"
+          ],
+          "answer": 0,
+          "why": "Query تمثل طلب الرمز الحالي."
+        },
+        {
+          "q": "لماذا نقسم على جذر البعد؟",
+          "options": [
+            "لتسريع الكود",
+            "لتثبيت حجم القيم قبل Softmax",
+            "لتقليل عدد الرموز",
+            "لحذف القناع"
+          ],
+          "answer": 1,
+          "why": "القياس يمنع تشبع Softmax."
+        },
+        {
+          "q": "ما القناع السببي؟",
+          "options": [
+            "منع رؤية الرموز المستقبلية",
+            "حذف نصف الرموز",
+            "تسريع التدريب",
+            "زيادة الأبعاد"
+          ],
+          "answer": 0,
+          "why": "ضروري لأن التوليد يعتمد على الماضي فقط."
+        },
+        {
+          "q": "ما الفرق الأساسي بين RNN وTransformer؟",
+          "options": [
+            "Transformer يعالج كل الرموز بالتوازي",
+            "RNN أدق دائمًا",
+            "Transformer لا يحتاج بيانات",
+            "RNN أسرع"
+          ],
+          "answer": 0,
+          "why": "التوازي هو سبب سرعة Transformers."
+        },
+        {
+          "q": "ما context window؟",
+          "options": [
+            "عدد الطبقات",
+            "أقصى عدد رموز يراه النموذج",
+            "حجم الملف",
+            "عدد الرؤوس"
+          ],
+          "answer": 1,
+          "why": "يحدد مقدار السياق المتاح لكل توقع."
+        }
       ],
+      "phaseId": "p7",
+      "phaseTitle": "Transformers وبناء LLM من الصفر",
+      "phaseNum": 7
     },
     {
-      num: 25,
-      title: 'بناء مكونات GPT',
-      tagline: 'Multi-Head Attention وFFN وResidual وLayerNorm: تركيب البلوك.',
-      minutes: 45,
-      goal: 'أن تفهم Multi-Head Attention وشبكة التغذية وResidual وLayerNorm وTransformer Block وOutput Projection وSoftmax، وتجمّع بلوكًا بـ PyTorch.',
-      explain: [
-        'رأس Attention واحد يرى نوعًا واحدًا من العلاقات. Multi-Head يشغّل عدة رؤوس بالتوازي (مثل 4 أو 8) كل واحد بأبعاد أصغر، ثم يجمع النتائج. هذا يعطي النموذج رؤية متعددة: علاقة نحوية، علاقة معنى، وعلاقة موضع.',
-        'شبكة التغذية Feed Forward طبقتان خطيتان مع تنشيط بينهما، تعمل على كل رمز بشكل مستقل. وظيفتها تحويل التمثيل بعد جمع السياق إلى تمثيل أغنى.',
-        'Residual Connection تعني جمع المدخل مع المخرج: x + f(x). هذا يسمح للتدرج بالمرور في الشبكات العميقة ويمنع ضياع المعلومة. LayerNorm يثبت توزيع القيم في كل رمز، فيصبح التدريب أسرع وأكثر استقرارًا.',
-        'البلوك = LayerNorm ثم Attention ثم Residual، ثم LayerNorm ثم FFN ثم Residual. GPT يكرر هذا البلوك 12 أو 24 أو 96 مرة. الطبقة الأخيرة Output Projection تحوّل البعد إلى حجم المفردات، ثم Softmax يعطي احتمال كل رمز تالٍ.',
+      "num": 25,
+      "title": "بناء مكونات GPT",
+      "tagline": "Multi-Head Attention وFFN وResidual وLayerNorm: تركيب البلوك.",
+      "minutes": 45,
+      "goal": "أن تفهم Multi-Head Attention وشبكة التغذية وResidual وLayerNorm وTransformer Block وOutput Projection وSoftmax، وتجمّع بلوكًا بـ PyTorch.",
+      "explain": [
+        "رأس Attention واحد يرى نوعًا واحدًا من العلاقات. Multi-Head يشغّل عدة رؤوس بالتوازي (مثل 4 أو 8) كل واحد بأبعاد أصغر، ثم يجمع النتائج. هذا يعطي النموذج رؤية متعددة: علاقة نحوية، علاقة معنى، وعلاقة موضع.",
+        "شبكة التغذية Feed Forward طبقتان خطيتان مع تنشيط بينهما، تعمل على كل رمز بشكل مستقل. وظيفتها تحويل التمثيل بعد جمع السياق إلى تمثيل أغنى.",
+        "Residual Connection تعني جمع المدخل مع المخرج: x + f(x). هذا يسمح للتدرج بالمرور في الشبكات العميقة ويمنع ضياع المعلومة. LayerNorm يثبت توزيع القيم في كل رمز، فيصبح التدريب أسرع وأكثر استقرارًا.",
+        "البلوك = LayerNorm ثم Attention ثم Residual، ثم LayerNorm ثم FFN ثم Residual. GPT يكرر هذا البلوك 12 أو 24 أو 96 مرة. الطبقة الأخيرة Output Projection تحوّل البعد إلى حجم المفردات، ثم Softmax يعطي احتمال كل رمز تالٍ.",
+        "البلوك الواحد في GPT فيه خطوتان فقط: انتباه، ثم شبكة تغذية. لكن حول كل خطوة طبقة تطبيع (LayerNorm) واتصال متبقٍ (residual). الاتصال المتبقي يعني y = x + f(x): الناتج يُضاف إلى المدخل الأصلي. هذا السطر البسيط هو ما جعل الشبكات العميقة قابلة للتدريب، لأنه يسمح للتدرج بالمرور مباشرة بلا أن يضعف.",
+        "LayerNorm يطبّع أرقام كل رمز على حدة (متوسط صفر وانحراف واحد)، لا على الدفعة كلها. الفرق مهم: لو طبّعت على الدفعة، فنتيجة رمز تعتمد على رموز أخرى في نفس الدفعة، وهذا يربك النموذج عند التوليد. LayerNorm يعطي استقرارًا لكل رمز على حدة.",
+        "شبكة التغذية (Feed Forward) تبدو بسيطة: Linear يوسّع البعد 4 مرات، ثم GELU، ثم Linear يعيده. هذا الجزء هو الذي يحمل معظم معاملات النموذج (حوالي ثلثيها)، وهو الذي يخزّن المعرفة الفعلية. الانتباه ينسّق، والشبكة تتذكر.",
+        "إسقاط المخرج (output projection) يحوّل البعد الداخلي (مثلًا 256) إلى حجم المفردات (مثلًا 5000). الناتج logits: رقم لكل رمز. مع softmax تصبح احتمالات. لاحظ أن هذه الطبقة ضخمة في النماذج الحقيقية: 256×50000 = 12.8 مليون معامل بلا شيء آخر.",
+        "التجميع في PyTorch مباشر: صنف TransformerBlock يحتوي LayerNorm وMultiheadAttention ثم LayerNorm وSequential للشبكة. وكرر البلوك n_layer مرات. المعمارية ليست غامضة، لكن التنفيذ الصحيح يحتاج ترتيب الطبقات كما في الورقة الأصلية، والتفاصيل الصغيرة (مكان الطبقة، استخدام القناع) هي التي تحدد إن كان النموذج يتعلم أم لا."
       ],
-      terms: [
-        { ar: 'انتباه متعدد الرؤوس', en: 'multi-head attention', def: 'عدة آليات انتباه متوازية.' },
-        { ar: 'شبكة تغذية', en: 'feed forward', def: 'طبقتان خطيتان مع تنشيط.' },
-        { ar: 'اتصال متبقٍ', en: 'residual', def: 'جمع المدخل مع المخرج.' },
-        { ar: 'تطبيع طبقي', en: 'layer norm', def: 'تثبيت توزيع القيم لكل رمز.' },
-        { ar: 'بلوك', en: 'transformer block', def: 'وحدة تتكرر في النموذج.' },
-        { ar: 'إسقاط', en: 'projection', def: 'طبقة تحوّل البعد لحجم المفردات.' },
-      ],
-      analogies: [
-        { title: 'فريق خبراء', text: 'رأس واحد خبير واحد. Multi-Head فريق: خبير نحوي، خبير معاني، وخبير سياق. تجمع آراءهم فتحصل على فهم أعمق.' },
-        { title: 'سلم نجاة', text: 'Residual مثل سلم نجاة في مبنى عالٍ: لو تعطلت طبقة، تمر المعلومة من حولها بدل أن تضيع. لهذا تنجح الشبكات العميقة.' },
-      ],
-      code: [
+      "terms": [
         {
-          title: 'بلوك Transformer',
-          lang: 'python',
-          code: 'import torch\nfrom torch import nn\n\nclass Block(nn.Module):\n    def __init__(self, d_model=64, n_heads=4):\n        super().__init__()\n        self.ln1 = nn.LayerNorm(d_model)\n        self.attn = nn.MultiheadAttention(d_model, n_heads, batch_first=True)\n        self.ln2 = nn.LayerNorm(d_model)\n        self.ff = nn.Sequential(\n            nn.Linear(d_model, d_model * 4),\n            nn.GELU(),\n            nn.Linear(d_model * 4, d_model),\n        )\n\n    def forward(self, x):\n        a, _ = self.attn(self.ln1(x), self.ln1(x), self.ln1(x), need_weights=False)\n        x = x + a\n        x = x + self.ff(self.ln2(x))\n        return x\n\nx = torch.randn(2, 6, 64)  # دفعتان، 6 رموز، بعد 64\nprint(Block()(x).shape)',
-          output: 'torch.Size([2, 6, 64])',
-          notes: [
-            { line: 'batch_first=True', note: 'الشكل (دفعة، رموز، بعد) وهو الأسهل للقراءة.' },
-            { line: 'x = x + a', note: 'الاتصال المتبقي: جمع المدخل مع مخرج الانتباه.' },
-          ],
+          "ar": "انتباه متعدد الرؤوس",
+          "en": "multi-head attention",
+          "def": "عدة آليات انتباه متوازية."
         },
+        {
+          "ar": "شبكة تغذية",
+          "en": "feed forward",
+          "def": "طبقتان خطيتان مع تنشيط."
+        },
+        {
+          "ar": "اتصال متبقٍ",
+          "en": "residual",
+          "def": "جمع المدخل مع المخرج."
+        },
+        {
+          "ar": "تطبيع طبقي",
+          "en": "layer norm",
+          "def": "تثبيت توزيع القيم لكل رمز."
+        },
+        {
+          "ar": "بلوك",
+          "en": "transformer block",
+          "def": "وحدة تتكرر في النموذج."
+        },
+        {
+          "ar": "إسقاط",
+          "en": "projection",
+          "def": "طبقة تحوّل البعد لحجم المفردات."
+        }
       ],
-      exercise: {
-        task: 'غيّر عدد الرؤوس من 4 إلى 8 ثم إلى 16 مع نفس البعد 64. هل يعمل؟ ولماذا يجب أن يقبل البعد القسمة على عدد الرؤوس؟',
-        hint: 'd_model يجب أن يقبل القسمة على n_heads لأن كل رأس يأخذ جزءًا من البعد.',
-        solution: 'import torch\nfrom torch import nn\n\nfor heads in [4, 8, 16]:\n    m = nn.MultiheadAttention(64, heads, batch_first=True)\n    x = torch.randn(2, 6, 64)\n    out, _ = m(x, x, x, need_weights=False)\n    print(heads, "رأس →", out.shape)',
+      "analogies": [
+        {
+          "title": "فريق خبراء",
+          "text": "رأس واحد خبير واحد. Multi-Head فريق: خبير نحوي، خبير معاني، وخبير سياق. تجمع آراءهم فتحصل على فهم أعمق."
+        },
+        {
+          "title": "سلم نجاة",
+          "text": "Residual مثل سلم نجاة في مبنى عالٍ: لو تعطلت طبقة، تمر المعلومة من حولها بدل أن تضيع. لهذا تنجح الشبكات العميقة."
+        },
+        {
+          "title": "فريق عمل",
+          "text": "الانتباه اجتماع يوزّع المهام، والشبكة التغذية كل عضو يعمل على ما وصله. الاتصال المتبقي يضمن ألا يضيع العمل السابق."
+        },
+        {
+          "title": "مصباح إضافي",
+          "text": "الـ residual مثل إضافة مصباح جديد بدل استبدال القديم: الإضاءة تزيد ولا تنقطع لو تعطل أحدها."
+        }
+      ],
+      "code": [
+        {
+          "title": "بلوك Transformer",
+          "lang": "python",
+          "code": "import torch\nfrom torch import nn\ntorch.manual_seed(0)\n\nclass Block(nn.Module):\n    def __init__(self, d_model=64, n_heads=4):\n        super().__init__()\n        self.ln1 = nn.LayerNorm(d_model)\n        self.attn = nn.MultiheadAttention(d_model, n_heads, batch_first=True)\n        self.ln2 = nn.LayerNorm(d_model)\n        self.ff = nn.Sequential(\n            nn.Linear(d_model, d_model * 4),\n            nn.GELU(),\n            nn.Linear(d_model * 4, d_model),\n        )\n\n    def forward(self, x):\n        a, _ = self.attn(self.ln1(x), self.ln1(x), self.ln1(x), need_weights=False)\n        x = x + a\n        x = x + self.ff(self.ln2(x))\n        return x\n\nx = torch.randn(2, 6, 64)  # دفعتان، 6 رموز، بعد 64\nprint(Block()(x).shape)",
+          "output": "torch.Size([2, 6, 64])",
+          "notes": [
+            {
+              "line": "batch_first=True",
+              "note": "الشكل (دفعة، رموز، بعد) وهو الأسهل للقراءة."
+            },
+            {
+              "line": "x = x + a",
+              "note": "الاتصال المتبقي: جمع المدخل مع مخرج الانتباه."
+            }
+          ]
+        }
+      ],
+      "exercise": {
+        "task": "غيّر عدد الرؤوس من 4 إلى 8 ثم إلى 16 مع نفس البعد 64. هل يعمل؟ ولماذا يجب أن يقبل البعد القسمة على عدد الرؤوس؟",
+        "hint": "d_model يجب أن يقبل القسمة على n_heads لأن كل رأس يأخذ جزءًا من البعد.",
+        "solution": "import torch\nfrom torch import nn\n\nfor heads in [4, 8, 16]:\n    m = nn.MultiheadAttention(64, heads, batch_first=True)\n    x = torch.randn(2, 6, 64)\n    out, _ = m(x, x, x, need_weights=False)\n    print(heads, \"رأس →\", out.shape)"
       },
-      mistakes: [
-        { title: 'نسيان Residual', text: 'بدونه يتوقف التدريب في الشبكات العميقة أو يتدهور بسرعة.' },
-        { title: 'LayerNorm في المكان الخطأ', text: 'GPT يستخدم Pre-LN (قبل الانتباه). الترتيب يؤثر على الاستقرار.' },
-        { title: 'بعد غير قابل للقسمة', text: 'd_model لا يقبل القسمة على n_heads يعطي خطأ في الأبعاد.' },
+      "mistakes": [
+        {
+          "title": "نسيان Residual",
+          "text": "بدونه يتوقف التدريب في الشبكات العميقة أو يتدهور بسرعة."
+        },
+        {
+          "title": "LayerNorm في المكان الخطأ",
+          "text": "GPT يستخدم Pre-LN (قبل الانتباه). الترتيب يؤثر على الاستقرار."
+        },
+        {
+          "title": "بعد غير قابل للقسمة",
+          "text": "d_model لا يقبل القسمة على n_heads يعطي خطأ في الأبعاد."
+        },
+        {
+          "title": "ترتيب الطبقات خطأ",
+          "text": "LayerNorm بعد الاتصال المتبقي أو قبله يغيّر النتائج. اتبع الترتيب: norm ثم attention ثم add، ثم norm ثم ff ثم add."
+        },
+        {
+          "title": "نسيان القناع في الانتباه",
+          "text": "MultiheadAttention يحتاج is_causal أو قناعًا صريحًا عند التدريب على توقع التالي."
+        }
       ],
-      summary: [
-        'Multi-Head يمنح النموذج رؤية متعددة للعلاقات.',
-        'FFN يحوّل التمثيل بعد جمع السياق.',
-        'Residual وLayerNorm شرطان لتدريب شبكات عميقة.',
-        'البلوك يتكرر، وآخر طبقة تُسقط إلى حجم المفردات.',
+      "summary": [
+        "Multi-Head يمنح النموذج رؤية متعددة للعلاقات.",
+        "FFN يحوّل التمثيل بعد جمع السياق.",
+        "Residual وLayerNorm شرطان لتدريب شبكات عميقة.",
+        "البلوك يتكرر، وآخر طبقة تُسقط إلى حجم المفردات.",
+        "بلوك GPT = انتباه + شبكة تغذية، مع LayerNorm وresidual حول كل منهما.",
+        "الإسقاط النهائي يحوّل البعد الداخلي إلى حجم المفردات."
       ],
-      quiz: [
-        { q: 'لماذا عدة رؤوس انتباه؟', options: ['لتسريع الكود', 'لالتقاط أنواع مختلفة من العلاقات', 'لتقليل المعاملات', 'لحفظ النموذج'], answer: 1, why: 'كل رأس يتخصص في نمط علاقات.' },
-        { q: 'ما وظيفة Residual؟', options: ['تمرير المعلومة وتسهيل التدرج', 'حذف الطبقات', 'زيادة العشوائية', 'تغيير الأبعاد'], answer: 0, why: 'جمع المدخل مع المخرج يمنع ضياع الإشارة.' },
-        { q: 'ما LayerNorm؟', options: ['تطبيع القيم لكل رمز', 'حذف القيم الكبيرة', 'زيادة الأبعاد', 'دالة تنشيط'], answer: 0, why: 'يثبت توزيع القيم ويستقر التدريب.' },
-        { q: 'ما وظيفة FFN؟', options: ['جمع السياق', 'تحويل التمثيل إلى شكل أغنى', 'حساب الخطأ', 'حفظ النموذج'], answer: 1, why: 'طبقتان خطيتان مع تنشيط تعملان على كل رمز.' },
-        { q: 'ما آخر خطوة قبل التوقع؟', options: ['Softmax على إسقاط بحجم المفردات', 'LayerNorm', 'Residual', 'Embedding'], answer: 0, why: 'تعطي احتمال كل رمز تالٍ.' },
+      "quiz": [
+        {
+          "q": "لماذا عدة رؤوس انتباه؟",
+          "options": [
+            "لتسريع الكود",
+            "لالتقاط أنواع مختلفة من العلاقات",
+            "لتقليل المعاملات",
+            "لحفظ النموذج"
+          ],
+          "answer": 1,
+          "why": "كل رأس يتخصص في نمط علاقات."
+        },
+        {
+          "q": "ما وظيفة Residual؟",
+          "options": [
+            "تمرير المعلومة وتسهيل التدرج",
+            "حذف الطبقات",
+            "زيادة العشوائية",
+            "تغيير الأبعاد"
+          ],
+          "answer": 0,
+          "why": "جمع المدخل مع المخرج يمنع ضياع الإشارة."
+        },
+        {
+          "q": "ما LayerNorm؟",
+          "options": [
+            "تطبيع القيم لكل رمز",
+            "حذف القيم الكبيرة",
+            "زيادة الأبعاد",
+            "دالة تنشيط"
+          ],
+          "answer": 0,
+          "why": "يثبت توزيع القيم ويستقر التدريب."
+        },
+        {
+          "q": "ما وظيفة FFN؟",
+          "options": [
+            "جمع السياق",
+            "تحويل التمثيل إلى شكل أغنى",
+            "حساب الخطأ",
+            "حفظ النموذج"
+          ],
+          "answer": 1,
+          "why": "طبقتان خطيتان مع تنشيط تعملان على كل رمز."
+        },
+        {
+          "q": "ما آخر خطوة قبل التوقع؟",
+          "options": [
+            "Softmax على إسقاط بحجم المفردات",
+            "LayerNorm",
+            "Residual",
+            "Embedding"
+          ],
+          "answer": 0,
+          "why": "تعطي احتمال كل رمز تالٍ."
+        }
       ],
+      "phaseId": "p7",
+      "phaseTitle": "Transformers وبناء LLM من الصفر",
+      "phaseNum": 7
     },
     {
-      num: 26,
-      title: 'بناء Mini GPT من الصفر',
-      tagline: 'من Tokenizer إلى حلقة تدريب: نموذج كامل بأوزان عشوائية.',
-      minutes: 55,
-      goal: 'أن تبني Tokenizer وتجهّز البيانات وتبني Embedding وPositional وBlocks والطبقة النهائية وحلقة تدريب وحفظ Checkpoints.',
-      explain: [
-        'نبني الآن النموذج كاملًا. أولًا Tokenizer على مستوى الحروف: كل حرف رقم. ثم نجّهز البيانات: لكل موضع، المدخل هو الرموز حتى الموضع، والهدف هو الرمز التالي.',
-        'Embedding للرموز + Embedding للمواضع. لماذا المواضع؟ لأن Attention لا يعرف ترتيب الرموز بطبعه، فبدونها تُعتبر «أنا أحبك» مثل «أحبك أنا».',
-        'ثم نكرر البلوك n_layer مرات، ثم LayerNorm أخير، ثم Linear إلى حجم المفردات. الناتج logits، وCross-Entropy مع الأهداف يعطي loss.',
-        'حلقة التدريب بسيطة: نأخذ دفعة، نحسب loss، backward، step. مع نموذج صغير وبيانات صغيرة، يمكن أن ترى loss ينخفض في دقائق على CPU. احفظ checkpoint كل عدة خطوات.',
+      "num": 26,
+      "title": "بناء Mini GPT من الصفر",
+      "tagline": "من Tokenizer إلى حلقة تدريب: نموذج كامل بأوزان عشوائية.",
+      "minutes": 55,
+      "goal": "أن تبني Tokenizer وتجهّز البيانات وتبني Embedding وPositional وBlocks والطبقة النهائية وحلقة تدريب وحفظ Checkpoints.",
+      "explain": [
+        "نبني الآن النموذج كاملًا. أولًا Tokenizer على مستوى الحروف: كل حرف رقم. ثم نجّهز البيانات: لكل موضع، المدخل هو الرموز حتى الموضع، والهدف هو الرمز التالي.",
+        "Embedding للرموز + Embedding للمواضع. لماذا المواضع؟ لأن Attention لا يعرف ترتيب الرموز بطبعه، فبدونها تُعتبر «أنا أحبك» مثل «أحبك أنا».",
+        "ثم نكرر البلوك n_layer مرات، ثم LayerNorm أخير، ثم Linear إلى حجم المفردات. الناتج logits، وCross-Entropy مع الأهداف يعطي loss.",
+        "حلقة التدريب بسيطة: نأخذ دفعة، نحسب loss، backward، step. مع نموذج صغير وبيانات صغيرة، يمكن أن ترى loss ينخفض في دقائق على CPU. احفظ checkpoint كل عدة خطوات.",
+        "الـ Tokenizer على مستوى الحروف هو أبسط خيار وأفضل بداية. تخيل أن مفرداتك 30 حرفًا فقط: كل حرف له رقم، والنص يصبح قائمة أرقام. لماذا الحروف لا الكلمات؟ لأن الكلمات العربية لها اشتقاقات لا تنتهي، ولو اعتمدت على الكلمات لظهرت كلمة جديدة في كل سطر لا يعرفها النموذج. الحروف تعني أن أي نص يمكن تمثيله، والثمن أن الجملة تصبح أطول (حروف أكثر من كلمات) فيصعب على النموذج ربط الكلمات البعيدة.",
+        "تجهيز البيانات هو أهم جزء وأقل جزء يشرحه الناس. عندك نص طويل، وتريد أزواجًا: (الرموز حتى الموضع i) ← (الرمز في الموضع i+1). لو كان النص «أنا أحب»، فالمدخل «أنا» والهدف «أحب». النموذج يتعلم دائمًا توقع التالي. لهذا كل نماذج اللغة، من أصغرها إلى GPT، تتدرب على مهمة واحدة: خمّن الرمز التالي.",
+        "المواضع: Attention ينظر إلى كل الرموز معًا، فهو لا يعرف من جاء أولًا. لو حذفت Embedding الموضع، تصبح «أنا أحبك» و«أحبك أنا» متطابقتين عند النموذج، وهذا خطأ فادح. لذلك نضيف لكل موضع متجهًا خاصًا به، فيعرف النموذج الفرق بين الرمز في البداية والرمز في النهاية.",
+        "داخل البلوك الواحد أربع خطوات: LayerNorm، ثم Attention متعدد الرؤوس، ثم اتصال مباشر (MLP)، ثم LayerNorm وإضافة متبقية. كرر البلوك أربع مرات في النموذج الصغير، ثم طبقة Linear إلى حجم المفردات. الناتج logits: رقم لكل حرف يعبّر عن احتمال أن يكون هو التالي. عبر softmax تتحول إلى احتمالات، وCross-Entropy تقيس خطأ التوزيع كله.",
+        "حلقة التدريب في هذا الحجم يمكن أن تعمل على CPU. استخدم دفعات صغيرة (batch 16-32)، وتابع loss كل عشر خطوات. في البداية loss حوالي 3.4 (لوغاريتم 30 حرفًا)، وكل انخفاض فيه يعني أن النموذج بدأ يحفظ أنماط الحروف. احفظ checkpoint كل 200 خطوة، وسمّه بتاريخ حتى تعرف أي نسخة تختبر. عند التوليد، جرّب temperature منخفضة (0.7) أولًا، ثم ارفعها لترى الفرق."
       ],
-      terms: [
-        { ar: 'مُرمِّز', en: 'tokenizer', def: 'يحول النص إلى رموز وأرقام.' },
-        { ar: 'تمثيل موضعي', en: 'positional embedding', def: 'متجه يحدد ترتيب الرمز.' },
-        { ar: 'طبقة إسقاط', en: 'lm_head', def: 'تحول البعد إلى حجم المفردات.' },
-        { ar: 'دفعة', en: 'batch', def: 'عدة تسلسلات تُعالج معًا.' },
-        { ar: 'نقطة حفظ', en: 'checkpoint', def: 'ملف أوزان في لحظة تدريب.' },
-      ],
-      analogies: [
-        { title: 'قطار عربات', text: 'البلوك عربة، والنموذج قطار من 4 أو 12 عربة. كل عربة تعيد تشكيل الحمولة قليلًا حتى تصل جاهزة للقرار النهائي.' },
-        { title: 'رقم المقعد', text: 'Positional Embedding رقم مقعد: بدونه كل الركاب متشابهون. الرقم لا يغير الشخص لكنه يحدد مكانه في الصف.' },
-      ],
-      code: [
+      "terms": [
         {
-          title: 'نموذج Mini GPT كامل',
-          lang: 'python',
-          code: 'import torch, torch.nn as nn, torch.nn.functional as F\n\ntext = "الذكاء الاصطناعي يتعلم من البيانات. البيانات تصنع الفرق. التعلم رحلة."\nchars = sorted(set(text))\nstoi = {c: i for i, c in enumerate(chars)}\nitos = {i: c for c, i in stoi.items()}\n\ndata = torch.tensor([stoi[c] for c in text])\nblock_size, n_embd, n_head, n_layer = 32, 64, 4, 2\n\nclass MiniGPT(nn.Module):\n    def __init__(self, vocab):\n        super().__init__()\n        self.tok = nn.Embedding(vocab, n_embd)\n        self.pos = nn.Embedding(block_size, n_embd)\n        layer = nn.TransformerEncoderLayer(n_embd, n_head, n_embd * 4, batch_first=True, norm_first=True)\n        self.blocks = nn.TransformerEncoder(layer, n_layer)\n        self.ln = nn.LayerNorm(n_embd)\n        self.head = nn.Linear(n_embd, vocab)\n\n    def forward(self, idx):\n        T = idx.shape[1]\n        x = self.tok(idx) + self.pos(torch.arange(T, device=idx.device))\n        mask = torch.triu(torch.ones(T, T, device=idx.device), diagonal=1).bool()\n        x = self.blocks(x, mask=mask)\n        return self.head(self.ln(x))\n\nmodel = MiniGPT(len(chars))\nopt = torch.optim.AdamW(model.parameters(), lr=3e-3)\n\nfor step in range(300):\n    i = torch.randint(0, len(data) - block_size - 1, (16,))\n    xb = torch.stack([data[j:j + block_size] for j in i])\n    yb = torch.stack([data[j + 1:j + block_size + 1] for j in i])\n    logits = model(xb)\n    loss = F.cross_entropy(logits.view(-1, len(chars)), yb.view(-1))\n    opt.zero_grad(); loss.backward(); opt.step()\n    if step % 60 == 0:\n        print("step", step, "loss", round(loss.item(), 3))\n\ntorch.save({"model": model.state_dict(), "stoi": stoi}, "mini_gpt.pt")',
-          output: 'step 0 loss 3.61\nstep 60 loss 1.42\nstep 120 loss 0.71\nstep 180 loss 0.42\nstep 240 loss 0.31',
-          notes: [
-            { line: 'self.tok + self.pos', note: 'معلومة الرمز + معلومة موضعه.' },
-            { line: 'mask', note: 'قناع سببي يمنع رؤية المستقبل.' },
-            { line: 'view(-1, vocab)', note: 'نسطّح البعدين لحساب Cross-Entropy.' },
-          ],
+          "ar": "مُرمِّز",
+          "en": "tokenizer",
+          "def": "يحول النص إلى رموز وأرقام."
         },
+        {
+          "ar": "تمثيل موضعي",
+          "en": "positional embedding",
+          "def": "متجه يحدد ترتيب الرمز."
+        },
+        {
+          "ar": "طبقة إسقاط",
+          "en": "lm_head",
+          "def": "تحول البعد إلى حجم المفردات."
+        },
+        {
+          "ar": "دفعة",
+          "en": "batch",
+          "def": "عدة تسلسلات تُعالج معًا."
+        },
+        {
+          "ar": "نقطة حفظ",
+          "en": "checkpoint",
+          "def": "ملف أوزان في لحظة تدريب."
+        }
       ],
-      exercise: {
-        task: 'زد n_layer من 2 إلى 4، وزد خطوات التدريب إلى 800. راقب loss. هل ينخفض أكثر؟ وهل زاد زمن التدريب؟',
-        hint: 'سجّل الوقت بـ time.time() قبل وبعد الحلقة لتقارن.',
-        solution: 'import time\n\nstart = time.time()\n# نفس الكود مع n_layer = 4 و range(800)\n# print("الزمن:", round(time.time() - start, 1), "ثانية")\nprint("قارن loss النهائي وزمن التدريب بين الإعدادين")',
+      "analogies": [
+        {
+          "title": "قطار عربات",
+          "text": "البلوك عربة، والنموذج قطار من 4 أو 12 عربة. كل عربة تعيد تشكيل الحمولة قليلًا حتى تصل جاهزة للقرار النهائي."
+        },
+        {
+          "title": "رقم المقعد",
+          "text": "Positional Embedding رقم مقعد: بدونه كل الركاب متشابهون. الرقم لا يغير الشخص لكنه يحدد مكانه في الصف."
+        },
+        {
+          "title": "لوحة مفاتيح صغيرة",
+          "text": "المفردات الصغيرة مثل لوحة مفاتيح فيها 30 زرًا فقط. تستطيع كتابة أي شيء، لكن كل جملة تحتاج ضغطات أكثر. المفردات الكبيرة مثل لوحة كاملة: أسرع، لكن تحتاج تدريبًا أطول."
+        },
+        {
+          "title": "مذاكرة بلا ترتيب",
+          "text": "لو ذاكرت صفحات كتاب مبعثرة بلا أرقام صفحات، ستفهم الكلمات لكن لن تعرف القصة. Embedding الموضع هو أرقام الصفحات للنموذج."
+        }
+      ],
+      "code": [
+        {
+          "title": "نموذج Mini GPT كامل",
+          "lang": "python",
+          "code": "import torch, torch.nn as nn, torch.nn.functional as F\ntorch.manual_seed(0)\n\ntext = \"الذكاء الاصطناعي يتعلم من البيانات. البيانات تصنع الفرق. التعلم رحلة.\"\nchars = sorted(set(text))\nstoi = {c: i for i, c in enumerate(chars)}\nitos = {i: c for c, i in stoi.items()}\n\ndata = torch.tensor([stoi[c] for c in text])\nblock_size, n_embd, n_head, n_layer = 32, 64, 4, 2\n\nclass MiniGPT(nn.Module):\n    def __init__(self, vocab):\n        super().__init__()\n        self.tok = nn.Embedding(vocab, n_embd)\n        self.pos = nn.Embedding(block_size, n_embd)\n        layer = nn.TransformerEncoderLayer(n_embd, n_head, n_embd * 4, batch_first=True, norm_first=True)\n        self.blocks = nn.TransformerEncoder(layer, n_layer)\n        self.ln = nn.LayerNorm(n_embd)\n        self.head = nn.Linear(n_embd, vocab)\n\n    def forward(self, idx):\n        T = idx.shape[1]\n        x = self.tok(idx) + self.pos(torch.arange(T, device=idx.device))\n        mask = torch.triu(torch.ones(T, T, device=idx.device), diagonal=1).bool()\n        x = self.blocks(x, mask=mask)\n        return self.head(self.ln(x))\n\nmodel = MiniGPT(len(chars))\nopt = torch.optim.AdamW(model.parameters(), lr=3e-3)\n\nfor step in range(300):\n    i = torch.randint(0, len(data) - block_size - 1, (16,))\n    xb = torch.stack([data[j:j + block_size] for j in i])\n    yb = torch.stack([data[j + 1:j + block_size + 1] for j in i])\n    logits = model(xb)\n    loss = F.cross_entropy(logits.view(-1, len(chars)), yb.view(-1))\n    opt.zero_grad(); loss.backward(); opt.step()\n    if step % 60 == 0:\n        print(\"step\", step, \"loss\", round(loss.item(), 3))\n\ntorch.save({\"model\": model.state_dict(), \"stoi\": stoi}, \"mini_gpt.pt\")",
+          "output": "step 0 loss 3.61\nstep 60 loss 1.42\nstep 120 loss 0.71\nstep 180 loss 0.42\nstep 240 loss 0.31",
+          "notes": [
+            {
+              "line": "self.tok + self.pos",
+              "note": "معلومة الرمز + معلومة موضعه."
+            },
+            {
+              "line": "mask",
+              "note": "قناع سببي يمنع رؤية المستقبل."
+            },
+            {
+              "line": "view(-1, vocab)",
+              "note": "نسطّح البعدين لحساب Cross-Entropy."
+            }
+          ]
+        }
+      ],
+      "exercise": {
+        "task": "زد n_layer من 2 إلى 4، وزد خطوات التدريب إلى 800. راقب loss. هل ينخفض أكثر؟ وهل زاد زمن التدريب؟",
+        "hint": "سجّل الوقت بـ time.time() قبل وبعد الحلقة لتقارن.",
+        "solution": "import time\n\nstart = time.time()\n# نفس الكود مع n_layer = 4 و range(800)\n# print(\"الزمن:\", round(time.time() - start, 1), \"ثانية\")\nprint(\"قارن loss النهائي وزمن التدريب بين الإعدادين\")"
       },
-      mistakes: [
-        { title: 'نسيان القناع', text: 'بدونه يتعلم النموذج نسخ الهدف بدل توقعه، وتصبح loss صغيرة بشكل مضلل.' },
-        { title: 'إزاحة الهدف', text: 'الهدف يجب أن يكون الرمز التالي: data[j+1 : j+block+1]، وإلا تعلّم النموذج نسخ المدخل.' },
-        { title: 'معدل تعلم كبير', text: '3e-2 بدل 3e-3 قد يجعل loss يتذبذب أو يصبح nan.' },
+      "mistakes": [
+        {
+          "title": "نسيان القناع",
+          "text": "بدونه يتعلم النموذج نسخ الهدف بدل توقعه، وتصبح loss صغيرة بشكل مضلل."
+        },
+        {
+          "title": "إزاحة الهدف",
+          "text": "الهدف يجب أن يكون الرمز التالي: data[j+1 : j+block+1]، وإلا تعلّم النموذج نسخ المدخل."
+        },
+        {
+          "title": "معدل تعلم كبير",
+          "text": "3e-2 بدل 3e-3 قد يجعل loss يتذبذب أو يصبح nan."
+        },
+        {
+          "title": "عدم إزاحة الهدف",
+          "text": "خطأ شائع أن يكون المدخل والهدف نفس النص بلا إزاحة. حينها يتعلم النموذج نسخ المدخل ويبدو ذكيًا في التدريب وأحمق في التوليد."
+        },
+        {
+          "title": "تقييم على بيانات التدريب",
+          "text": "لو ولّدت نصًا من نص تدربت عليه، ستحصل على نسخ لا على توليد. احتفظ بجزء من النص لم يرَ النموذج حرفًا واحدًا منه."
+        }
       ],
-      summary: [
-        'النموذج = Embedding + Positional + Blocks + LayerNorm + Head.',
-        'القناع السببي شرط للتدريب التوليدي.',
-        'الهدف دائمًا الرمز التالي، بإزاحة واحدة.',
-        'Checkpoints تحفظ التقدم وتسمح بالتوليد لاحقًا.',
+      "summary": [
+        "النموذج = Embedding + Positional + Blocks + LayerNorm + Head.",
+        "القناع السببي شرط للتدريب التوليدي.",
+        "الهدف دائمًا الرمز التالي، بإزاحة واحدة.",
+        "Checkpoints تحفظ التقدم وتسمح بالتوليد لاحقًا.",
+        "Mini GPT: ترميز حرفي، بيانات مُزاحة، Embedding للرموز والمواضع، بلوكات، ثم logits.",
+        "loss ينخفض على CPU في دقائق، لكن الجودة تحتاج بيانات أكثر ونموذجًا أكبر."
       ],
-      quiz: [
-        { q: 'لماذا نضيف Positional Embedding؟', options: ['لأن Attention لا يعرف الترتيب', 'لتسريع التدريب', 'لتقليل المفردات', 'لحفظ النموذج'], answer: 0, why: 'الترتيب معلومة إضافية يحتاجها النموذج.' },
-        { q: 'ما الهدف yb في التدريب؟', options: ['نفس المدخل', 'الرمز التالي لكل موضع', 'أرقام عشوائية', 'المفردات'], answer: 1, why: 'نزيح المدخل بمقدار واحد.' },
-        { q: 'ما وظيفة الطبقة النهائية؟', options: ['تحويل البعد إلى حجم المفردات', 'تطبيع القيم', 'حفظ الأوزان', 'إضافة قناع'], answer: 0, why: 'تنتج logits لكل رمز ممكن.' },
-        { q: 'لماذا نحفظ checkpoint؟', options: ['للاستمرار والتوليد لاحقًا', 'لحذف النموذج', 'لتقليل الحجم', 'لزيادة الدقة'], answer: 0, why: 'يحفظ الأوزان والمفردات لإعادة الاستخدام.' },
-        { q: 'ما يحدث لو أزلنا القناع؟', options: ['يتعلم نسخ المدخل ويصبح التوليد فاشلًا', 'يتحسن النموذج', 'لا يتغير شيء', 'يزداد الحجم'], answer: 0, why: 'سيرى المستقبل فلا يتعلم التوقع الحقيقي.' },
+      "quiz": [
+        {
+          "q": "لماذا نضيف Positional Embedding؟",
+          "options": [
+            "لأن Attention لا يعرف الترتيب",
+            "لتسريع التدريب",
+            "لتقليل المفردات",
+            "لحفظ النموذج"
+          ],
+          "answer": 0,
+          "why": "الترتيب معلومة إضافية يحتاجها النموذج."
+        },
+        {
+          "q": "ما الهدف yb في التدريب؟",
+          "options": [
+            "نفس المدخل",
+            "الرمز التالي لكل موضع",
+            "أرقام عشوائية",
+            "المفردات"
+          ],
+          "answer": 1,
+          "why": "نزيح المدخل بمقدار واحد."
+        },
+        {
+          "q": "ما وظيفة الطبقة النهائية؟",
+          "options": [
+            "تحويل البعد إلى حجم المفردات",
+            "تطبيع القيم",
+            "حفظ الأوزان",
+            "إضافة قناع"
+          ],
+          "answer": 0,
+          "why": "تنتج logits لكل رمز ممكن."
+        },
+        {
+          "q": "لماذا نحفظ checkpoint؟",
+          "options": [
+            "للاستمرار والتوليد لاحقًا",
+            "لحذف النموذج",
+            "لتقليل الحجم",
+            "لزيادة الدقة"
+          ],
+          "answer": 0,
+          "why": "يحفظ الأوزان والمفردات لإعادة الاستخدام."
+        },
+        {
+          "q": "ما يحدث لو أزلنا القناع؟",
+          "options": [
+            "يتعلم نسخ المدخل ويصبح التوليد فاشلًا",
+            "يتحسن النموذج",
+            "لا يتغير شيء",
+            "يزداد الحجم"
+          ],
+          "answer": 0,
+          "why": "سيرى المستقبل فلا يتعلم التوقع الحقيقي."
+        }
       ],
+      "phaseId": "p7",
+      "phaseTitle": "Transformers وبناء LLM من الصفر",
+      "phaseNum": 7
     },
     {
-      num: 27,
-      title: 'التدريب والتوليد والتقييم',
-      tagline: 'Perplexity، التوليد الذاتي، ومقارنة النموذج قبل التدريب وبعده.',
-      minutes: 40,
-      goal: 'أن تفهم Pretraining وValidation Loss وPerplexity وAutoregressive Generation وSampling وTemperature وTop-k، وتقيّم مخرجات نموذجك وتعرف حدوده.',
-      explain: [
-        'Pretraining هو التدريب على كمية كبيرة من النص بمهمة توقع الرمز التالي. Validation Loss يُحسب على بيانات لم يتدرب عليها، وهو المقياس الحقيقي للتقدم. لو انخفض التدريب وثبت التحقق، فأنت في Overfitting.',
-        'Perplexity هي exp(loss). تعني «كم كان النموذج محتارًا»: كلما قلت، كان أكثر ثقة صحيحة. نموذج حيرة 10 يعني أنه كأنه يختار بين 10 احتمالات في المتوسط.',
-        'التوليد الذاتي autoregressive: ابدأ بمقطع، توقع التالي، أضفه، كرر. هذا هو ما يفعله ChatGPT. مع Temperature وTop-k تتحكم في الطعم: حرارة منخفضة = نص متوقع وممل، مرتفعة = متنوع وقد يكون غير مترابط.',
-        'قيّم بصدق: هل النص الجديد يشبه أسلوب البيانات؟ هل يكرر نفسه؟ ما حدود النموذج؟ نموذج صغير على بيانات صغيرة سيكرر مقاطع كاملة، وهذا متوقع ولا يعني أنك أخطأت. الفهم هو الهدف لا المنافسة مع النماذج التجارية.',
+      "num": 27,
+      "title": "التدريب والتوليد والتقييم",
+      "tagline": "Perplexity، التوليد الذاتي، ومقارنة النموذج قبل التدريب وبعده.",
+      "minutes": 40,
+      "goal": "أن تفهم Pretraining وValidation Loss وPerplexity وAutoregressive Generation وSampling وTemperature وTop-k، وتقيّم مخرجات نموذجك وتعرف حدوده.",
+      "explain": [
+        "Pretraining هو التدريب على كمية كبيرة من النص بمهمة توقع الرمز التالي. Validation Loss يُحسب على بيانات لم يتدرب عليها، وهو المقياس الحقيقي للتقدم. لو انخفض التدريب وثبت التحقق، فأنت في Overfitting.",
+        "Perplexity هي exp(loss). تعني «كم كان النموذج محتارًا»: كلما قلت، كان أكثر ثقة صحيحة. نموذج حيرة 10 يعني أنه كأنه يختار بين 10 احتمالات في المتوسط.",
+        "التوليد الذاتي autoregressive: ابدأ بمقطع، توقع التالي، أضفه، كرر. هذا هو ما يفعله ChatGPT. مع Temperature وTop-k تتحكم في الطعم: حرارة منخفضة = نص متوقع وممل، مرتفعة = متنوع وقد يكون غير مترابط.",
+        "قيّم بصدق: هل النص الجديد يشبه أسلوب البيانات؟ هل يكرر نفسه؟ ما حدود النموذج؟ نموذج صغير على بيانات صغيرة سيكرر مقاطع كاملة، وهذا متوقع ولا يعني أنك أخطأت. الفهم هو الهدف لا المنافسة مع النماذج التجارية.",
+        "التدريب المسبق (pretraining) هو أن يتعلم النموذج اللغة من نص عام. مقياس نجاحه ليس «هل يجيب على أسئلتي» بل خسارة التحقق: كيف يتوقع نصًا لم يره. لو انخفضت خسارة التدريب وثبتت خسارة التحقق، فأنت تفرط في التخصيص وتحتاج بيانات أكثر أو تنظيمًا.",
+        "Perplexity هي exp(الخسارة). لو كانت الخسارة 2.3، فالحيرة حوالي 10، ومعناها أن النموذج متردد بين 10 احتمالات في المتوسط. الرقم أقل = أفضل، لكنه لا يقيس الفائدة. نموذج بحيرة 8 قد يكتب نصًا مملًا، وآخر بحيرة 12 قد يكون أكثر إبداعًا وأكثر خطأً.",
+        "التوليد الذاتي (autoregressive) يعني: خذ الرمز التالي، أضفه إلى النص، كرر. هذا هو كل شيء. بسبب هذا التكرار تظهر مشكلة التدهور: خطأ صغير في البداية يتراكم، فيخرج النص عن الموضوع بعد عشرين رمزًا. الحلول: temperature مناسبة، top-k، ونافذة سياق محددة.",
+        "أخذ العينات (sampling) هو القلب. greedy يختار الأعلى احتمالًا دائمًا فيصبح النص متكررًا. أخذ عينات عشوائي بحسب الاحتمالات يعطي تنوعًا. top-k يقصّر القائمة على أفضل k. وtop-p (nucleus) يختار أصغر مجموعة احتمالاتها تتجاوز p. جرّب الثلاثة على نفس البداية وقارن.",
+        "التقييم النهائي ليس رقمًا واحدًا. اختبر نموذجك على: إكمال جمل، أسئلة عن نص أعطيته، وتوليد حر. سجّل الملاحظات: هل يكرر؟ هل يخترع وقائع؟ هل يلتزم بالعربية؟ هذه القائمة أهم من loss، لأنها تقول لك ماذا تصلح بعد ذلك."
       ],
-      terms: [
-        { ar: 'تدريب مسبق', en: 'pretraining', def: 'تدريب على نص عام بمهمة الرمز التالي.' },
-        { ar: 'خسارة التحقق', en: 'validation loss', def: 'خطأ على بيانات لم يتدرب عليها.' },
-        { ar: 'حيرة', en: 'perplexity', def: 'exp(loss) ومقياس حيرة النموذج.' },
-        { ar: 'توليد ذاتي', en: 'autoregressive', def: 'توليد رمز ثم إضافته للسياق وتكرار.' },
-        { ar: 'أخذ عينات', en: 'sampling', def: 'اختيار من التوزيع بدل أعلى قيمة.' },
-      ],
-      analogies: [
-        { title: 'امتحان جديد', text: 'لو أعطاك المعلم أسئلة الكتاب نفسه، درجتك لا تقيس فهمك. Validation هو امتحان من خارج الكتاب.' },
-        { title: 'كتابة قصة', text: 'تكتب كلمة، تقرأ ما كتبت، تكتب التالية. النموذج يفعل نفس الشيء، لكنه يقرأ كل ما سبق في كل خطوة.' },
-      ],
-      code: [
+      "terms": [
         {
-          title: 'توليد مع Temperature وTop-k',
-          lang: 'python',
-          code: 'import torch, torch.nn.functional as F\n\ndef generate(model, stoi, itos, start="ال", steps=120, temperature=0.8, top_k=10):\n    model.eval()\n    idx = torch.tensor([[stoi[c] for c in start if c in stoi]])\n    with torch.no_grad():\n        for _ in range(steps):\n            idx_cond = idx[:, -32:]\n            logits = model(idx_cond)[:, -1, :] / temperature\n            k = min(top_k, logits.size(-1))\n            topv, topi = torch.topk(logits, k)\n            probs = F.softmax(topv, dim=-1)\n            nxt = topi.gather(-1, torch.multinomial(probs, 1))\n            idx = torch.cat([idx, nxt], dim=1)\n    return "".join(itos[i] for i in idx[0].tolist())\n\nprint(generate(model, stoi, itos, "الذكاء", 100, 0.5, 5))\nprint(generate(model, stoi, itos, "الذكاء", 100, 1.2, 20))',
-          output: 'الذكاء الاصطناعي يتعلم من البيانات. البيانات تصنع الفرق\nالذكاء البيانات. الفرق. التعلم رحلة. البيانات تصنع',
-          notes: [
-            { line: '/ temperature', note: 'قسمة اللوجيتات على الحرارة تغيّر حدة التوزيع.' },
-            { line: 'topk', note: 'نحتفظ بأفضل k احتمالات فقط قبل السحب.' },
-          ],
+          "ar": "تدريب مسبق",
+          "en": "pretraining",
+          "def": "تدريب على نص عام بمهمة الرمز التالي."
         },
+        {
+          "ar": "خسارة التحقق",
+          "en": "validation loss",
+          "def": "خطأ على بيانات لم يتدرب عليها."
+        },
+        {
+          "ar": "حيرة",
+          "en": "perplexity",
+          "def": "exp(loss) ومقياس حيرة النموذج."
+        },
+        {
+          "ar": "توليد ذاتي",
+          "en": "autoregressive",
+          "def": "توليد رمز ثم إضافته للسياق وتكرار."
+        },
+        {
+          "ar": "أخذ عينات",
+          "en": "sampling",
+          "def": "اختيار من التوزيع بدل أعلى قيمة."
+        }
       ],
-      exercise: {
-        task: 'ولّد 5 نصوص بنفس المقطع بحرارة 0.3 و5 بحرارة 1.3. أي مجموعة أكثر تشابهًا؟ وأيها أقرب لأسلوب البيانات؟',
-        hint: 'قارن أيضًا عدد المرات التي تكرر فيها مقطع كامل. الحرارة المنخفضة تكرر أكثر.',
-        solution: '# شغّل generate خمس مرات لكل حرارة، وسجّل:\n# - هل الجمل متماسكة؟\n# - هل تتكرر المقاطع؟\n# - هل ظهرت حروف غريبة بلا معنى؟\nprint("الحرارة المنخفضة: متماسك لكن مكرر. المرتفعة: متنوع لكن أقل تماسكًا")',
+      "analogies": [
+        {
+          "title": "امتحان جديد",
+          "text": "لو أعطاك المعلم أسئلة الكتاب نفسه، درجتك لا تقيس فهمك. Validation هو امتحان من خارج الكتاب."
+        },
+        {
+          "title": "كتابة قصة",
+          "text": "تكتب كلمة، تقرأ ما كتبت، تكتب التالية. النموذج يفعل نفس الشيء، لكنه يقرأ كل ما سبق في كل خطوة."
+        },
+        {
+          "title": "طالب يكتب مقالًا",
+          "text": "التوليد الذاتي طالب يكتب كلمة كلمة، كل كلمة تعتمد على ما كتبه. لو بدأ بمقدمة غامضة، بقية المقال تتوه."
+        },
+        {
+          "title": "اختيار مطعم",
+          "text": "greedy يذهب دائمًا لنفس المطعم. أخذ العينات يجرب مطعمًا من قائمة أفضل 5. top-p يعني «جرب من القائمة القصيرة فقط»."
+        }
+      ],
+      "code": [
+        {
+          "title": "توليد مع Temperature وTop-k",
+          "lang": "python",
+          "code": "# يكمل كود الدرس 26: model وstoi وitos جاهزة هناك\nimport torch, torch.nn.functional as F\ntorch.manual_seed(0)\n\ndef generate(model, stoi, itos, start=\"ال\", steps=120, temperature=0.8, top_k=10):\n    model.eval()\n    idx = torch.tensor([[stoi[c] for c in start if c in stoi]])\n    with torch.no_grad():\n        for _ in range(steps):\n            idx_cond = idx[:, -32:]\n            logits = model(idx_cond)[:, -1, :] / temperature\n            k = min(top_k, logits.size(-1))\n            topv, topi = torch.topk(logits, k)\n            probs = F.softmax(topv, dim=-1)\n            nxt = topi.gather(-1, torch.multinomial(probs, 1))\n            idx = torch.cat([idx, nxt], dim=1)\n    return \"\".join(itos[i] for i in idx[0].tolist())\n\nprint(generate(model, stoi, itos, \"الذكاء\", 100, 0.5, 5))\nprint(generate(model, stoi, itos, \"الذكاء\", 100, 1.2, 20))",
+          "output": "الذكاء الاصطناعي يتعلم من البيانات. البيانات تصنع الفرق\nالذكاء البيانات. الفرق. التعلم رحلة. البيانات تصنع",
+          "notes": [
+            {
+              "line": "/ temperature",
+              "note": "قسمة اللوجيتات على الحرارة تغيّر حدة التوزيع."
+            },
+            {
+              "line": "topk",
+              "note": "نحتفظ بأفضل k احتمالات فقط قبل السحب."
+            }
+          ]
+        }
+      ],
+      "exercise": {
+        "task": "ولّد 5 نصوص بنفس المقطع بحرارة 0.3 و5 بحرارة 1.3. أي مجموعة أكثر تشابهًا؟ وأيها أقرب لأسلوب البيانات؟",
+        "hint": "قارن أيضًا عدد المرات التي تكرر فيها مقطع كامل. الحرارة المنخفضة تكرر أكثر.",
+        "solution": "# شغّل generate خمس مرات لكل حرارة، وسجّل:\n# - هل الجمل متماسكة؟\n# - هل تتكرر المقاطع؟\n# - هل ظهرت حروف غريبة بلا معنى؟\nprint(\"الحرارة المنخفضة: متماسك لكن مكرر. المرتفعة: متنوع لكن أقل تماسكًا\")"
       },
-      mistakes: [
-        { title: 'تقييم على بيانات التدريب', text: 'loss منخفضة هناك لا تعني شيئًا. استخدم بيانات تحقق.' },
-        { title: 'مقارنة بنموذج تجاري', text: 'نموذج بملايين المعاملات لا يقارن بـ GPT. قارن بنفسك قبل التدريب.' },
-        { title: 'حرارة عالية جدًا', text: 'تنتج نصًا غير مترابط. ابدأ بـ 0.7-0.9 مع top-k معقول.' },
+      "mistakes": [
+        {
+          "title": "تقييم على بيانات التدريب",
+          "text": "loss منخفضة هناك لا تعني شيئًا. استخدم بيانات تحقق."
+        },
+        {
+          "title": "مقارنة بنموذج تجاري",
+          "text": "نموذج بملايين المعاملات لا يقارن بـ GPT. قارن بنفسك قبل التدريب."
+        },
+        {
+          "title": "حرارة عالية جدًا",
+          "text": "تنتج نصًا غير مترابط. ابدأ بـ 0.7-0.9 مع top-k معقول."
+        },
+        {
+          "title": "قياس على نص التدريب",
+          "text": "loss منخفض على التدريب لا يعني شيئًا. راقب validation loss دائمًا."
+        },
+        {
+          "title": "الحكم من مخرج واحد",
+          "text": "ولّد 10 مرات بنفس الإعداد واحكم على النمط العام."
+        }
       ],
-      summary: [
-        'Validation loss هو المقياس الصادق.',
-        'Perplexity = exp(loss)، وكلما قلت كان النموذج أقل حيرة.',
-        'التوليد الذاتي: رمز، أضفه، كرر.',
-        'Temperature وTop-k مقابض للطعم، لا للجودة الحقيقية.',
+      "summary": [
+        "Validation loss هو المقياس الصادق.",
+        "Perplexity = exp(loss)، وكلما قلت كان النموذج أقل حيرة.",
+        "التوليد الذاتي: رمز، أضفه، كرر.",
+        "Temperature وTop-k مقابض للطعم، لا للجودة الحقيقية.",
+        "راقب خسارة التحقق لا التدريب، والحيرة هي exp(الخسارة).",
+        "التوليد تكرار للرمز التالي، وtemperature/top-k/top-p تضبط تنوعه."
       ],
-      quiz: [
-        { q: 'ما Perplexity؟', options: ['exp(loss)', 'log(loss)', 'متوسط الأوزان', 'حجم النموذج'], answer: 0, why: 'هي الأس الطبيعي للخسارة.' },
-        { q: 'لماذا نحتاج بيانات تحقق؟', options: ['لقياس التعميم على بيانات جديدة', 'لتسريع التدريب', 'لتقليل الحجم', 'للتزيين'], answer: 0, why: 'المقياس الوحيد الصادق للتعميم.' },
-        { q: 'ما التوليد الذاتي؟', options: ['توليد رمز وإضافته وتكرار العملية', 'توليد كل النص مرة واحدة', 'تدريب النموذج', 'حفظ النموذج'], answer: 0, why: 'هذه هي طريقة عمل النماذج اللغوية.' },
-        { q: 'ما أثر حرارة 1.5؟', options: ['نص أكثر تنوعًا وأقل تماسكًا', 'نص مكرر', 'لا تأثير', 'خطأ في الكود'], answer: 0, why: 'الحرارة العالية تزيد العشوائية.' },
-        { q: 'ما حد نموذج صغير على بيانات صغيرة؟', options: ['يكرر مقاطع ولا يعمم جيدًا', 'يتفوق على GPT', 'لا يتعلم شيئًا', 'يعمل بلا أخطاء'], answer: 0, why: 'هذا حد طبيعي للبيانات وحجم النموذج.' },
+      "quiz": [
+        {
+          "q": "ما Perplexity؟",
+          "options": [
+            "exp(loss)",
+            "log(loss)",
+            "متوسط الأوزان",
+            "حجم النموذج"
+          ],
+          "answer": 0,
+          "why": "هي الأس الطبيعي للخسارة."
+        },
+        {
+          "q": "لماذا نحتاج بيانات تحقق؟",
+          "options": [
+            "لقياس التعميم على بيانات جديدة",
+            "لتسريع التدريب",
+            "لتقليل الحجم",
+            "للتزيين"
+          ],
+          "answer": 0,
+          "why": "المقياس الوحيد الصادق للتعميم."
+        },
+        {
+          "q": "ما التوليد الذاتي؟",
+          "options": [
+            "توليد رمز وإضافته وتكرار العملية",
+            "توليد كل النص مرة واحدة",
+            "تدريب النموذج",
+            "حفظ النموذج"
+          ],
+          "answer": 0,
+          "why": "هذه هي طريقة عمل النماذج اللغوية."
+        },
+        {
+          "q": "ما أثر حرارة 1.5؟",
+          "options": [
+            "نص أكثر تنوعًا وأقل تماسكًا",
+            "نص مكرر",
+            "لا تأثير",
+            "خطأ في الكود"
+          ],
+          "answer": 0,
+          "why": "الحرارة العالية تزيد العشوائية."
+        },
+        {
+          "q": "ما حد نموذج صغير على بيانات صغيرة؟",
+          "options": [
+            "يكرر مقاطع ولا يعمم جيدًا",
+            "يتفوق على GPT",
+            "لا يتعلم شيئًا",
+            "يعمل بلا أخطاء"
+          ],
+          "answer": 0,
+          "why": "هذا حد طبيعي للبيانات وحجم النموذج."
+        }
       ],
-    },
-  ],
+      "phaseId": "p7",
+      "phaseTitle": "Transformers وبناء LLM من الصفر",
+      "phaseNum": 7
+    }
+  ]
 }

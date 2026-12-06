@@ -9,6 +9,7 @@ import p8 from './phases/p08.js'
 import p9 from './phases/p09.js'
 import p10 from './phases/p10.js'
 import { deepen } from './deepen.js'
+import { realOutputs } from './outputs.js'
 
 const rawPhases = [p1, p2, p3, p4, p5, p6, p7, p8, p9, p10]
 
@@ -25,9 +26,30 @@ function withDepth(l) {
   }
 }
 
+// كل مثال كود يأخذ مخرجاته من تشغيل حقيقي (outputs.js)، لا من نص مكتوب يدويًا.
+function withRealOutput(lesson, phaseId) {
+  if (!lesson.code) return lesson
+  return {
+    ...lesson,
+    code: lesson.code.map((c, i) => {
+      const r = realOutputs[`${phaseId}-L${lesson.num}-${i}`]
+      if (!r) return c
+      return {
+        ...c,
+        output: r.kind === 'stdout' ? r.out : null,
+        outputKind: r.kind,
+        outputFiles: r.files || [],
+        outputReason: r.reason || '',
+      }
+    }),
+  }
+}
+
 export const phases = rawPhases.map((p) => ({
   ...p,
-  lessons: p.lessons.map((l) => withDepth({ ...l, phaseId: p.id, phaseTitle: p.title, phaseNum: p.num })),
+  lessons: p.lessons.map((l) =>
+    withRealOutput(withDepth({ ...l, phaseId: p.id, phaseTitle: p.title, phaseNum: p.num }), p.id)
+  ),
 }))
 
 export const allLessons = phases.flatMap((p) => p.lessons)
