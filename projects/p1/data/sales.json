@@ -1,0 +1,26 @@
+[
+  {
+    "name": "شاحن",
+    "count": 3,
+    "unit_price": 150.0,
+    "total": 450.0
+  },
+  {
+    "name": "كابل USB",
+    "count": 12,
+    "unit_price": 45.0,
+    "total": 540.0
+  },
+  {
+    "name": "سماعة",
+    "count": 2,
+    "unit_price": 320.0,
+    "total": 640.0
+  },
+  {
+    "name": "بطارية",
+    "count": 4,
+    "unit_price": 90.0,
+    "total": 360.0
+  }
+]

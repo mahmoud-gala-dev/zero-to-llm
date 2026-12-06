@@ -5,7 +5,8 @@ import { sceneForPhase } from '../art/scenes.js'
 import { ArtFrame } from '../art/ArtScene.jsx'
 import { useStore } from '../lib/store.jsx'
 import { Bar } from './Progress.jsx'
-import { IconArrow, IconCheck, IconTarget, IconRocket } from '../art/icons.jsx'
+import { IconArrow, IconCheck, IconTarget, IconRocket, IconCode, IconDownload, IconFire } from '../art/icons.jsx'
+import { phaseMeta, REPO, BRANCH } from '../content/phases-meta.js'
 
 export default function PhasePage() {
   const { id } = useParams()
@@ -17,6 +18,7 @@ export default function PhasePage() {
   const next = phases[idx + 1]
   const done = phase.lessons.filter((l) => progress[String(l.num)]?.status === 'done').length
   const scene = sceneForPhase(phase.id)
+  const meta = phaseMeta[phase.id]
 
   return (
     <div className="wrap">
@@ -49,6 +51,43 @@ export default function PhasePage() {
           </ul>
         </div>
       </div>
+
+      {meta ? (
+        <div className="grid two" style={{ marginTop: '.9rem' }}>
+          <div className="card">
+            <h3><IconCode size={16} /> كود المشروع — قابل للتشغيل</h3>
+            <p style={{ fontSize: '.88rem', color: 'var(--muted)' }}>المكتبات: {meta.libs}</p>
+            <ol style={{ marginTop: '.4rem' }}>
+              {meta.run.map((cmd, i) => (
+                <li key={i} style={{ fontSize: '.86rem', marginBottom: '.3rem' }}><code className="cmd">{cmd}</code></li>
+              ))}
+            </ol>
+            <p style={{ fontSize: '.86rem', color: 'var(--ink-2)', marginBottom: '.35rem' }}>ملفات المشروع:</p>
+            <ul style={{ marginBottom: '.7rem' }}>
+              {meta.files.map((f) => (
+                <li key={f} style={{ fontSize: '.82rem', color: 'var(--ink-2)' }}><code>{f}</code></li>
+              ))}
+            </ul>
+            <div style={{ display: 'flex', gap: '.5rem', flexWrap: 'wrap' }}>
+              <a className="btn sm primary" href={REPO + '/tree/' + BRANCH + '/' + meta.repoPath} target="_blank" rel="noreferrer">
+                <IconCode size={14} /> افتح مجلد المشروع
+              </a>
+              <a className="btn sm ghost" href={REPO + '/raw/' + BRANCH + '/' + meta.repoPath + '/expected_output.txt'} target="_blank" rel="noreferrer">
+                <IconDownload size={14} /> الناتج الحقيقي من التشغيل
+              </a>
+            </div>
+          </div>
+          <div className="card">
+            <h3><IconFire size={16} /> غير مشمول في هذه المرحلة</h3>
+            <p style={{ fontSize: '.88rem', color: 'var(--muted)' }}>حدود واضحة حتى لا تتوقع ما ليس هنا:</p>
+            <ul style={{ marginBottom: 0 }}>
+              {meta.notIncluded.map((t, i) => (
+                <li key={i} style={{ fontSize: '.86rem', color: 'var(--ink-2)' }}>{t}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      ) : null}
 
       {phase.intro?.length ? (
         <div className="card" style={{ marginTop: '.9rem' }}>

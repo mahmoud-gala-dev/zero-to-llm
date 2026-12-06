@@ -23,3 +23,8 @@ GitHub Pages عبر GitHub Actions (workflow في `.github/workflows/deploy.yml`
 
 ## ملاحظة
 المحتوى تعليمي؛ نموذج Mini GPT في الكورس تعليمي ولا يماثل النماذج التجارية الكبيرة.
+
+## مشاريع المراحل
+
+كل مرحلة لها مشروع كود كامل قابل للتشغيل في مجلد `projects/`، مع `requirements.txt` وخطوات تشغيل وناتج حقيقي من التشغيل في `expected_output.txt`.
+التفاصيل: [projects/README.md](projects/README.md)

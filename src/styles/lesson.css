@@ -202,3 +202,10 @@ mark.zhl.has-note { border-bottom: 2px solid #d08a00; }
 
 /* empty */
 .empty { text-align: center; padding: 2rem 1rem; color: var(--muted); }
+
+/* أوامر التشغيل في صفحة المرحلة */
+code.cmd {
+  display: inline-block; background: var(--panel-2); border: 1px solid var(--line);
+  border-radius: 8px; padding: .12rem .45rem; font-family: var(--font-mono, monospace);
+  font-size: .8rem; direction: ltr; unicode-bidi: embed; word-break: break-all;
+}
