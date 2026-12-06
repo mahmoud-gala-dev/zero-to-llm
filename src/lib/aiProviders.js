@@ -108,9 +108,26 @@ export const PROVIDERS = [
     keyUrl: 'https://dash.cloudflare.com/',
     keyHint: 'محتاج Account ID وتوكن، والاستدعاء من المتصفح محجوب',
     hasAccountId: true,
+    hasBaseUrl: true,
+    defaultBaseUrl: '',
     browserBlocked: true,
     models: ['@cf/meta/llama-3-8b-instruct'],
     async test(cfg) {
+      // لو فيه رابط Worker، الاختبار بيروح للـWorker الوسيط
+      if (cfg.baseUrl) {
+        try {
+          const r = await fetch(cfg.baseUrl.replace(/\/$/, ''), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ prompt: 'قل مرحبا في كلمة واحدة' }),
+          })
+          const txt = await r.text()
+          if (r.ok) return { ok: true, message: 'الـWorker رد بنجاح. التوصيل تمام.' }
+          return { ok: false, message: `الـWorker رد بسرعة ${r.status}. ${txt.slice(0, 120)}` }
+        } catch (e) {
+          return { ok: false, message: 'مش قادر أوصل للـWorker. راجع الرابط وإنه منشور (Deploy).' }
+        }
+      }
       const account = cfg.accountId || 'account'
       try {
         await fetch(`https://api.cloudflare.com/client/v4/accounts/${account}/ai/run/@cf/meta/llama-3-8b-instruct`, {
@@ -123,7 +140,7 @@ export const PROVIDERS = [
         return {
           ok: false,
           cors: true,
-          message: 'المتصفح منع الطلب: Cloudflare مش بيبعت هيادر CORS، فالاستدعاء المباشر من الصفحة مستحيل. الحل Worker وسيط (شرحه في درس الدليل).',
+          message: 'المتصفح منع الطلب: Cloudflare مش بيبعت هيادر CORS. حط رابط الـWorker الوسيط في خانة العنوان فوق، أو اتبع درس الدليل.',
         }
       }
     },

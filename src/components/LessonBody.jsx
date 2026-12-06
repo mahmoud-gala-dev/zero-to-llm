@@ -5,6 +5,7 @@ import { InlineArt, MoodCard, MOTIF_KEYS } from '../art/InlineArt.jsx'
 import BlockComments from './BlockComments.jsx'
 import Quiz from './Quiz.jsx'
 import ChapterQuiz from './ChapterQuiz.jsx'
+import { GUIDE_FIGURES } from './GuideFigures.jsx'
 import {
   IconBook, IconSparkle, IconCode, IconTarget, IconFire, IconLayers, IconQuiz, IconCheck, IconNote,
 } from '../art/icons.jsx'
@@ -158,6 +159,16 @@ export default function LessonBody({ lesson, chapterQuiz }) {
         />
         <Simple text={simple.explain} />
       </section>
+
+      {lesson.figures?.length ? (
+        <section className="block">
+          <BlockTitle icon={<IconBook size={16} />}>الأشكال التوضيحية</BlockTitle>
+          {lesson.figures.map((f) => {
+            const Fig = GUIDE_FIGURES[f]
+            return Fig ? <Fig key={f} /> : null
+          })}
+        </section>
+      ) : null}
 
       {lesson.terms?.length ? (
         <section className="block">

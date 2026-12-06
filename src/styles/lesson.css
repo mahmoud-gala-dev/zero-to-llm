@@ -398,3 +398,9 @@ code.cmd {
 .prov-foot { display: flex; align-items: center; justify-content: space-between; gap: .6rem; margin-top: 1rem; flex-wrap: wrap; }
 .prov-guide { font-size: .8rem; color: var(--teal); }
 @media (max-width: 620px) { .prov-grid { grid-template-columns: 1fr; } }
+
+/* أشكال الدرس التوضيحية */
+.guide-fig { margin: .7rem 0 1rem; }
+.gf-canvas { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #0a1024; }
+.gf-canvas svg { display: block; width: 100%; height: auto; }
+.guide-fig figcaption { margin-top: .4rem; font-size: .78rem; line-height: 1.8; color: var(--muted); }

@@ -15,6 +15,7 @@ import { expansionByPhase, interleaveWithChapters } from './expansion/index.js'
 import { contentFixes } from './fixes.js'
 import { lessonIntros } from './intros.js'
 import { bidiCleanLesson } from './bidi.js'
+import { guideLesson } from './guide.js'
 
 const rawPhases = [p1, p2, p3, p4, p5, p6, p7, p8, p9, p10]
 
@@ -113,6 +114,15 @@ export const phases = rawPhases.map((p) => {
   const extra = (expansionByPhase[p.id] || []).map((l) => bidiCleanLesson(withIntro(withFixes({ ...l, phaseTitle: p.title, phaseNum: p.num }))))
   return { ...p, lessons: interleaveWithChapters(base, extra) }
 })
+
+// درس الدليل بيتضاف في آخر الكورس
+const lastPhase = phases[phases.length - 1]
+if (lastPhase && !lastPhase.lessons.some((l) => l.num === guideLesson.num)) {
+  lastPhase.lessons = [
+    ...lastPhase.lessons,
+    bidiCleanLesson({ ...guideLesson, phaseTitle: lastPhase.title, phaseNum: lastPhase.num, phaseId: lastPhase.id }),
+  ]
+}
 
 export const allLessons = phases.flatMap((p) => p.lessons)
 export const totalLessons = allLessons.length
