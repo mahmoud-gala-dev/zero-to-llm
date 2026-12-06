@@ -14,13 +14,19 @@ import deepen1c from './deepen1c.js'
 import deepen2 from './deepen2.js'
 import deepen3 from './deepen3.js'
 import deepenP2 from './deepen-p2.js'
+import deepenP2b from './deepen-p2b.js'
 
 const p1deep = {}
 for (const book of [deepen1, deepen1b, deepen1c, deepen2, deepen3]) {
   for (const k of Object.keys(book)) p1deep[k] = [...(p1deep[k] || []), ...book[k]]
 }
 
-const deep = { p1: p1deep, p2: deepenP2 }
+const p2deep = {}
+for (const book of [deepenP2, deepenP2b]) {
+  for (const k of Object.keys(book)) p2deep[k] = [...(p2deep[k] || []), ...book[k]]
+}
+
+const deep = { p1: p1deep, p2: p2deep }
 
 const books = { p1: p01, p2: p02, p3: p03, p4: p04, p5: p05, p6: p06, p7: p07, p8: p08, p9: p09, p10: p10 }
 
