@@ -57,7 +57,9 @@ export default function ExplainThis({ lesson }) {
         return
       }
       const r = sel.getRangeAt(0).getBoundingClientRect()
-      setFloat({ x: Math.min(Math.max(r.left + r.width / 2, 90), window.innerWidth - 90), y: Math.max(r.top - 44, 8), text: text.slice(0, 1200) })
+      const below = r.bottom + 10
+      const y = below + 40 < window.innerHeight ? below : Math.max(r.top - 44, 8)
+      setFloat({ x: Math.min(Math.max(r.left + r.width / 2, 90), window.innerWidth - 90), y, text: text.slice(0, 1200) })
     }
     function onDown(e) {
       if (e.target && e.target.closest && e.target.closest('.ex-float')) return
