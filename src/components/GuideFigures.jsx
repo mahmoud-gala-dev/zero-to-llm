@@ -76,8 +76,8 @@ export function CloudflareWorkerFigure() {
         <text x="404" y="270" textAnchor="end" fontSize="11" fill="#cfe0ff">Settings ← Bindings</text>
         <text x="404" y="290" textAnchor="end" fontSize="11" fill="#8fa4c8">Workers AI، والاسم: AI</text>
         <Badge x={28} y={242} n="4" />
-        <text x="580" y="272" textAnchor="end" fontSize="10" fill="#8fa4c8">الرابط بعد النشر:</text>
-        <text x="580" y="290" textAnchor="end" fontSize="10" fill="#7de08a">ztl-ai-proxy.اسمك.workers.dev</text>
+        <text x="556" y="270" textAnchor="end" fontSize="9" fill="#8fa4c8">الرابط بعد النشر:</text>
+        <text x="556" y="286" textAnchor="end" fontSize="9" fill="#7de08a">ztl-ai-proxy.اسمك.workers.dev</text>
       </svg>
     </Frame>
   )
@@ -102,7 +102,7 @@ export function SettingsPasteFigure() {
         <Badge x={78} y={208} n="3" />
         <Box x={250} y={212} w={90} h={32} label="حفظ" size={11} />
         <Badge x={244} y={208} n="4" />
-        <text x="540" y="276" textAnchor="end" fontSize="11" fill="#7de08a">✓ المفتاح شغال. 18 موديل متاح.</text>
+        <text x="524" y="276" textAnchor="end" fontSize="10" fill="#7de08a">✓ المفتاح شغال. 18 موديل متاح.</text>
       </svg>
     </Frame>
   )
