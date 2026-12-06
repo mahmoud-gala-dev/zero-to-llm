@@ -322,4 +322,4 @@ code.cmd {
 }
 
 .num-ltr { unicode-bidi: isolate; direction: ltr; }
-.lesson-head h1 { unicode-bidi: plaintext; }
+.lesson-head h1 { text-align: right; }
