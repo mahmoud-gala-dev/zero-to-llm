@@ -5,6 +5,7 @@ import { InlineArt, MoodCard, MOTIF_KEYS } from '../art/InlineArt.jsx'
 import BlockComments from './BlockComments.jsx'
 import Quiz from './Quiz.jsx'
 import ChapterQuiz from './ChapterQuiz.jsx'
+import ExerciseCoach from './ExerciseCoach.jsx'
 import { GUIDE_FIGURES } from './GuideFigures.jsx'
 import {
   IconBook, IconSparkle, IconCode, IconTarget, IconFire, IconLayers, IconQuiz, IconCheck, IconNote,
@@ -217,6 +218,7 @@ export default function LessonBody({ lesson, chapterQuiz }) {
           <div className="exercise">
             <p className="ex-task" data-block="ex">{lesson.exercise.task}</p>
             {lesson.exercise.hint ? <p className="ex-hint" data-block="exh">تلميح: {lesson.exercise.hint}</p> : null}
+            <ExerciseCoach lesson={lesson} />
             <details className="solution">
               <summary>أظهر الحل</summary>
               <CodeBlock title="الحل" lang={lesson.exercise.lang || 'python'} code={lesson.exercise.solution} blockId="exs" />

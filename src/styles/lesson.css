@@ -404,3 +404,51 @@ code.cmd {
 .gf-canvas { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #0a1024; }
 .gf-canvas svg { display: block; width: 100%; height: auto; }
 .guide-fig figcaption { margin-top: .4rem; font-size: .78rem; line-height: 1.8; color: var(--muted); }
+
+/* ===== AI: تصحيح التمرين، شرح جزء محدد، أسئلة مولّدة ===== */
+.ex-coach {
+  margin-top: .9rem; padding: .8rem .85rem; border-radius: 14px;
+  border: 1px dashed rgba(255,180,84,.45); background: rgba(255,180,84,.06);
+}
+.ex-coach-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem; margin-bottom: .55rem; }
+.ex-coach-title { display: inline-flex; align-items: center; gap: .35rem; font-family: var(--font-head); font-size: .86rem; color: var(--amber); }
+.ex-coach-prov { font-size: .7rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: .1rem .5rem; }
+.ex-coach-note { font-size: .8rem; color: var(--ink-2); margin: 0 0 .55rem; line-height: 1.9; }
+.ex-coach-note a { color: var(--teal); }
+.ex-coach-input {
+  width: 100%; box-sizing: border-box; font-family: var(--font-code, ui-monospace, monospace);
+  font-size: .84rem; line-height: 1.8; color: var(--ink); background: var(--panel);
+  border: 1px solid var(--line); border-radius: 10px; padding: .55rem .65rem; resize: vertical;
+}
+.ex-coach-input:focus { outline: none; border-color: var(--teal); }
+.ex-coach-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .55rem; }
+.ex-coach-hint { font-size: .7rem; color: var(--muted); }
+.ex-coach-result { margin-top: .65rem; font-size: .85rem; line-height: 1.95; color: var(--ink-2); }
+.ex-coach-result.bad { color: #ff9a9a; display: flex; align-items: flex-start; gap: .35rem; }
+.ex-coach-result { border-radius: 10px; }
+.ex-coach-result:not(.bad) { background: rgba(70,216,194,.07); border: 1px solid rgba(70,216,194,.28); padding: .6rem .7rem; }
+.ex-coach-badge { font-size: .68rem; color: var(--amber); margin-bottom: .35rem; letter-spacing: .2px; }
+.ex-coach-text { white-space: pre-wrap; }
+.ex-coach-foot { display: inline-flex; align-items: center; gap: .3rem; font-size: .72rem; color: var(--muted); margin-top: .5rem; }
+
+.explain-this { margin-top: .6rem; }
+.ex-open { display: inline-flex; align-items: center; gap: .35rem; font-family: var(--font-head); font-size: .8rem; padding: .35rem .8rem; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--ink-2); cursor: pointer; }
+.ex-open:hover { border-color: var(--amber); color: var(--ink); }
+.ex-panel { margin-top: .6rem; padding: .75rem .85rem; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); }
+.ex-panel-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; font-size: .78rem; color: var(--muted); margin-bottom: .5rem; }
+.ex-x { background: none; border: 0; color: var(--muted); cursor: pointer; padding: 0; display: inline-flex; }
+.ex-x:hover { color: var(--ink); }
+.ex-float {
+  position: fixed; z-index: 60; transform: translateX(-50%);
+  display: inline-flex; align-items: center; gap: .3rem;
+  font-family: var(--font-head); font-size: .78rem; padding: .35rem .7rem; border-radius: 999px;
+  background: var(--amber); color: #22160a; border: 0; cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0,0,0,.35);
+}
+
+.ai-quiz { margin: 1rem 0 .2rem; padding: .85rem .9rem; border-radius: 14px; border: 1px dashed rgba(139,123,255,.45); background: rgba(139,123,255,.06); }
+.ai-quiz-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem; }
+.ai-quiz-title { display: inline-flex; align-items: center; gap: .35rem; font-family: var(--font-head); font-size: .88rem; color: #b9a9ff; }
+.ai-quiz-tag { font-size: .68rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: .1rem .5rem; }
+.ai-quiz-lead { font-size: .82rem; color: var(--ink-2); line-height: 1.95; margin: .5rem 0 0; }
+.ai-quiz .cq-q { margin-top: .7rem; }

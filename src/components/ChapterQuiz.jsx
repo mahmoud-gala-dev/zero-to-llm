@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { IconQuiz, IconCheck } from '../art/icons.jsx'
 import Isolate from '../lib/Isolate.jsx'
 import { db } from '../lib/db.js'
+import AIQuiz from './AIQuiz.jsx'
 
 // اختبار آخر التاب: أسئلة مأخوذة من دروس التاب نفسه، وكل سؤال مربوط بدرسه
 export default function ChapterQuiz({ quiz }) {
@@ -99,6 +100,7 @@ export default function ChapterQuiz({ quiz }) {
           </div>
         )
       })}
+      <AIQuiz quiz={quiz} />
       <div className="cq-foot">
         {!checked ? (
           <button type="button" className="cq-btn" disabled={!answeredAll} onClick={check}>

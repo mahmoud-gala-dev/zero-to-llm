@@ -145,7 +145,12 @@ function buildChapterQuizzes() {
       })
       const last = lessons[lessons.length - 1]
       const chapterTitle = group.overview ? group.overview.title : p.title
-      map.set(last.num, { chapterId: group.overview ? group.overview.num : p.num, chapterTitle, questions })
+      map.set(last.num, {
+        chapterId: group.overview ? group.overview.num : p.num,
+        chapterTitle,
+        questions,
+        topics: lessons.map((l) => `${l.label || l.num}. ${l.title}`),
+      })
     }
   }
   return map
