@@ -57,25 +57,27 @@ export function GroqKeysFigure() {
 
 export function CloudflareWorkerFigure() {
   return (
-    <Frame caption="شكل ٢ — رسم توضيحي لخطوات الـWorker: (١) Workers & Pages، (٢) Create Worker، (٣) Deploy، (٤) Bindings وإضافة Workers AI باسم AI.">
-      <svg viewBox="0 0 640 320" role="img" aria-label="رسم توضيحي لخطوات Worker على Cloudflare">
-        <rect x="0" y="0" width="640" height="320" rx="14" fill="#0d1428" stroke="#22304f" />
-        <Box x={20} y={40} w={168} h={32} label="Workers & Pages" accent size={11} />
-        <Badge x={24} y={36} n="1" />
-        <Box x={20} y={92} w={168} h={30} label="Create Worker" size={11} />
-        <Badge x={24} y={88} n="2" />
-        <rect x="210" y="40" width="400" height="96" rx="10" fill="#0a1024" stroke="#2a3a63" />
-        <text x="226" y="66" fontSize="11" fill="#7de08a">export default {'{'}</text>
-        <text x="226" y="86" fontSize="11" fill="#7de08a">  async fetch(request, env) {'{'}</text>
-        <text x="226" y="106" fontSize="11" fill="#cfe0ff">    env.AI.run(model, prompt)</text>
-        <text x="226" y="126" fontSize="11" fill="#7de08a">  {'}'}</text>
-        <Box x={496} y={150} w={100} h={30} label="Deploy" accent size={11} />
-        <Badge x={490} y={146} n="3" />
-        <rect x="210" y="196" width="400" height="66" rx="10" fill="#101a33" stroke="#2a3a63" />
-        <text x="226" y="220" fontSize="11" fill="#cfe0ff">Settings ← Bindings</text>
-        <text x="226" y="240" fontSize="11" fill="#8fa4c8">Workers AI، والاسم: AI</text>
-        <Badge x={204} y={192} n="4" />
-        <text x="20" y="292" fontSize="11" fill="#8fa4c8">الرابط بعد النشر: https://ztl-ai-proxy.اسمك.workers.dev</text>
+    <Frame caption="شكل ٢ — رسم توضيحي لخطوات الـWorker: (١) Workers & Pages، (٢) Create Worker، (٣) الصق الكود ثم Deploy، (٤) Bindings وإضافة Workers AI باسم AI.">
+      <svg viewBox="0 0 640 340" role="img" aria-label="رسم توضيحي لخطوات Worker على Cloudflare">
+        <rect x="0" y="0" width="640" height="340" rx="14" fill="#0d1428" stroke="#22304f" />
+        <Box x={40} y={28} w={168} h={32} label="Workers & Pages" accent size={11} />
+        <Badge x={28} y={24} n="1" />
+        <Box x={236} y={28} w={168} h={32} label="Create Worker" size={11} />
+        <Badge x={224} y={24} n="2" />
+        <Box x={432} y={28} w={168} h={32} label="Deploy" accent size={11} />
+        <Badge x={420} y={24} n="3" />
+        <rect x="40" y="96" width="560" height="130" rx="10" fill="#0a1024" stroke="#2a3a63" />
+        <text x="58" y="122" fontSize="11" fill="#7de08a">export default {'{'}</text>
+        <text x="58" y="144" fontSize="11" fill="#7de08a">  async fetch(request, env) {'{'}</text>
+        <text x="58" y="166" fontSize="11" fill="#cfe0ff">    const out = await env.AI.run(model, prompt)</text>
+        <text x="58" y="188" fontSize="11" fill="#cfe0ff">    return new Response(JSON.stringify(out), {'{'} headers: cors {'}'})</text>
+        <text x="58" y="210" fontSize="11" fill="#7de08a">  {'}'}</text>
+        <rect x="40" y="246" width="380" height="60" rx="10" fill="#101a33" stroke="#2a3a63" />
+        <text x="58" y="270" fontSize="11" fill="#cfe0ff">Settings ← Bindings</text>
+        <text x="58" y="290" fontSize="11" fill="#8fa4c8">Workers AI، والاسم: AI</text>
+        <Badge x={28} y={242} n="4" />
+        <text x="440" y="272" fontSize="10" fill="#8fa4c8">الرابط بعد النشر:</text>
+        <text x="440" y="290" fontSize="10" fill="#7de08a">ztl-ai-proxy.اسمك.workers.dev</text>
       </svg>
     </Frame>
   )
