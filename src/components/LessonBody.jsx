@@ -43,15 +43,32 @@ function splitLead(text) {
 
 const ACCENTS = ['#46d8c2', '#ffb454', '#ff7ba9', '#8b7bff', '#5ad2ff', '#7de08a']
 
-function clustersOf(list, size = 3) {
+// عنوان المجموعة: نبحث عن مصطلح من مصطلحات الدرس نفسه موجود في نصوص المجموعة.
+// كده العنوان قصير ومعناه من المحتوى، مش مخترع.
+function headingFor(texts, terms) {
+  const hay = texts.join(' ').toLowerCase()
+  const found = (terms || [])
+    .map((t) => ({ label: t.ar || t.en, key: `${t.en || ''} ${t.ar || ''}`.trim().toLowerCase() }))
+    .filter((t) => t.key && t.key.split(/\s+/).some((w) => w.length > 2 && hay.includes(w)))
+  if (found.length) return found[0].label
+  return null
+}
+
+function clustersOf(list, terms, size = 3) {
   const out = []
-  for (let i = 0; i < list.length; i += size) out.push(list.slice(i, i + size).map((text, k) => ({ ...splitLead(text), idx: i + k })))
+  for (let i = 0; i < list.length; i += size) {
+    const chunk = list.slice(i, i + size)
+    out.push({
+      heading: headingFor(chunk, terms),
+      items: chunk.map((text, k) => ({ ...splitLead(text), idx: i + k })),
+    })
+  }
   return out
 }
 
 export default function LessonBody({ lesson }) {
   const simple = lesson.simple || {}
-  const clusters = clustersOf(lesson.explain || [], 3)
+  const clusters = clustersOf(lesson.explain || [], lesson.terms || [], 3)
   return (
     <div className="prose">
       <section className="block">
@@ -65,11 +82,12 @@ export default function LessonBody({ lesson }) {
         <BlockTitle icon={<IconBook size={16} />}>الشرح ببساطة</BlockTitle>
         {clusters.map((cluster, ci) => (
           <div className="explain-cluster" key={ci}>
-            {cluster.map((item, pi) => (
-              <div className="explain-item" key={pi}>
-                {item.lead ? <h3 className="sub-head">{item.lead}</h3> : null}
-                <p data-block={`p-${item.idx}`}>{item.rest}</p>
-              </div>
+            {cluster.heading ? <h3 className="sub-head">{cluster.heading}</h3> : null}
+            {cluster.items.map((item, pi) => (
+              <p className="explain-p" key={pi} data-block={`p-${item.idx}`}>
+                {item.lead ? <strong className="lead-in">{item.lead}. </strong> : null}
+                {item.rest}
+              </p>
             ))}
             <InlineArt
               motif={MOTIF_KEYS[(lesson.num * 3 + ci) % MOTIF_KEYS.length]}
