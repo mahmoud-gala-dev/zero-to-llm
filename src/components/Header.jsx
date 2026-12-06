@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useStore, FONTS } from '../lib/store.jsx'
 import { searchLessons } from '../lib/search.js'
 import { searchPersonal } from '../lib/glossary.js'
+import { FontControl } from './FontControl.jsx'
 import { Ring } from './Progress.jsx'
 import {
   IconSearch, IconSettings, IconSun, IconMoon, IconZoomIn, IconZoomOut,
@@ -125,7 +126,7 @@ function SearchBox() {
 }
 
 function SettingsMenu({ onClose }) {
-  const { prefs, setPref, exportData, importData, resetAll, notify } = useStore()
+  const { prefs, setPref, zoom, exportData, importData, resetAll, notify } = useStore()
   const fileRef = useRef(null)
 
   return (
@@ -140,9 +141,9 @@ function SettingsMenu({ onClose }) {
       <div className="pop-row">
         <span>حجم الخط</span>
         <div className="pop-group">
-          <button type="button" className="seg" onClick={() => setPref({ scale: Math.max(0.85, Math.round((prefs.scale - 0.08) * 100) / 100) })}><IconZoomOut size={14} /></button>
+          <button type="button" className="seg" onClick={() => zoom(-1)} aria-label="تصغير الخط"><IconZoomOut size={14} /></button>
           <span style={{ minWidth: '3.2em', textAlign: 'center' }}>{Math.round(prefs.scale * 100)}%</span>
-          <button type="button" className="seg" onClick={() => setPref({ scale: Math.min(1.45, Math.round((prefs.scale + 0.08) * 100) / 100) })}><IconZoomIn size={14} /></button>
+          <button type="button" className="seg" onClick={() => zoom(1)} aria-label="تكبير الخط"><IconZoomIn size={14} /></button>
           <button type="button" className="seg" onClick={() => setPref({ scale: 1 })}>افتراضي</button>
         </div>
       </div>
@@ -234,10 +235,7 @@ export default function Header({ onToggleSidebar }) {
       <span className="ring-wrap" title={`${done} من ${total} درس مكتمل`} style={{ display: 'inline-flex' }}>
         <Ring value={done / total} size={42} label="تقدمك في الكورس" />
       </span>
-      <div className="zoom-group" style={{ display: 'flex', gap: '.3rem' }}>
-        <button type="button" className="icon-btn small" onClick={() => zoom(-1)} aria-label="تصغير الخط"><IconZoomOut size={17} /></button>
-        <button type="button" className="icon-btn small" onClick={() => zoom(1)} aria-label="تكبير الخط"><IconZoomIn size={17} /></button>
-      </div>
+      <FontControl className="font-ctl--header" />
       <button
         type="button"
         className="icon-btn"

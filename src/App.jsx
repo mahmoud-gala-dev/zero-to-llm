@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import GlossaryPage from './components/GlossaryPage.jsx'
 import Header from './components/Header.jsx'
+import { FontBar } from './components/FontControl.jsx'
 import Sidebar from './components/Sidebar.jsx'
 import Home from './components/Home.jsx'
 import LessonPage from './components/LessonPage.jsx'
@@ -29,6 +30,7 @@ export default function App() {
           </Routes>
         </main>
       </div>
+      <FontBar />
     </div>
   )
 }
