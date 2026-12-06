@@ -361,3 +361,6 @@ code.cmd {
 .cq-result { font-size: .85rem; color: var(--ink-2); }
 .cq-review { margin-top: .25rem; font-size: .8rem; color: var(--muted); }
 .cq-review a { color: var(--amber); }
+
+/* عزل التعبيرات اللاتينية جوه نص عربي */
+.bdi-ltr { unicode-bidi: isolate; direction: ltr; display: inline-block; }

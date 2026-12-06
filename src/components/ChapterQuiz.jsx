@@ -1,6 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { IconQuiz, IconCheck } from '../art/icons.jsx'
+import Isolate from '../lib/Isolate.jsx'
 
 // اختبار آخر التاب: أسئلة مأخوذة من دروس التاب نفسه، وكل سؤال مربوط بدرسه
 export default function ChapterQuiz({ quiz }) {
@@ -27,7 +28,7 @@ export default function ChapterQuiz({ quiz }) {
           <div className={`cq-q ${state}`} key={i}>
             <div className="cq-q-head">
               <span className="cq-n">{i + 1}</span>
-              <span>{q.q}</span>
+              <span><Isolate text={q.q} /></span>
             </div>
             <div className="cq-opts">
               {q.options.map((o, oi) => (
@@ -38,7 +39,7 @@ export default function ChapterQuiz({ quiz }) {
                     checked={picked[i] === oi}
                     onChange={() => setPicked((p) => ({ ...p, [i]: oi }))}
                   />
-                  <span>{o}</span>
+                  <span><Isolate text={o} /></span>
                 </label>
               ))}
             </div>
@@ -46,8 +47,9 @@ export default function ChapterQuiz({ quiz }) {
               <div className="cq-why">
                 {picked[i] === q.answer ? <IconCheck size={13} /> : null}
                 <span>
-                  {picked[i] === q.answer ? 'صح. ' : `الصح: ${q.options[q.answer]}. `}
-                  {q.why}
+                  {picked[i] === q.answer ? 'صح. ' : 'الصح: '}
+                  {picked[i] === q.answer ? null : <><Isolate text={q.options[q.answer]} />. </>}
+                  <Isolate text={q.why} />
                 </span>
                 <Link to={`/lesson/${q.lessonNum}`} className="cq-link">راجع الدرس {q.lessonLabel}</Link>
               </div>

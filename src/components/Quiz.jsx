@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { useStore } from '../lib/store.jsx'
 import { IconCheck, IconQuiz } from '../art/icons.jsx'
+import Isolate from '../lib/Isolate.jsx'
 
 const KEYS = ['أ', 'ب', 'ج', 'د']
 
@@ -43,7 +44,7 @@ export default function Quiz({ lessonNum, quiz = [] }) {
           <div className="q-card" key={qi}>
             <div className="q-head">
               <span className="q-num">{String(qi + 1).padStart(2, '0')}</span>
-              <span className="q-text">{q.q}</span>
+              <span className="q-text"><Isolate text={q.q} /></span>
             </div>
             <div className="q-opts" role="group">
               {q.options.map((opt, oi) => {
@@ -52,13 +53,13 @@ export default function Quiz({ lessonNum, quiz = [] }) {
                 return (
                   <button key={oi} type="button" className={`q-opt ${state}`} onClick={() => pick(qi, oi)} aria-pressed={isPicked}>
                     <span className="q-key">{KEYS[oi] || oi + 1}</span>
-                    <span>{opt}</span>
+                    <span><Isolate text={opt} /></span>
                     {submitted && oi === q.answer ? <IconCheck size={15} /> : null}
                   </button>
                 )
               })}
             </div>
-            {submitted ? <div className="q-why">{q.why}</div> : null}
+            {submitted ? <div className="q-why"><Isolate text={q.why} /></div> : null}
           </div>
         )
       })}
