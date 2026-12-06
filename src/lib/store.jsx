@@ -29,19 +29,21 @@ export function StoreProvider({ children }) {
   const [last, setLast] = useState(null)
   const [notes, setNotes] = useState({})
   const [highlights, setHighlights] = useState([])
+  const [comments, setComments] = useState([])
   const [toast, setToast] = useState(null)
   const toastTimer = useRef(null)
 
   useEffect(() => {
     let alive = true
     ;(async () => {
-      const [p, pr, q, l, ns, hs] = await Promise.all([
+      const [p, pr, q, l, ns, hs, cm] = await Promise.all([
         db.getKV('prefs', DEFAULT_PREFS),
         db.getKV('progress', {}),
         db.getKV('quiz', {}),
         db.getKV('last', null),
         db.allNotes(),
         db.allHighlights(),
+        db.getKV('comments', []),
       ])
       if (!alive) return
       setPrefs({ ...DEFAULT_PREFS, ...(p || {}) })
@@ -52,6 +54,7 @@ export function StoreProvider({ children }) {
       ;(ns || []).forEach((n) => { noteMap[n.lesson] = n.text })
       setNotes(noteMap)
       setHighlights(hs || [])
+      setComments(cm || [])
       setReady(true)
     })()
     return () => { alive = false }
@@ -173,6 +176,60 @@ export function StoreProvider({ children }) {
     db.deleteHighlight(id)
   }, [])
 
+  // تعليقات على بلوك معيّن (فقرة أو مثال كود) — منفصلة عن الملاحظات والتظليلات.
+  const addComment = useCallback((c) => {
+    const row = {
+      id: c.id || `cm-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      lesson: String(c.lesson),
+      block: c.block,
+      anchor: (c.anchor || '').slice(0, 160),
+      text: c.text,
+      createdAt: c.createdAt || Date.now(),
+    }
+    setComments((prev) => {
+      const next = [...prev, row]
+      db.setKV('comments', next)
+      return next
+    })
+    return row
+  }, [])
+
+  const updateComment = useCallback((id, text) => {
+    setComments((prev) => {
+      const next = prev.map((c) => (c.id === id ? { ...c, text, editedAt: Date.now() } : c))
+      db.setKV('comments', next)
+      return next
+    })
+  }, [])
+
+  const removeComment = useCallback((id) => {
+    setComments((prev) => {
+      const next = prev.filter((c) => c.id !== id)
+      db.setKV('comments', next)
+      return next
+    })
+  }, [])
+
+  const exportComments = useCallback(() => {
+    const rows = comments.map((c) => ({
+      lesson: c.lesson,
+      block: c.block,
+      anchor: c.anchor,
+      comment: c.text,
+      created: new Date(c.createdAt).toISOString(),
+    }))
+    const blob = new Blob([JSON.stringify(rows, null, 2)], { type: 'application/json' })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = `zero-to-llm-comments-${new Date().toISOString().slice(0, 10)}.json`
+    document.body.appendChild(a)
+    a.click()
+    a.remove()
+    setTimeout(() => URL.revokeObjectURL(url), 4000)
+    notify(`تم تصدير ${rows.length} تعليقًا`)
+  }, [comments, notify])
+
   const exportData = useCallback(async () => {
     const data = await db.dump()
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })
@@ -200,6 +257,7 @@ export function StoreProvider({ children }) {
     ;(data.notes || []).forEach((n) => { noteMap[n.lesson] = n.text })
     setNotes(noteMap)
     setHighlights(data.highlights || [])
+    setComments(data.kv?.comments || [])
     notify('تم استيراد البيانات')
   }, [notify])
 
@@ -211,6 +269,7 @@ export function StoreProvider({ children }) {
     setLast(null)
     setNotes({})
     setHighlights([])
+    setComments([])
     notify('تم حذف كل البيانات المحلية')
   }, [notify])
 
@@ -219,9 +278,10 @@ export function StoreProvider({ children }) {
       ready, prefs, setPref, zoom, codeZoom, progress, quiz, last, notes, highlights,
       markVisited, markDone, markStarted, saveQuiz, saveNote,
       addHighlight, updateHighlight, removeHighlight,
+      comments, addComment, updateComment, removeComment, exportComments,
       exportData, importData, resetAll, notify, toast,
     }),
-    [ready, prefs, setPref, zoom, codeZoom, progress, quiz, last, notes, highlights, markVisited, markDone, markStarted, saveQuiz, saveNote, addHighlight, updateHighlight, removeHighlight, exportData, importData, resetAll, notify, toast]
+    [ready, prefs, setPref, zoom, codeZoom, progress, quiz, last, notes, highlights, comments, addComment, updateComment, removeComment, exportComments, markVisited, markDone, markStarted, saveQuiz, saveNote, addHighlight, updateHighlight, removeHighlight, exportData, importData, resetAll, notify, toast]
   )
 
   if (!ready) {

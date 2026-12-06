@@ -2,6 +2,7 @@ import React from 'react'
 import CodeBlock from './CodeBlock.jsx'
 import { REPO, BRANCH } from '../content/phases-meta.js'
 import { InlineArt, MoodCard, MOTIF_KEYS } from '../art/InlineArt.jsx'
+import BlockComments from './BlockComments.jsx'
 import Quiz from './Quiz.jsx'
 import {
   IconBook, IconSparkle, IconCode, IconTarget, IconFire, IconLayers, IconQuiz, IconCheck, IconNote,
@@ -98,10 +99,17 @@ export default function LessonBody({ lesson }) {
           <div className="explain-cluster" key={ci}>
             {cluster.heading ? <h3 className="sub-head">{cluster.heading}</h3> : null}
             {cluster.items.map((item, pi) => (
-              <p className="explain-p" key={pi} data-block={`p-${item.idx}`}>
-                {item.lead ? <strong className="lead-in">{item.lead}. </strong> : null}
-                {item.rest}
-              </p>
+              <div className="explain-item" key={pi}>
+                <p className="explain-p" data-block={`p-${item.idx}`}>
+                  {item.lead ? <strong className="lead-in">{item.lead}. </strong> : null}
+                  {item.rest}
+                </p>
+                <BlockComments
+                  lessonNum={lesson.num}
+                  block={`p-${item.idx}`}
+                  anchor={(item.lead || item.rest).slice(0, 140)}
+                />
+              </div>
             ))}
             <InlineArt
               motif={MOTIF_KEYS[(lesson.num * 3 + ci) % MOTIF_KEYS.length]}

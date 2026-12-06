@@ -4,6 +4,7 @@ import { highlight } from '../lib/hljs.js'
 import { useStore } from '../lib/store.jsx'
 import { clearMarks, offsetIn, wrapRange } from './HighlightLayer.jsx'
 import { IconCopy, IconCheck, IconClose } from '../art/icons.jsx'
+import BlockComments from './BlockComments.jsx'
 
 /* بطاقة كود واحدة: تكبير/تصغير خاص بها، وضع ملء الشاشة، نسخ، وتظليل يعمل داخل الشاشة الكاملة. */
 
@@ -160,6 +161,11 @@ export default function CodeBlock({
         </button>
         <CopyBtn code={code} />
       </div>
+      {lessonNum ? (
+        <div className="code-comment">
+          <BlockComments lessonNum={lessonNum} block={blockId} anchor={`${title || 'كود'} — ${(code || '').slice(0, 120)}`} label="تعليق على الكود" />
+        </div>
+      ) : null}
       <pre data-block={blockId}><code dangerouslySetInnerHTML={{ __html: html }} /></pre>
       {outputKind === 'notrun' ? (
         <div className="code-out code-out--notrun">

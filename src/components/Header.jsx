@@ -126,11 +126,18 @@ function SearchBox() {
 }
 
 function SettingsMenu({ onClose }) {
-  const { prefs, setPref, zoom, exportData, importData, resetAll, notify } = useStore()
+  const { prefs, setPref, zoom, exportData, importData, resetAll, notify, comments, exportComments } = useStore()
   const fileRef = useRef(null)
 
   return (
     <div className="popover" role="dialog" aria-label="الإعدادات">
+      <div className="pop-row">
+        <span>التعليقات</span>
+        <div className="pop-group">
+          <span style={{ fontSize: '.76rem', color: 'var(--muted)' }}>{comments.length} تعليقًا</span>
+          <button type="button" className="seg" onClick={exportComments} disabled={!comments.length}>تصدير التعليقات</button>
+        </div>
+      </div>
       <div className="pop-row">
         <span>الوضع</span>
         <div className="pop-group">

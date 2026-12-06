@@ -179,7 +179,7 @@ export const db = {
     })
   },
   async dump() {
-    const keys = ['prefs', 'progress', 'quiz', 'last', 'meta']
+    const keys = ['prefs', 'progress', 'quiz', 'last', 'meta', 'comments']
     const kv = {}
     for (const k of keys) {
       const v = await db.getKV(k, null)

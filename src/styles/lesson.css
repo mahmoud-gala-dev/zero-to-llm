@@ -290,3 +290,20 @@ code.cmd {
   .explain-item p { line-height: 1.95; }
   .inline-art { padding: .7rem .7rem .45rem; }
 }
+
+/* تعليقات على بلوك محدد */
+.bc { margin: .35rem 0 .2rem; }
+.bc-btn { display: inline-flex; align-items: center; gap: .3rem; font-family: var(--font-head); font-size: .7rem; color: var(--muted); background: none; border: 1px dashed var(--line); border-radius: 999px; padding: .12rem .55rem; cursor: pointer; }
+.bc-btn:hover { color: var(--teal); border-color: var(--teal); }
+.bc-open .bc-btn { color: var(--teal); border-style: solid; }
+.bc-box { margin-top: .5rem; padding: .7rem .8rem; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+.bc-box textarea { width: 100%; min-height: 68px; font-family: var(--font-body); font-size: .85rem; padding: .5rem .6rem; border-radius: 9px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); resize: vertical; }
+.bc-actions { display: flex; gap: .4rem; justify-content: flex-start; margin-top: .45rem; }
+.bc-list { list-style: none; margin: 0 0 .5rem; padding: 0; display: grid; gap: .4rem; }
+.bc-list li { display: flex; align-items: flex-start; gap: .5rem; padding: .45rem .6rem; border-radius: 9px; background: rgba(70,216,194,.08); border-inline-start: 3px solid var(--teal); }
+.bc-list p { margin: 0; font-size: .85rem; line-height: 1.8; color: var(--ink-2); flex: 1; }
+.bc-del { font-family: var(--font-head); font-size: .66rem; color: var(--muted); background: none; border: none; cursor: pointer; }
+.bc-del:hover { color: var(--err); }
+.bc-list-inline { margin-top: .35rem; }
+.code-comment { padding: .45rem .8rem .55rem; border-top: 1px solid rgba(255,255,255,.1); direction: rtl; }
+.code-comment .bc-btn { color: #9fb3c8; border-color: rgba(255,255,255,.2); }
