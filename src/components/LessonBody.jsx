@@ -104,6 +104,12 @@ export default function LessonBody({ lesson }) {
   )
   return (
     <div className="prose">
+      {lesson.intro ? (
+        <section className="block">
+          <div className="lesson-intro" data-block="intro">{lesson.intro}</div>
+        </section>
+      ) : null}
+
       <section className="block">
         <div className="goal-box">
           <strong style={{ fontFamily: 'var(--font-head)' }}>هدف الدرس: </strong>
