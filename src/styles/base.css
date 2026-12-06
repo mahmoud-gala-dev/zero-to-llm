@@ -395,12 +395,16 @@ code, pre, kbd { font-family: var(--mono); }
 html[data-theme='light'] .art-frame { background: linear-gradient(160deg, #eef2ff, #e6ebff); }
 .art-caption { font-size: .74rem; color: var(--muted); padding: .4rem .7rem; border-top: 1px solid var(--line-soft); }
 
-@keyframes float-y { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-@keyframes bob { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-3px) rotate(1deg); } }
+/* NOTE: animate the individual translate/rotate properties, not `transform`.
+   These classes sit on SVG groups that carry a transform="" attribute for
+   positioning; a CSS transform on the same element replaces that attribute
+   and collapses every character, prop and label onto the SVG origin. */
+@keyframes float-y { 0%,100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+@keyframes bob { 0%,100% { translate: 0 0; rotate: -1deg; } 50% { translate: 0 -3px; rotate: 1deg; } }
 @keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
 @keyframes dash-flow { to { stroke-dashoffset: -240; } }
 @keyframes pulse-soft { 0%,100% { opacity: .45; } 50% { opacity: .95; } }
-@keyframes swing { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes swing { 0%,100% { rotate: -3deg; } 50% { rotate: 3deg; } }
 @keyframes rise { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
 
 .anim-float { animation: float-y 5s ease-in-out infinite; }
