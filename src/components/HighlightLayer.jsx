@@ -6,7 +6,7 @@ import { IconHighlight, IconClose, IconCheck } from '../art/icons.jsx'
    attach a note to. Highlights are stored per block with character offsets, so
    they survive reloads and re-renders. */
 
-function offsetIn(block, node, offset) {
+export function offsetIn(block, node, offset) {
   const r = document.createRange()
   r.selectNodeContents(block)
   try {
@@ -17,7 +17,7 @@ function offsetIn(block, node, offset) {
   return r.toString().length
 }
 
-function textNodes(block) {
+export function textNodes(block) {
   const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT, null)
   const out = []
   let n
@@ -25,7 +25,7 @@ function textNodes(block) {
   return out
 }
 
-function clearMarks(root) {
+export function clearMarks(root) {
   root.querySelectorAll('mark.zhl').forEach((m) => {
     const parent = m.parentNode
     while (m.firstChild) parent.insertBefore(m.firstChild, m)
@@ -34,7 +34,7 @@ function clearMarks(root) {
   })
 }
 
-function wrapRange(block, start, end, highlight) {
+export function wrapRange(block, start, end, highlight) {
   const nodes = textNodes(block)
   let pos = 0
   for (const node of nodes) {

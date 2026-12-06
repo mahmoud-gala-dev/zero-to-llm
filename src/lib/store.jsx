@@ -6,6 +6,7 @@ const StoreCtx = createContext(null)
 export const DEFAULT_PREFS = {
   theme: 'dark',
   scale: 1,
+  codeScale: 1,
   font: 'tajawal',
   motion: true,
 }
@@ -60,6 +61,7 @@ export function StoreProvider({ children }) {
     const root = document.documentElement
     root.dataset.theme = prefs.theme
     root.style.setProperty('--scale', String(prefs.scale))
+    root.style.setProperty('--code-scale', String(prefs.codeScale || 1))
     const f = FONTS[prefs.font] || FONTS.tajawal
     root.style.setProperty('--font-head', f.head)
     root.style.setProperty('--font-body', f.body)
@@ -86,6 +88,17 @@ export function StoreProvider({ children }) {
     setPrefs((prev) => {
       const next = Math.min(SCALE_MAX, Math.max(SCALE_MIN, Math.round((prev.scale + dir * 0.08) * 100) / 100))
       const out = { ...prev, scale: next }
+      db.setKV('prefs', out)
+      return out
+    })
+  }, [])
+
+  // تكبير/تصغير كود بطاقة واحدة (محفوظ مع التفضيلات).
+  const codeZoom = useCallback((dir) => {
+    setPrefs((prev) => {
+      const cur = prev.codeScale || 1
+      const next = Math.min(1.8, Math.max(0.75, Math.round((cur + dir * 0.1) * 100) / 100))
+      const out = { ...prev, codeScale: next }
       db.setKV('prefs', out)
       return out
     })
@@ -203,12 +216,12 @@ export function StoreProvider({ children }) {
 
   const value = useMemo(
     () => ({
-      ready, prefs, setPref, zoom, progress, quiz, last, notes, highlights,
+      ready, prefs, setPref, zoom, codeZoom, progress, quiz, last, notes, highlights,
       markVisited, markDone, markStarted, saveQuiz, saveNote,
       addHighlight, updateHighlight, removeHighlight,
       exportData, importData, resetAll, notify, toast,
     }),
-    [ready, prefs, setPref, zoom, progress, quiz, last, notes, highlights, markVisited, markDone, markStarted, saveQuiz, saveNote, addHighlight, updateHighlight, removeHighlight, exportData, importData, resetAll, notify, toast]
+    [ready, prefs, setPref, zoom, codeZoom, progress, quiz, last, notes, highlights, markVisited, markDone, markStarted, saveQuiz, saveNote, addHighlight, updateHighlight, removeHighlight, exportData, importData, resetAll, notify, toast]
   )
 
   if (!ready) {

@@ -95,6 +95,7 @@ export default function LessonBody({ lesson }) {
               outputReason={c.outputReason}
               notes={c.notes}
               blockId={`c-${i}`}
+              lessonNum={lesson.num}
             />
           ))}
           <Simple text={simple.code} label="اشرح الكود أبسط" />
