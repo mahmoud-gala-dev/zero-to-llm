@@ -75,6 +75,7 @@ body {
   font-size: 1rem;
   line-height: 1.85;
   overflow-x: hidden;
+  max-width: 100%;
   -webkit-font-smoothing: antialiased;
 }
 body::before {
@@ -372,8 +373,13 @@ code, pre, kbd { font-family: var(--mono); }
   .brand-sub { display: none; }
 }
 @media (max-width: 520px) {
-  .header { gap: .45rem; padding: 0 .6rem; }
-  .brand-title { font-size: .9rem; }
+  .header { gap: .35rem; padding: 0 .5rem; max-width: 100%; }
+  .header .ring-wrap, .header .zoom-group { display: none !important; }
+  .brand { gap: .45rem; min-width: 0; }
+  .brand-title { font-size: .82rem; letter-spacing: .02em; white-space: nowrap; }
+  .brand-mark { width: 30px; height: 30px; flex: 0 0 30px; }
+  .search-wrap { min-width: 0; }
+  .icon-btn { width: 36px; height: 36px; }
   .main { padding: .9rem .75rem 3.5rem; }
   .hero { border-radius: 18px; }
   h1 { font-size: 1.5rem; }

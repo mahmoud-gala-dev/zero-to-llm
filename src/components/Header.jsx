@@ -204,10 +204,10 @@ export default function Header({ onToggleSidebar }) {
       </Link>
       <div className="header-spacer" />
       <SearchBox />
-      <span title={`${done} من ${total} درس مكتمل`} style={{ display: 'inline-flex' }}>
+      <span className="ring-wrap" title={`${done} من ${total} درس مكتمل`} style={{ display: 'inline-flex' }}>
         <Ring value={done / total} size={42} label="تقدمك في الكورس" />
       </span>
-      <div style={{ display: 'flex', gap: '.3rem' }}>
+      <div className="zoom-group" style={{ display: 'flex', gap: '.3rem' }}>
         <button type="button" className="icon-btn small" onClick={() => zoom(-1)} aria-label="تصغير الخط"><IconZoomOut size={17} /></button>
         <button type="button" className="icon-btn small" onClick={() => zoom(1)} aria-label="تكبير الخط"><IconZoomIn size={17} /></button>
       </div>
